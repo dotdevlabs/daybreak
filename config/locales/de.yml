@@ -1,0 +1,100 @@
+---
+de:
+  app:
+    name: Daybreak
+    title: Daybreak — Heutiger Überblick
+  auth:
+    email_verification:
+      body: Klicken Sie auf den Link unten, um Ihre E-Mail-Adresse zu bestätigen und
+        Ihr Daybreak-Konto zu aktivieren.
+      check_inbox: E-Mail überprüfen
+      expiry_note: Dieser Link läuft in 24 Stunden ab. Wenn Sie kein Daybreak-Konto
+        erstellt haben, können Sie diese E-Mail ignorieren.
+      greeting: Willkommen bei Daybreak!
+      invalid_token: Dieser Bestätigungslink ist ungültig oder abgelaufen. Bitte registrieren
+        Sie sich erneut.
+      link_text: Meine E-Mail bestätigen
+      required: Bitte bestätigen Sie Ihre E-Mail, bevor Sie sich anmelden.
+      resend: Bestätigungs-E-Mail erneut senden
+      subject: Bestätigen Sie Ihre Daybreak-E-Mail
+      success: E-Mail bestätigt. Willkommen bei Daybreak!
+    login:
+      email_placeholder: E-Mail-Adresse
+      javascript_required: Passkey sign-in requires JavaScript. Please enable it and
+        try again.
+      submit: Weiter
+      title: Anmelden
+      toggle: Bereits ein Konto? Anmelden
+    method:
+      choose: Wie möchten Sie sich anmelden?
+      email_fallback_label: Oder sende mir einen E-Mail-Link
+      passkey_description: Schnelle, sichere Anmeldung mit der Biometrie oder PIN
+        Ihres Geräts
+      passkey_label: Passkey verwenden
+    passkey:
+      add: Neuen Passkey hinzufügen
+      cancel: Abbrechen
+      cannot_remove_last: Sie können Ihren letzten Passkey nicht entfernen
+      credential_removed: Passkey entfernt
+      credential_renamed: Passkey umbenannt
+      credential_saved: Passkey erfolgreich gespeichert
+      manage: Passkeys verwalten
+      remove: Entfernen
+      remove_confirm: Möchten Sie diesen Passkey wirklich entfernen?
+      rename: Umbenennen
+      save: Speichern
+      unnamed: Passkey
+    register:
+      already_registered: Diese E-Mail ist bereits registriert. Bitte melden Sie sich
+        an.
+      email_placeholder: E-Mail-Adresse
+      submit: Weiter
+      title: Konto erstellen
+      toggle: Neu bei Daybreak? Registrieren
+    sign_out: Abmelden
+  dashboard:
+    action_items:
+      mark_complete: Als erledigt markieren
+      no_personal_items: Keine persönlichen Aufgaben
+      no_work_items: Keine Arbeitsaufgaben
+      personal_title: Aufgaben – Persönlich
+      work_title: Aufgaben – Arbeit
+    agent_activity:
+      completed_status: Erledigt
+    back: Zurück zum Dashboard
+    calendar:
+      no_events_today: Keine Ereignisse heute
+      title: Kalender
+      todays_schedule: Heutiger Zeitplan
+    daily_goals:
+      complete: Erledigt
+      title: Tagesziele
+    footer:
+      curated_by: Zusammengestellt von deinem KI-Assistenten
+      last_updated: Zuletzt aktualisiert %{time}
+    greeting:
+      afternoon: Guten Tag
+      evening: Guten Abend
+      morning: Guten Morgen
+    logo:
+      home_aria_label: Daybreak Startseite
+    long_term_goals:
+      percent_complete: "%{pct}% erledigt"
+    no_briefing: Kein Überblick für heute verfügbar. Schau später wieder vorbei.
+    sections:
+      action_items: Aufgaben
+      agent_activity: Agentenaktivität
+      long_term_goals: Langfristige Ziele
+    weather:
+      title: Wetter
+  locale_names:
+    de: Deutsch
+    en: English
+    es: Español
+    fr: Français
+    it: Italiano
+    pt-BR: Português (Brasil)
+    pt-PT: Português (Portugal)
+  time:
+    formats:
+      time_only: "%H:%M"

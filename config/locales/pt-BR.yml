@@ -1,0 +1,98 @@
+---
+pt-BR:
+  app:
+    name: Daybreak
+    title: Daybreak — Resumo de Hoje
+  auth:
+    email_verification:
+      body: Clique no link abaixo para verificar seu endereço de e-mail e ativar sua
+        conta Daybreak.
+      check_inbox: Verifique seu e-mail
+      expiry_note: Este link expira em 24 horas. Se você não criou uma conta Daybreak,
+        pode ignorar este e-mail.
+      greeting: Bem-vindo ao Daybreak!
+      invalid_token: Esse link de verificação é inválido ou expirou. Por favor, cadastre-se
+        novamente.
+      link_text: Verificar meu e-mail
+      required: Por favor, verifique seu e-mail antes de entrar.
+      resend: Reenviar e-mail de verificação
+      subject: Verifique seu e-mail do Daybreak
+      success: E-mail verificado. Bem-vindo ao Daybreak!
+    login:
+      email_placeholder: Endereço de e-mail
+      javascript_required: Passkey sign-in requires JavaScript. Please enable it and
+        try again.
+      submit: Continuar
+      title: Entrar
+      toggle: Já tem uma conta? Entrar
+    method:
+      choose: Como você quer entrar?
+      email_fallback_label: Ou, me envie um link por e-mail
+      passkey_description: Entrada rápida e segura com a biometria ou PIN do seu dispositivo
+      passkey_label: Usar uma chave de acesso
+    passkey:
+      add: Adicionar nova chave de acesso
+      cancel: Cancelar
+      cannot_remove_last: Você não pode remover sua última chave de acesso
+      credential_removed: Chave de acesso removida
+      credential_renamed: Chave de acesso renomeada
+      credential_saved: Chave de acesso salva com sucesso
+      manage: Gerenciar chaves de acesso
+      remove: Remover
+      remove_confirm: Tem certeza de que deseja remover esta chave de acesso?
+      rename: Renomear
+      save: Salvar
+      unnamed: Chave de acesso
+    register:
+      already_registered: Este e-mail já está cadastrado. Por favor, entre.
+      email_placeholder: Endereço de e-mail
+      submit: Continuar
+      title: Criar conta
+      toggle: Novo no Daybreak? Cadastrar-se
+    sign_out: Sair
+  dashboard:
+    action_items:
+      mark_complete: Marcar como concluído
+      no_personal_items: Sem itens pessoais
+      no_work_items: Sem itens de trabalho
+      personal_title: Tarefas – Pessoal
+      work_title: Tarefas – Trabalho
+    agent_activity:
+      completed_status: Concluído
+    back: Voltar ao painel
+    calendar:
+      no_events_today: Sem eventos hoje
+      title: Calendário
+      todays_schedule: Agenda de Hoje
+    daily_goals:
+      complete: Concluído
+      title: Metas Diárias
+    footer:
+      curated_by: Curado pelo seu assistente de IA
+      last_updated: Última atualização %{time}
+    greeting:
+      afternoon: Boa tarde
+      evening: Boa noite
+      morning: Bom dia
+    logo:
+      home_aria_label: Início do Daybreak
+    long_term_goals:
+      percent_complete: "%{pct}% concluído"
+    no_briefing: Nenhum resumo disponível para hoje. Volte em breve.
+    sections:
+      action_items: Tarefas
+      agent_activity: Atividade do Agente
+      long_term_goals: Metas de Longo Prazo
+    weather:
+      title: Clima
+  locale_names:
+    de: Deutsch
+    en: English
+    es: Español
+    fr: Français
+    it: Italiano
+    pt-BR: Português (Brasil)
+    pt-PT: Português (Portugal)
+  time:
+    formats:
+      time_only: "%H:%M"

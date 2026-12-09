@@ -1,14 +1,52 @@
 Rails.application.routes.draw do
-  # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
-
-  # Reveal health status on /up that returns 200 if the app boots with no exceptions, otherwise 500.
-  # Can be used by load balancers and uptime monitors to verify that the app is live.
+  get "status" => "status#show"
   get "up" => "rails/health#show", as: :rails_health_check
+  get "manifest" => "rails/pwa#manifest", as: :pwa_manifest
 
-  # Render dynamic PWA files from app/views/pwa/* (remember to link manifest in application.html.erb)
-  # get "manifest" => "rails/pwa#manifest", as: :pwa_manifest
-  # get "service-worker" => "rails/pwa#service_worker", as: :pwa_service_worker
+  root "dashboard#show"
 
-  # Defines the root path route ("/")
-  # root "posts#index"
+  # Session: create is the no-JS degraded path for sign-in (email in body, never GET)
+  resource :session, only: %i[create destroy]
+
+  # Email-first registration (step 1: creates pending user)
+  resource :registration, only: %i[create]
+
+  # Email verification (clicking the link in the email)
+  resources :email_verifications, only: %i[show], param: :token
+
+  # Re-send verification email for a pending user
+  namespace :email_verification do
+    resource :resend, only: %i[create]
+  end
+
+  # WebAuthn passkey registration ceremony (unauthenticated)
+  namespace :webauthn do
+    resource :registration, only: %i[create] do
+      resource :challenge, only: %i[create], module: :registration
+    end
+    resource :authentication, only: %i[create] do
+      resource :challenge, only: %i[create], module: :authentication
+    end
+  end
+
+  # Passkey management (requires authentication)
+  resources :credentials, only: %i[index create update destroy]
+  post "credentials/challenge", to: "credentials/challenges#create", as: :credentials_challenge
+
+  resource :user_preference, only: %i[update]
+
+  namespace :dashboard do
+    resources :action_item_completions, only: %i[create]
+  end
+
+  namespace :api do
+    resources :registrations, only: %i[create]
+    resources :tokens,  only: %i[create]
+    resources :catalog, only: %i[index]
+    resources :widgets, only: %i[create]
+    resources :events,  only: %i[index ]
+    namespace :agent do
+      resources :registrations, only: %i[create]
+    end
+  end
 end
