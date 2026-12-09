@@ -6,6 +6,12 @@ Sentry.init do |config|
   config.release            = ENV["APP_SHA"]
   config.send_default_pii   = false
   config.traces_sample_rate = 0.1
+  config.trace_ignore_status_codes = [ (301..303), (305..399), (401..404) ]
+
+  config.before_send_transaction = lambda do |event, _hint|
+    event.contexts.dig(:trace, :data)&.delete("messaging.message.body.size")
+    event
+  end
 
   config.before_send = lambda do |event, _hint|
     if (req = event.request)
