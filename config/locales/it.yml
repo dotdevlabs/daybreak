@@ -1,0 +1,99 @@
+---
+it:
+  app:
+    name: Daybreak
+    title: Daybreak — Il Riepilogo di Oggi
+  auth:
+    email_verification:
+      body: Clicca sul link qui sotto per verificare il tuo indirizzo e-mail e attivare
+        il tuo account Daybreak.
+      check_inbox: Controlla la tua e-mail
+      expiry_note: Questo link scade in 24 ore. Se non hai creato un account Daybreak,
+        puoi ignorare questa e-mail.
+      greeting: Benvenuto su Daybreak!
+      invalid_token: Questo link di verifica non è valido o è scaduto. Registrati
+        di nuovo.
+      link_text: Verifica la mia e-mail
+      required: Verifica la tua e-mail prima di accedere.
+      resend: Invia di nuovo l'e-mail di verifica
+      subject: Verifica la tua e-mail Daybreak
+      success: E-mail verificata. Benvenuto su Daybreak!
+    login:
+      email_placeholder: Indirizzo e-mail
+      javascript_required: Passkey sign-in requires JavaScript. Please enable it and
+        try again.
+      submit: Continua
+      title: Accedi
+      toggle: Hai già un account? Accedi
+    method:
+      choose: Come vuoi accedere?
+      email_fallback_label: Oppure, inviami un link via email
+      passkey_description: Accesso rapido e sicuro con la biometria o il PIN del tuo
+        dispositivo
+      passkey_label: Usa una passkey
+    passkey:
+      add: Aggiungi una nuova passkey
+      cancel: Annulla
+      cannot_remove_last: Non puoi rimuovere la tua ultima passkey
+      credential_removed: Passkey rimossa
+      credential_renamed: Passkey rinominata
+      credential_saved: Passkey salvata con successo
+      manage: Gestisci passkey
+      remove: Rimuovi
+      remove_confirm: Sei sicuro di voler rimuovere questa passkey?
+      rename: Rinomina
+      save: Salva
+      unnamed: Passkey
+    register:
+      already_registered: Questa e-mail è già registrata. Accedi.
+      email_placeholder: Indirizzo e-mail
+      submit: Continua
+      title: Crea account
+      toggle: Nuovo su Daybreak? Registrati
+    sign_out: Esci
+  dashboard:
+    action_items:
+      mark_complete: Segna come completato
+      no_personal_items: Nessun elemento personale
+      no_work_items: Nessun elemento di lavoro
+      personal_title: Azioni – Personale
+      work_title: Azioni – Lavoro
+    agent_activity:
+      completed_status: Completato
+    back: Torna alla dashboard
+    calendar:
+      no_events_today: Nessun evento oggi
+      title: Calendario
+      todays_schedule: Programma di Oggi
+    daily_goals:
+      complete: Completato
+      title: Obiettivi del Giorno
+    footer:
+      curated_by: Curato dal tuo assistente IA
+      last_updated: Ultimo aggiornamento %{time}
+    greeting:
+      afternoon: Buon pomeriggio
+      evening: Buonasera
+      morning: Buongiorno
+    logo:
+      home_aria_label: Home di Daybreak
+    long_term_goals:
+      percent_complete: "%{pct}% completato"
+    no_briefing: Nessun riepilogo disponibile per oggi. Torna presto.
+    sections:
+      action_items: Azioni
+      agent_activity: Attività dell'Agente
+      long_term_goals: Obiettivi a Lungo Termine
+    weather:
+      title: Meteo
+  locale_names:
+    de: Deutsch
+    en: English
+    es: Español
+    fr: Français
+    it: Italiano
+    pt-BR: Português (Brasil)
+    pt-PT: Português (Portugal)
+  time:
+    formats:
+      time_only: "%H:%M"
