@@ -4,6 +4,19 @@ require "test_helper"
 # 127.0.0.1 and localhost are different effective domains for WebAuthn validation.
 Capybara.server_host = "localhost"
 
+# Capybara 3.40.0 resets sessions with Storage.clearDataForOrigin(origin: "*"),
+# which Chrome 158+ rejects ("* is not a valid URL"). Fall back to clearing
+# cookies and local storage for the current page's origin.
+module ChromeStorageResetCompat
+  def execute_cdp(cmd, params = {})
+    super
+  rescue Selenium::WebDriver::Error::InvalidArgumentError
+    raise unless cmd == "Storage.clearDataForOrigin" && params[:origin] == "*"
+    super("Network.clearBrowserCookies", {})
+  end
+end
+Capybara::Selenium::Driver::ChromeDriver.prepend(ChromeStorageResetCompat) if defined?(Capybara::Selenium::Driver::ChromeDriver)
+
 class ApplicationSystemTestCase < ActionDispatch::SystemTestCase
   driven_by :selenium, using: :headless_chrome, screen_size: [ 1400, 1400 ]
 
