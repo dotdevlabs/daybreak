@@ -56,6 +56,30 @@ class SentryInitializerTest < ActiveSupport::TestCase
     end
   end
 
+  test "Sentry skips redirect transactions for status codes 302 and 303" do
+    with_env("SENTRY_DSN" => "https://fake@o0.ingest.sentry.io/0") do
+      load INITIALIZER_PATH
+      [ 302, 303 ].each do |status|
+        assert Sentry.configuration.trace_ignore_status_codes.any? { |code| code === status }
+      end
+    end
+  end
+
+  test "Sentry keeps job receive latency and omits job payload size" do
+    with_env("SENTRY_DSN" => "https://fake@o0.ingest.sentry.io/0") do
+      load INITIALIZER_PATH
+      transaction = Sentry.start_transaction(name: "job", op: "queue.process", sampled: true)
+      transaction.set_data("messaging.message.receive.latency", 50)
+      transaction.set_data("messaging.message.body.size", 127)
+      event = Sentry.get_current_client.event_from_transaction(transaction)
+
+      filtered_event = Sentry.configuration.before_send_transaction.call(event, {})
+
+      assert_same event, filtered_event
+      assert_equal({ "messaging.message.receive.latency" => 50 }, filtered_event.contexts.dig(:trace, :data))
+    end
+  end
+
   private
 
   def with_env(vars)
