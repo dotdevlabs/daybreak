@@ -1,6 +1,20 @@
 class OutboundMessage
   attr_reader :type, :action, :data, :account
 
+  def self.from_completion(raw_body, account:)
+    input = ApiContract.decode_json(raw_body)
+    return if ApiContract.errors("CompletionRequest", input).any?
+
+    new(
+      type: "action_items",
+      action: "item_completed",
+      data: { "context" => input.fetch("context"), "item" => input.slice("text", "priority", "link").compact },
+      account: account
+    )
+  rescue JSON::ParserError
+    nil
+  end
+
   def initialize(type:, action:, data:, account:)
     @type = type
     @action = action

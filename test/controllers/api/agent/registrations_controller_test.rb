@@ -50,6 +50,15 @@ class Api::Agent::RegistrationsControllerTest < ActionDispatch::IntegrationTest
     assert response.parsed_body.dig("errors", 0, "detail").present?
   end
 
+  test "callback registration rejects an unsupported media type without storing a URL" do
+    assert_no_difference -> { @account.agent_endpoints.count } do
+      post api_agent_registrations_url, params: "https://example.com/cb",
+        headers: auth_headers.merge("Content-Type" => "text/plain")
+    end
+    assert_response :unsupported_media_type
+    assert_equal "application/vnd.api+json", response.media_type
+  end
+
   test "multiple POSTs create multiple records under the same account" do
     post_registration(callback_url: "https://first.example.com/cb")
     post_registration(callback_url: "https://second.example.com/cb")

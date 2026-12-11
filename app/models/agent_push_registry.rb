@@ -18,7 +18,13 @@ class AgentPushRegistry
 
   def broadcast_to(account_id, event_json)
     active = @mutex.synchronize { @streams[account_id].dup }
-    active.each { |s| s.write(event_json) rescue nil }
-    active.any?
+    delivered = false
+    active.each do |stream|
+      stream.write(event_json)
+      delivered = true
+    rescue ActionController::Live::ClientDisconnected, IOError
+      unregister(account_id, stream)
+    end
+    delivered
   end
 end

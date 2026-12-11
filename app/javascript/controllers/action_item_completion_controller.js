@@ -13,9 +13,9 @@ export default class extends Controller {
     const token = document.querySelector('meta[name="csrf-token"]')?.content
     const body = {
       context: this.contextValue,
-      text: this.textValue,
-      priority: this.priorityValue
+      text: this.textValue
     }
+    if (this.priorityValue) body.priority = this.priorityValue
     if (this.linkValue) body.link = this.linkValue
     fetch(this.urlValue, {
       method: "POST",

@@ -8,28 +8,26 @@ class Dashboard::ActionItemCompletionsControllerTest < ActionDispatch::Integrati
   end
 
   setup do
-    @registry = AgentPushRegistry.instance
-    @registry.instance_variable_set(:@streams, Hash.new { |h, k| h[k] = [] })
-    sign_in_as(users(:alice))
+    user = users(:alice)
+    @account = user.account
+    @sink = StringIO.new
+    @stream = ActionController::Live::SSE.new(@sink, retry: 5000, event: "action")
+    AgentPushRegistry.instance.register(@account.id, @stream)
+    sign_in_as(user)
+  end
+
+  teardown do
+    AgentPushRegistry.instance.unregister(@account.id, @stream)
   end
 
   test "POST /dashboard/action_item_completions returns 200" do
-    mock_registry = Object.new
-    mock_registry.define_singleton_method(:broadcast_to) { |_account_id, _json| true }
-    with_push_registry(mock_registry) { post_completion }
+    post_completion
     assert_response :ok
   end
 
   test "POST /dashboard/action_item_completions delivers outbound message with correct data" do
-    captured = nil
-    mock_registry = Object.new
-    mock_registry.define_singleton_method(:broadcast_to) do |_account_id, json|
-      captured = JSON.parse(json)
-      true
-    end
-    with_push_registry(mock_registry) do
-      post_completion(context: "work", text: "Review PR", priority: "medium")
-    end
+    post_completion(context: "work", text: "Review PR", priority: "medium")
+    captured = ContractCoverage.decode_sse(@sink.string).first.fetch("data")
 
     assert_equal "action_items", captured["type"]
     assert_equal "item_completed", captured["action"]
@@ -39,38 +37,21 @@ class Dashboard::ActionItemCompletionsControllerTest < ActionDispatch::Integrati
   end
 
   test "POST /dashboard/action_item_completions omits nil priority from item data" do
-    captured = nil
-    mock_registry = Object.new
-    mock_registry.define_singleton_method(:broadcast_to) do |_account_id, json|
-      captured = JSON.parse(json)
-      true
-    end
-    with_push_registry(mock_registry) { post_completion(priority: nil) }
+    post_completion(priority: nil)
+    captured = ContractCoverage.decode_sse(@sink.string).first.fetch("data")
 
     assert_not captured.dig("data", "item").key?("priority")
   end
 
   test "POST /dashboard/action_item_completions includes link in outbound message when present" do
-    captured = nil
-    mock_registry = Object.new
-    mock_registry.define_singleton_method(:broadcast_to) do |_account_id, json|
-      captured = JSON.parse(json)
-      true
-    end
-    with_push_registry(mock_registry) do
-      post_completion(link: "https://example.com/pr")
-    end
+    post_completion(link: "https://example.com/pr")
+    captured = ContractCoverage.decode_sse(@sink.string).first.fetch("data")
     assert_equal "https://example.com/pr", captured.dig("data", "item", "link")
   end
 
   test "POST /dashboard/action_item_completions omits link from outbound message when absent" do
-    captured = nil
-    mock_registry = Object.new
-    mock_registry.define_singleton_method(:broadcast_to) do |_account_id, json|
-      captured = JSON.parse(json)
-      true
-    end
-    with_push_registry(mock_registry) { post_completion }
+    post_completion
+    captured = ContractCoverage.decode_sse(@sink.string).first.fetch("data")
     assert_not captured.dig("data", "item").key?("link")
   end
 end

@@ -5,11 +5,15 @@ class AppStatus
       id: "current",
       attributes: {
         version:    ENV["APP_VERSION"],
-        sha:        ENV["APP_SHA"],
+        sha:        producer_commit,
         db_version: current_db_version
       },
       links: { self: "/status" }
     }
+  end
+
+  def self.producer_commit
+    ENV["APP_SHA"].presence
   end
 
   def self.current_db_version

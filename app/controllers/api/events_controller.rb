@@ -8,8 +8,8 @@ module Api
       response.headers["X-Accel-Buffering"] = "no"
 
       account_id = Current.account.id
-      sse = SSE.new(response.stream, retry: 5000, event: "connected")
-      sse.write({ status: "connected" })
+      sse = SSE.new(response.stream, retry: 5000, event: "action")
+      sse.write({ status: "connected" }, event: "connected")
 
       AgentPushRegistry.instance.register(account_id, sse)
 

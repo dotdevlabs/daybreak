@@ -1,0 +1,6 @@
+# The repository harness exercises the assistant protocol. No external clients are registered.
+harnesses:
+  - id: assistant-protocol-harness
+    kind: in_repository
+    runner: AssistantProtocolHarness
+external_clients: []

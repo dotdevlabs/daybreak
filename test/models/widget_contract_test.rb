@@ -1,61 +1,80 @@
 require "test_helper"
 
 class WidgetContractTest < ActiveSupport::TestCase
-  CONTRACT_PATH = Rails.root.join("public/widget_contract.json")
-  CONTRACT = JSON.parse(CONTRACT_PATH.read)
-
-  test "contract file is valid JSON" do
-    assert CONTRACT.is_a?(Hash)
-  end
-
-  test "contract type enum matches WidgetMessage::WIDGET_TYPES" do
-    contract_types = CONTRACT.dig("properties", "type", "enum")
-    assert_equal WidgetMessage::WIDGET_TYPES.sort, contract_types.sort
-  end
-
-  test "contract defines a schema entry for each widget type" do
-    WidgetMessage::WIDGET_TYPES.each do |widget_type|
-      assert CONTRACT.dig("$defs", widget_type),
-             "Contract missing $defs entry for #{widget_type}"
+  test "committed publications match the current OpenAPI bytes" do
+    ApiContract::Publication.new.files.each do |path, expected|
+      assert_equal expected.b, Rails.root.join(path).binread, "Run bin/rails api_contract:generate"
     end
   end
 
-  test "each contract example is accepted by WidgetMessage" do
-    WidgetMessage::WIDGET_TYPES.each do |widget_type|
-      examples = CONTRACT.dig("$defs", widget_type, "examples") || []
-      assert examples.any?, "Contract has no examples for #{widget_type}"
-      examples.each_with_index do |example, i|
-        msg = WidgetMessage.new(type: widget_type, data: example)
-        assert msg.valid?,
-               "Contract example #{i} for #{widget_type} rejected: #{msg.errors.full_messages}"
+  test "the build stamps both publications with the producer commit" do
+    revision = "a" * 40
+    files = ApiContract::Publication.new(producer_commit: revision).files
+    metadata = JSON.parse(files.fetch(ApiContract::Publication::ARTIFACT)).fetch("x-contract")
+    assert_equal revision, metadata.fetch("producer_commit")
+    assert_equal Digest::SHA256.hexdigest(ApiContract::PATH.binread), metadata.fetch("sha256")
+    assert_equal ApiContract.version, metadata.fetch("version")
+    assert_includes files.fetch(ApiContract::Publication::REFERENCE), revision
+  end
+
+  test "published references resolve and examples validate against the transport envelope" do
+    contract = JSON.parse(Rails.root.join(ApiContract::Publication::ARTIFACT).read)
+    validator = JSONSchemer.schema(contract)
+    assert validator.valid_schema?
+    assert_equal ApiContract.widget_types.sort, contract.fetch("x-widgets").keys.sort
+    walk(contract) do |node, keys|
+      validator.ref(node.fetch("$ref")) if node.key?("$ref")
+      node.fetch("examples", []).each do |example|
+        assert_schema validator.ref(ApiContract.pointer(*keys)), example
+      end
+    end
+    contract.fetch("x-widgets").each do |type, ref|
+      definition = contract.fetch("$defs").fetch(ref.split("/").last)
+      examples = definition.fetch("examples")
+      assert examples.any?
+      examples.each do |example|
+        assert_schema validator, ApiContract.widget_request(type, example)
+        message = WidgetMessage.new(type: type, data: example)
+        assert message.valid?, message.errors.inspect
+      end
+    end
+    contract.dig("x-outbound", "events").each_value { |ref| validator.ref(ref) }
+    validator.ref(contract.dig("x-outbound", "callback"))
+  end
+
+  test "OpenAPI references resolve and examples match their schemas" do
+    openapi = JSONSchemer.openapi(ApiContract.document)
+    assert openapi.valid?, openapi.validate.to_a.inspect
+    walk(ApiContract.document) do |node, keys|
+      openapi.ref(node.fetch("$ref")) if node["$ref"].is_a?(String)
+      if node["examples"].is_a?(Array)
+        node.fetch("examples").each { |example| assert_schema openapi.ref(ApiContract.pointer(*keys)), example }
+      end
+      if node.key?("schema") && node.key?("example")
+        assert_schema openapi.ref(ApiContract.pointer(*keys, "schema")), node.fetch("example")
+      end
+      if node.key?("schema") && node["examples"].is_a?(Hash)
+        node.fetch("examples").each_value do |example|
+          assert_schema openapi.ref(ApiContract.pointer(*keys, "schema")), example.fetch("value")
+        end
       end
     end
   end
 
-  test "contract defines outbound key with delivery endpoints" do
-    outbound = CONTRACT["outbound"]
-    assert outbound, "Contract missing top-level 'outbound' key"
-    assert_equal "GET /api/events", outbound["events_endpoint"]
-    assert_equal "POST /api/agent/registrations", outbound["registration_endpoint"]
-    assert outbound["message_format"], "outbound missing message_format"
+  private
+
+  def assert_schema(validator, example)
+    errors = validator.validate(example).to_a
+    assert_empty errors, errors.map { |error| error.fetch("error") }.join("\n")
   end
 
-  test "contract $defs includes outbound_action with required fields" do
-    schema = CONTRACT.dig("$defs", "outbound_action")
-    assert schema, "Contract missing $defs/outbound_action"
-    assert_equal %w[type action data].sort, schema["required"].sort
-    assert_equal [ "action_items" ], schema.dig("properties", "type", "enum")
-    assert_equal [ "item_completed" ], schema.dig("properties", "action", "enum")
-  end
-
-  test "outbound_action examples have correct structure" do
-    examples = CONTRACT.dig("$defs", "outbound_action", "examples") || []
-    assert examples.any?, "outbound_action has no examples"
-    examples.each_with_index do |example, i|
-      assert_equal "action_items", example["type"], "Example #{i}: wrong type"
-      assert_equal "item_completed", example["action"], "Example #{i}: wrong action"
-      assert example.dig("data", "context"), "Example #{i}: missing data.context"
-      assert example.dig("data", "item", "text"), "Example #{i}: missing data.item.text"
+  def walk(node, keys = [], &block)
+    case node
+    when Hash
+      yield node, keys
+      node.each { |key, child| walk(child, [ *keys, key ], &block) unless %w[example examples].include?(key) }
+    when Array
+      node.each_with_index { |child, index| walk(child, [ *keys, index ], &block) }
     end
   end
 end

@@ -11,7 +11,7 @@ module Api
           prev:  nil,
           next:  nil
         },
-        meta: { total_count: catalog.size }
+        meta: { total_count: catalog.size, contract: ApiContract.metadata }
       )
     end
   end

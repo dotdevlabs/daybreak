@@ -95,7 +95,8 @@ class Api::WidgetsControllerTest < ActionDispatch::IntegrationTest
     )
     assert_response :unprocessable_entity
     errors = response.parsed_body["errors"].map { |e| e["detail"] }
-    assert_includes errors.join, "done must be a boolean"
+    assert_includes errors.join, "not a boolean"
+    assert_equal "/data/attributes/data/work/0/done", response.parsed_body.dig("errors", 0, "source", "pointer")
   end
 
   test "action_items with non-string link returns 422 with error" do
@@ -105,7 +106,8 @@ class Api::WidgetsControllerTest < ActionDispatch::IntegrationTest
     )
     assert_response :unprocessable_entity
     errors = response.parsed_body["errors"].map { |e| e["detail"] }
-    assert_includes errors.join, "link must be a string"
+    assert_includes errors.join, "not a string"
+    assert_equal "/data/attributes/data/personal/0/link", response.parsed_body.dig("errors", 0, "source", "pointer")
   end
 
   # --- authentication ---
@@ -136,29 +138,30 @@ class Api::WidgetsControllerTest < ActionDispatch::IntegrationTest
     post_widget(type: "unknown_type", data: {})
     assert_response :unprocessable_entity
     error = response.parsed_body.dig("errors", 0, "detail")
-    assert_includes error, "unknown_type"
-    assert_includes error, "not a recognized widget type"
+    assert_includes error, "discriminator"
+    assert_equal "/data/attributes", response.parsed_body.dig("errors", 0, "source", "pointer")
   end
 
   test "missing required field returns 422 with field error" do
     post_widget(type: "date_calendar", data: { "events" => [ { "time" => "09:00" } ] })
     assert_response :unprocessable_entity
     errors = response.parsed_body["errors"].map { |e| e["detail"] }
-    assert_includes errors.join, "title is required"
+    assert_includes errors.join, "title"
+    assert_equal "/data/attributes/data/events/0", response.parsed_body.dig("errors", 0, "source", "pointer")
   end
 
   test "wrong data shape for array type returns 422" do
     post_widget(type: "long_term_goals", data: { "not" => "an array" })
     assert_response :unprocessable_entity
     errors = response.parsed_body["errors"].map { |e| e["detail"] }
-    assert_includes errors.join, "must be an array"
+    assert_includes errors.join, "not an array"
   end
 
   test "wrong data shape for object type returns 422" do
     post_widget(type: "weather", data: [])
     assert_response :unprocessable_entity
     errors = response.parsed_body["errors"].map { |e| e["detail"] }
-    assert_includes errors.join, "must be an object"
+    assert_includes errors.join, "not an object"
   end
 
   # --- upsert behavior ---
