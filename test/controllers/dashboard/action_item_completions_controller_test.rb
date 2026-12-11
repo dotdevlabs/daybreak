@@ -27,7 +27,7 @@ class Dashboard::ActionItemCompletionsControllerTest < ActionDispatch::Integrati
 
   test "POST /dashboard/action_item_completions delivers outbound message with correct data" do
     post_completion(context: "work", text: "Review PR", priority: "medium")
-    captured = ContractCoverage.decode_sse(@sink.string).first.fetch("data")
+    captured = delivered_action
 
     assert_equal "action_items", captured["type"]
     assert_equal "item_completed", captured["action"]
@@ -38,20 +38,27 @@ class Dashboard::ActionItemCompletionsControllerTest < ActionDispatch::Integrati
 
   test "POST /dashboard/action_item_completions omits nil priority from item data" do
     post_completion(priority: nil)
-    captured = ContractCoverage.decode_sse(@sink.string).first.fetch("data")
+    captured = delivered_action
 
     assert_not captured.dig("data", "item").key?("priority")
   end
 
   test "POST /dashboard/action_item_completions includes link in outbound message when present" do
     post_completion(link: "https://example.com/pr")
-    captured = ContractCoverage.decode_sse(@sink.string).first.fetch("data")
+    captured = delivered_action
     assert_equal "https://example.com/pr", captured.dig("data", "item", "link")
   end
 
   test "POST /dashboard/action_item_completions omits link from outbound message when absent" do
     post_completion
-    captured = ContractCoverage.decode_sse(@sink.string).first.fetch("data")
+    captured = delivered_action
     assert_not captured.dig("data", "item").key?("link")
+  end
+
+  private
+
+  def delivered_action
+    ContractCoverage.observe_frames(@sink.string)
+    ContractCoverage.decode_sse(@sink.string).first.fetch("data")
   end
 end
