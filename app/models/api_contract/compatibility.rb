@@ -169,14 +169,29 @@ class ApiContract::Compatibility
   end
 
   def compare_schema(before, after, label, direction)
-    old, candidate = @documents.zip([ before, after ]).map { |document, schema| target(document, schema) }
-    pair = [ old.object_id, candidate.object_id ]
+    old, *old_siblings = schema_target(@base, before)
+    candidate, *new_siblings = schema_target(@candidate, after)
+    pair = [ old.object_id, candidate.object_id, direction, *old_siblings, *new_siblings ]
     entered = @active_schemas.add?(pair)
     return unless entered
 
     compare_shape(old, candidate, label, direction)
+    [ old_siblings.size, new_siblings.size ].max.times do |index|
+      compare_shape(old_siblings.fetch(index, {}), new_siblings.fetch(index, {}), "#{label} reference siblings", direction)
+    end
   ensure
     @active_schemas.delete(pair) if entered
+  end
+
+  def schema_target(document, schema)
+    siblings = []
+    resolved = target(document, schema) do |reference|
+      if document.fetch("openapi").start_with?("3.1.")
+        constraints = reference.except("$ref", *ANNOTATIONS)
+        siblings << constraints unless constraints.empty?
+      end
+    end
+    [ resolved, *siblings ]
   end
 
   def compare_shape(old, candidate, label, direction)
@@ -265,8 +280,8 @@ class ApiContract::Compatibility
     end
     %w[anyOf oneOf allOf].each do |keyword|
       next if keyword == "oneOf" && old_mapping && candidate_mapping &&
-        old.fetch("oneOf", []).map { |branch| branch["$ref"] }.sort == old_mapping.values.sort &&
-        candidate.fetch("oneOf", []).map { |branch| branch["$ref"] }.sort == candidate_mapping.values.sort
+        mapping_covers_alternatives?(old, old_mapping) &&
+        mapping_covers_alternatives?(candidate, candidate_mapping)
 
       before, after = old.fetch(keyword, []), candidate.fetch(keyword, [])
       if before.size != after.size
@@ -275,6 +290,12 @@ class ApiContract::Compatibility
         before.zip(after).each_with_index { |(a, b), index| compare_schema(a, b, "#{label} #{keyword}[#{index}]", direction) }
       end
     end
+  end
+
+  def mapping_covers_alternatives?(schema, mapping)
+    branches = schema.fetch("oneOf", [])
+    branches.all? { |branch| branch.is_a?(Hash) && branch.except(*ANNOTATIONS).keys == [ "$ref" ] } &&
+      branches.map { |branch| branch.fetch("$ref") }.sort == mapping.values.sort
   end
 
   def types(schema)
@@ -325,6 +346,7 @@ class ApiContract::Compatibility
   def target(document, definition)
     visited = Set.new
     while definition.is_a?(Hash) && definition.key?("$ref")
+      yield definition if block_given?
       reference = definition.fetch("$ref")
       raise "Only local OpenAPI references are supported: #{reference}" unless reference.start_with?("#/")
       raise "Cyclic OpenAPI reference: #{reference}" unless visited.add?(reference)

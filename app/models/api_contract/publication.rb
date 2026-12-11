@@ -14,17 +14,18 @@ class ApiContract::Publication
     widget_endpoint, widget_operation = operation("createWidgetMessage")
     events_endpoint, events_operation = operation("streamAgentEvents")
     registration_endpoint, = operation("createAgentRegistration")
-    widget_ref = widget_operation.dig("requestBody", "content", "application/vnd.api+json", "schema", "$ref")
+    widget_schema = widget_operation.dig("requestBody", "content", "application/vnd.api+json", "schema")
     frames = events_operation.dig("responses", "200", "x-sse-frames").transform_values { |schema| schema.fetch("$ref") }
     callback = ApiContract.document.dig("webhooks", "actionCallback", "post", "requestBody", "content", "application/json", "schema", "$ref")
     definitions = {}
 
-    [ widget_ref, callback, *frames.values ].each { |ref| add_definition(ref, definitions) }
+    request_schema = publish_schema(widget_schema, definitions)
+    [ callback, *frames.values ].each { |ref| add_definition(ref, definitions) }
 
     {
       "$schema" => "https://json-schema.org/draft/2020-12/schema",
       "$id" => "/widget_contract.json",
-      "$ref" => published_ref(widget_ref),
+      **request_schema,
       "$defs" => definitions,
       "description" => widget_operation.fetch("description"),
       "x-contract" => @metadata,
@@ -46,9 +47,13 @@ class ApiContract::Publication
     return if definitions.key?(name)
 
     definitions[name] = nil
-    definitions[name] = ApiContract.json_schema(ApiContract.resolve(ApiContract.schema_ref(name))) do |nested_ref|
+    definitions[name] = publish_schema(ApiContract.resolve(ApiContract.schema_ref(name)), definitions)
+  end
+
+  def publish_schema(schema, definitions)
+    ApiContract.json_schema(schema) do |nested_ref, siblings|
       add_definition(nested_ref, definitions)
-      { "$ref" => published_ref(nested_ref) }
+      { "$ref" => published_ref(nested_ref) }.merge(siblings)
     end
   end
 

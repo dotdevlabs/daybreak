@@ -42,6 +42,41 @@ class WidgetContractTest < ActiveSupport::TestCase
     validator.ref(contract.dig("x-outbound", "callback"))
   end
 
+  test "a widget request constraint beside a reference is published and requires a major bump" do
+    properties = ApiContract.resolve(ApiContract.schema_ref("LongTermGoalsMessage")).fetch("properties")
+    original = properties.fetch("data")
+    example = ApiContract.widget_schema("long_term_goals").fetch("examples").first
+    one_goal = ApiContract.widget_request("long_term_goals", example)
+    two_goals = ApiContract.widget_request("long_term_goals", example * 2)
+    request_ref = ApiContract.schema_ref("WidgetMessageRequest")
+    assert JSONSchemer.openapi(ApiContract.document).ref(request_ref).valid?(two_goals)
+
+    properties["data"] = original.merge("maxItems" => 1)
+    candidate = ApiContract.document.deep_dup
+    candidate.fetch("info").merge!(
+      "version" => "2.0.1",
+      "x-changelog" => [ { "version" => "2.0.1", "level" => "patch", "summary" => "Limit long-term goals" } ]
+    )
+
+    artifact = ApiContract::Publication.new.widget_contract
+    runtime = JSONSchemer.openapi(candidate).ref(request_ref)
+    published = JSONSchemer.schema(artifact)
+    [ runtime, published ].each do |validator|
+      assert validator.valid?(one_goal)
+      assert_not validator.valid?(two_goals)
+    end
+    catalog = WidgetCatalog.all.find { |widget| widget.id == "long_term_goals" }
+    assert JSONSchemer.schema(catalog.schema).valid?(example)
+    assert_not JSONSchemer.schema(catalog.schema).valid?(example * 2)
+
+    report = ApiContract::Compatibility.compare(ApiContract.bytes, YAML.dump(candidate))
+    assert_equal "major", report.fetch(:level)
+    assert_includes report.fetch(:errors), "Version 2.0.1 must increase from 2.0.0 by at least major"
+    assert report.fetch(:changes).any? { |change| change.fetch(:node).include?("reference siblings maxItems") }
+  ensure
+    properties["data"] = original if original
+  end
+
   test "OpenAPI references resolve and examples match their schemas" do
     openapi = JSONSchemer.openapi(ApiContract.document)
     assert openapi.valid?, openapi.validate.to_a.inspect

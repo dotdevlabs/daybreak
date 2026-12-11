@@ -44,10 +44,13 @@ class ApiContract
     end
 
     def widget_definitions
-      @widget_definitions ||= resolve(schema_ref("WidgetMessageAttributes"))
-        .fetch("discriminator").fetch("mapping").transform_values do |message_ref|
-          resolve(message_ref).fetch("properties").fetch("data").fetch("$ref")
-        end.freeze
+      widget_payload_schemas.transform_values { |schema| schema.fetch("$ref") }
+    end
+
+    def widget_payload_schemas
+      resolve(schema_ref("WidgetMessageAttributes")).fetch("discriminator").fetch("mapping").transform_values do |message_ref|
+        resolve(message_ref).fetch("properties").fetch("data")
+      end
     end
 
     def widget_types
@@ -63,9 +66,9 @@ class ApiContract
     end
 
     def json_schema(schema, &reference)
-      return reference.call(schema.fetch("$ref")) if schema.key?("$ref")
+      return schema unless schema.is_a?(Hash)
 
-      result = schema.except("x-briefing-column", "discriminator")
+      result = schema.except("$ref", "x-briefing-column", "discriminator")
       %w[items additionalProperties not propertyNames].each do |key|
         result[key] = json_schema(result[key], &reference) if result[key].is_a?(Hash)
       end
@@ -75,7 +78,9 @@ class ApiContract
       %w[oneOf anyOf allOf].each do |key|
         result[key] = result.fetch(key).map { |entry| json_schema(entry, &reference) } if result.key?(key)
       end
-      result
+      return result unless schema.key?("$ref")
+
+      reference.call(schema.fetch("$ref"), result)
     end
 
     def widget_request(type, data)
