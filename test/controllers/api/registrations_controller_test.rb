@@ -10,7 +10,7 @@ class Api::RegistrationsControllerTest < ActionDispatch::IntegrationTest
     assert_kind_of String, data["id"]
     token = data.dig("attributes", "token")
     assert token.present?, "token must not be blank"
-    assert_match %r{\A/api/tokens/\d+\z}, data.dig("links", "self")
+    assert_not data.key?("links")
   end
 
   test "returned token is valid bearer for protected endpoints" do

@@ -1,15 +1,16 @@
 module Dashboard
   class ActionItemCompletionsController < ApplicationController
+    rescue_from ActionController::InvalidAuthenticityToken, ActionDispatch::Http::Parameters::ParseError do
+      head :unprocessable_entity
+    end
+
     def create
-      OutboundMessage.new(
-        type: "action_items",
-        action: "item_completed",
-        data: {
-          "context" => params[:context],
-          "item" => { "text" => params[:text], "priority" => params[:priority], "link" => params[:link] }.compact
-        },
-        account: Current.user.account
-      ).deliver
+      return head :unprocessable_entity unless request.media_type == "application/json"
+
+      message = OutboundMessage.from_completion(request.raw_post, account: Current.user.account)
+      return head :unprocessable_entity unless message
+
+      message.deliver
       head :ok
     end
   end

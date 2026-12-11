@@ -1,11 +1,12 @@
 module Api
   class ApplicationController < ActionController::API
     before_action :authenticate_api_token!
+    rescue_from ActionDispatch::Http::Parameters::ParseError, with: :render_invalid_json
 
     private
 
     def authenticate_api_token!
-      bearer = request.headers["Authorization"]&.delete_prefix("Bearer ")&.strip
+      bearer = request.headers["Authorization"]&.match(/\ABearer[ ]+(\S+)\z/i)&.[](1)
       unless bearer.present?
         return render_jsonapi_errors([ "Unauthorized" ], status: :unauthorized)
       end
@@ -26,9 +27,19 @@ module Api
     end
 
     def render_jsonapi_errors(messages, status:)
-      errors = Array(messages).map { |msg| { detail: msg } }
+      errors = messages.map { |message| message.is_a?(Hash) ? message : { detail: message } }
       render json: { errors: errors }, status: status,
              content_type: "application/vnd.api+json"
+    end
+
+    def render_invalid_json
+      render_jsonapi_errors([ "Request body must be valid JSON" ], status: :unprocessable_entity)
+    end
+
+    def require_jsonapi_media_type
+      return if request.media_type == "application/vnd.api+json"
+
+      render_jsonapi_errors([ "Content-Type must be application/vnd.api+json" ], status: :unsupported_media_type)
     end
   end
 end

@@ -27,6 +27,8 @@ gem "postmark-rails"
 # Internationalization
 gem "rails-i18n"
 
+gem "json_schemer", "~> 2.5"
+
 # Passwordless passkey authentication (WebAuthn)
 gem "webauthn"
 

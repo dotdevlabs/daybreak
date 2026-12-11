@@ -1,630 +1,801 @@
-openapi: 3.0.3
+openapi: 3.1.0
 info:
-  title: Daybreak Agent API
-  version: "1"
-  description: >
-    Widget message protocol for the Daybreak agent surface.
-    The agent sends messages to create/update widgets; user actions on widgets
-    are sent back to the agent via SSE push or registered callback.
-
+  title: Daybreak Assistant API
+  version: 2.0.0
+  description: Assistants replace individual widgets on today's account briefing. Daybreak sends user actions over SSE or a registered HTTP callback.
+  x-changelog:
+    - version: 2.0.0
+      level: major
+      summary: Typed widget transport, strict validation and explicit action events.
+      migration:
+        - Send the JSON:API envelope to POST /api/widgets with data.type set to widget_messages and the widget name and payload in data.attributes.widget_type and data.attributes.data.
+        - Remove undeclared fields and correct invalid types, enums and constraints. A rejected submission returns 422 without writing the briefing.
+        - Use Content-Type application/vnd.api+json for widget and callback registration requests. Other media types return 415.
+        - Keep daily_goals as a keyed object and long_term_goals and agent_activity as arrays.
+        - Use the catalog collection URL. Individual widget, catalog, token and callback registration resources no longer advertise self links.
+        - Listen for the action SSE event. The connected event is reserved for the handshake. Callback action bodies retain the same shape.
+        - In the published JSON Schema, use x-widgets to find payload definitions and x-outbound to locate the SSE and callback schemas.
 servers:
   - url: /api
-
 security:
   - bearerAuth: []
-
+x-browser-routes:
+  html:
+    - GET /
+    - POST /session
+    - DELETE /session
+    - POST /registration
+    - 'GET /email_verifications/:token'
+    - POST /email_verification/resend
+    - GET /credentials
+    - POST /credentials
+    - 'PATCH /credentials/:id'
+    - 'PUT /credentials/:id'
+    - 'DELETE /credentials/:id'
+    - PATCH /user_preference
+    - PUT /user_preference
+  browser_only:
+    - GET /manifest
+    - POST /webauthn/registration/challenge
+    - POST /webauthn/registration
+    - POST /webauthn/authentication/challenge
+    - POST /webauthn/authentication
+    - POST /credentials/challenge
+  framework:
+    - MOUNT /cable
+    - GET /up
+    - GET /recede_historical_location
+    - GET /resume_historical_location
+    - GET /refresh_historical_location
+    - POST /rails/action_mailbox/postmark/inbound_emails
+    - POST /rails/action_mailbox/relay/inbound_emails
+    - POST /rails/action_mailbox/sendgrid/inbound_emails
+    - GET /rails/action_mailbox/mandrill/inbound_emails
+    - POST /rails/action_mailbox/mandrill/inbound_emails
+    - POST /rails/action_mailbox/mailgun/inbound_emails/mime
+    - GET /rails/conductor/action_mailbox/inbound_emails
+    - POST /rails/conductor/action_mailbox/inbound_emails
+    - GET /rails/conductor/action_mailbox/inbound_emails/new
+    - 'GET /rails/conductor/action_mailbox/inbound_emails/:id'
+    - GET /rails/conductor/action_mailbox/inbound_emails/sources/new
+    - POST /rails/conductor/action_mailbox/inbound_emails/sources
+    - 'POST /rails/conductor/action_mailbox/:inbound_email_id/reroute'
+    - 'POST /rails/conductor/action_mailbox/:inbound_email_id/incinerate'
+    - 'GET /rails/active_storage/blobs/redirect/:signed_id/*filename'
+    - 'GET /rails/active_storage/blobs/proxy/:signed_id/*filename'
+    - 'GET /rails/active_storage/blobs/:signed_id/*filename'
+    - 'GET /rails/active_storage/representations/redirect/:signed_blob_id/:variation_key/*filename'
+    - 'GET /rails/active_storage/representations/proxy/:signed_blob_id/:variation_key/*filename'
+    - 'GET /rails/active_storage/representations/:signed_blob_id/:variation_key/*filename'
+    - 'GET /rails/active_storage/disk/:encoded_key/*filename'
+    - 'PUT /rails/active_storage/disk/:encoded_token'
+    - POST /rails/active_storage/direct_uploads
+paths:
+  /status:
+    servers: &root_servers [{url: /}]
+    get:
+      operationId: getDeployStatus
+      summary: Read deployment and database migration metadata
+      security: []
+      responses:
+        '200':
+          description: Current deploy status
+          content:
+            application/vnd.api+json:
+              schema: {$ref: '#/components/schemas/StatusResponse'}
+  /registrations:
+    post:
+      operationId: createRegistration
+      summary: Create a separate account and mint its bearer token
+      security: []
+      responses:
+        '201': &token_response
+          description: Token minted and returned once
+          content:
+            application/vnd.api+json:
+              schema: {$ref: '#/components/schemas/TokenResponse'}
+  /tokens:
+    post:
+      operationId: createApiToken
+      summary: Mint a bearer token for the signed-in account
+      security: &session_security [{browserSession: []}]
+      responses:
+        '201': *token_response
+        '401': &unauthorized
+          description: Missing or invalid credentials
+          content:
+            application/vnd.api+json:
+              schema: {$ref: '#/components/schemas/ErrorResponse'}
+  /catalog:
+    get:
+      operationId: listWidgetTypes
+      summary: Read widget types, their data schemas and producer metadata
+      responses:
+        '200':
+          description: Account-authorized widget catalog
+          content:
+            application/vnd.api+json:
+              schema: {$ref: '#/components/schemas/CatalogResponse'}
+        '401': *unauthorized
+  /widgets:
+    post:
+      operationId: createWidgetMessage
+      summary: Replace one widget on today's briefing for the bearer token's account
+      description: Send application/vnd.api+json with data.type set to widget_messages, the widget name at data.attributes.widget_type, and the widget payload at data.attributes.data. Use finite numbers and strings without null characters.
+      requestBody:
+        required: true
+        content:
+          application/vnd.api+json:
+            schema: {$ref: '#/components/schemas/WidgetMessageRequest'}
+      responses:
+        '201':
+          description: Widget saved
+          content:
+            application/vnd.api+json:
+              schema: {$ref: '#/components/schemas/WidgetMessageResponse'}
+        '401': *unauthorized
+        '415': &unsupported_media
+          description: Request media type must be application/vnd.api+json
+          content:
+            application/vnd.api+json:
+              schema: {$ref: '#/components/schemas/ErrorResponse'}
+        '422': &invalid
+          description: Malformed JSON or validation failure
+          content:
+            application/vnd.api+json:
+              schema: {$ref: '#/components/schemas/ErrorResponse'}
+      x-scenarios:
+        - {name: every published widget example, widget_examples: true, status: 201}
+        - {name: no bearer token, authenticated: false, status: 401}
+        - {name: unsupported media, media_type: text/plain, widget_type: weather, payload: {}, status: 415}
+        - {name: malformed JSON, raw: '{', status: 422}
+        - {name: non-object body, body: [], status: 422}
+        - {name: missing resource, body: {}, status: 422}
+        - {name: non-object resource, body: {data: 1}, status: 422}
+        - {name: wrong resource type, body: {data: {type: widgets, attributes: {widget_type: weather, data: {}}}}, status: 422}
+        - {name: non-object attributes, body: {data: {type: widget_messages, attributes: []}}, status: 422}
+        - {name: unknown widget type, widget_type: unknown, payload: {}, status: 422}
+        - {name: missing payload, body: {data: {type: widget_messages, attributes: {widget_type: weather}}}, status: 422}
+        - {name: wrong scalar, widget_type: weather, payload: {current_temp: warm}, status: 422}
+        - {name: wrong container, widget_type: long_term_goals, payload: {}, status: 422}
+        - {name: wrong array item, widget_type: date_calendar, payload: {events: [1]}, status: 422}
+        - {name: wrong map value, widget_type: daily_goals, payload: {steps: 5}, status: 422}
+        - {name: missing required leaf, widget_type: weather, payload: {hourly: [{hour: 9AM}]}, status: 422}
+        - {name: invalid enum, widget_type: weather, payload: {unit: K}, status: 422}
+        - {name: unrepresentable number, raw: '{"data":{"type":"widget_messages","attributes":{"widget_type":"weather","data":{"current_temp":1e400}}}}', status: 422}
+        - {name: null character in string, raw: '{"data":{"type":"widget_messages","attributes":{"widget_type":"weather","data":{"location":"new\nline\u0000"}}}}', status: 422}
+        - {name: null character in map key, raw: '{"data":{"type":"widget_messages","attributes":{"widget_type":"daily_goals","data":{"a\u0000":{"label":"Steps","current":1,"target":2,"unit":"steps"}}}}}', status: 422}
+        - {name: blank title, widget_type: date_calendar, payload: {events: [{title: ' '}]}, status: 422}
+        - {name: undeclared leaf, widget_type: action_items, payload: {work: [{text: Review, unknown: true}]}, status: 422}
+        - {name: undeclared envelope field, body: {data: {type: widget_messages, attributes: {widget_type: weather, data: {}}}, unknown: true}, status: 422}
+  /events:
+    get:
+      operationId: streamAgentEvents
+      summary: Stream account-scoped assistant events
+      description: Sends a connected frame immediately, a ping every 15 seconds and action frames when a user completes an item.
+      responses:
+        '200':
+          description: Live Server-Sent Events stream
+          headers:
+            Cache-Control: {required: true, schema: {type: string, const: no-cache}}
+            X-Accel-Buffering: {required: true, schema: {type: string, const: 'no'}}
+          content:
+            text/event-stream:
+              schema: {type: string, minLength: 1}
+          x-sse-frames:
+            connected: {$ref: '#/components/schemas/ConnectedFrame'}
+            ping: {$ref: '#/components/schemas/PingFrame'}
+            action: {$ref: '#/components/schemas/ActionFrame'}
+        '401': *unauthorized
+  /agent/registrations:
+    post:
+      operationId: createAgentRegistration
+      summary: Register the fallback callback URL for the authenticated account
+      requestBody:
+        required: true
+        content:
+          application/vnd.api+json:
+            schema: {$ref: '#/components/schemas/AgentRegistrationRequest'}
+            example: {data: {type: agent_registrations, attributes: {callback_url: 'https://agent.example.com/daybreak/callback'}}}
+      responses:
+        '201':
+          description: Callback registration created
+          content:
+            application/vnd.api+json:
+              schema: {$ref: '#/components/schemas/AgentRegistrationResponse'}
+        '401': *unauthorized
+        '415': *unsupported_media
+        '422': *invalid
+  /widget_contract.json:
+    servers: *root_servers
+    get:
+      operationId: getWidgetContract
+      summary: Read the generated JSON Schema for widget requests and outbound actions
+      x-boundary: static-artifact
+      security: []
+      parameters:
+        - {name: If-Modified-Since, in: header, schema: {type: string, minLength: 1}}
+        - {name: Range, in: header, schema: {type: string, pattern: '^bytes='}}
+      responses:
+        '200':
+          description: Generated JSON Schema document
+          headers:
+            Last-Modified: &last_modified {required: true, schema: {type: string, minLength: 1}}
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/PublishedContract'}
+        '206':
+          description: One or more requested byte ranges of the document
+          headers:
+            Last-Modified: *last_modified
+            Content-Range: {schema: {type: string, pattern: '^bytes [0-9]+-[0-9]+/[0-9]+$'}}
+          content:
+            application/json:
+              x-body-encoding: raw
+              schema: {type: string, minLength: 1}
+        '304': {description: The published document is unchanged}
+        '416':
+          description: Requested byte range is unsatisfiable
+          headers:
+            Content-Range: {required: true, schema: {type: string, pattern: '^bytes \*/[0-9]+$'}}
+          content:
+            application/json:
+              x-body-encoding: raw
+              schema: {type: string, minLength: 1}
+  /dashboard/action_item_completions:
+    servers: *root_servers
+    post:
+      operationId: completeActionItem
+      summary: Deliver an action item completion from the browser dashboard
+      description: Uses the signed browser session and Rails CSRF protection. The latest registered callback is used when no stream is active for the account.
+      x-boundary: browser-session
+      x-outbound-webhook: actionCallback
+      security: *session_security
+      parameters:
+        - {name: X-CSRF-Token, in: header, required: true, schema: {type: string, minLength: 1}}
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/CompletionRequest'}
+      responses:
+        '200': {description: 'Completion accepted, with an empty body'}
+        '302':
+          description: Browser session required
+          headers:
+            Location: {required: true, schema: {type: string, format: uri-reference}}
+          content:
+            text/html:
+              schema: {type: string}
+        '422': {description: Invalid completion body or CSRF verification failed}
+webhooks:
+  actionCallback:
+    post:
+      operationId: receiveActionCallback
+      summary: Receive the account's action at the registered callback URL
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/OutboundAction'}
+      responses:
+        default: {description: Callback response is ignored by Daybreak}
 components:
   securitySchemes:
-    bearerAuth:
-      type: http
-      scheme: bearer
-
+    bearerAuth: {type: http, scheme: bearer}
+    browserSession: {type: apiKey, in: cookie, name: session_id}
   schemas:
-    ResourceLinks:
+    WidgetMessageRequest:
       type: object
-      properties:
-        self:
-          type: string
-          format: uri-reference
-
-    CollectionLinks:
-      type: object
-      required: [self]
-      properties:
-        self:
-          type: string
-          format: uri-reference
-        first:
-          type: string
-          format: uri-reference
-          nullable: true
-        last:
-          type: string
-          format: uri-reference
-          nullable: true
-        prev:
-          type: string
-          format: uri-reference
-          nullable: true
-        next:
-          type: string
-          format: uri-reference
-          nullable: true
-
-    CollectionMeta:
-      type: object
-      required: [total_count]
-      properties:
-        total_count:
-          type: integer
-          minimum: 0
-
-    StatusAttributes:
-      type: object
-      required: [version, sha, db_version]
-      properties:
-        version:
-          type: string
-          nullable: true
-        sha:
-          type: string
-          nullable: true
-        db_version:
-          type: string
-          nullable: true
-
-    JsonApiResourceObject:
-      type: object
-      required: [type, id, attributes]
-      properties:
-        type:
-          type: string
-        id:
-          type: string
-        attributes:
-          type: object
-        relationships:
-          type: object
-        links:
-          $ref: '#/components/schemas/ResourceLinks'
-
-    JsonApiEnvelope:
-      type: object
+      additionalProperties: false
       required: [data]
       properties:
         data:
-          oneOf:
-            - $ref: '#/components/schemas/JsonApiResourceObject'
-            - type: array
-              items:
-                $ref: '#/components/schemas/JsonApiResourceObject'
-
-    JsonApiError:
+          type: object
+          additionalProperties: false
+          required: [type, attributes]
+          properties:
+            type: &widget_resource_type {type: string, const: widget_messages}
+            attributes: {$ref: '#/components/schemas/WidgetMessageAttributes'}
+    WidgetMessageAttributes:
+      discriminator:
+        propertyName: widget_type
+        mapping:
+          date_calendar: '#/components/schemas/DateCalendarMessage'
+          weather: '#/components/schemas/WeatherMessage'
+          daily_goals: '#/components/schemas/DailyGoalsMessage'
+          action_items: '#/components/schemas/ActionItemsMessage'
+          long_term_goals: '#/components/schemas/LongTermGoalsMessage'
+          agent_activity: '#/components/schemas/AgentActivityMessage'
+      oneOf:
+        - {$ref: '#/components/schemas/DateCalendarMessage'}
+        - {$ref: '#/components/schemas/WeatherMessage'}
+        - {$ref: '#/components/schemas/DailyGoalsMessage'}
+        - {$ref: '#/components/schemas/ActionItemsMessage'}
+        - {$ref: '#/components/schemas/LongTermGoalsMessage'}
+        - {$ref: '#/components/schemas/AgentActivityMessage'}
+    DateCalendarMessage:
       type: object
-      required: [detail]
+      additionalProperties: false
+      required: &widget_attributes [widget_type, data]
       properties:
-        detail:
-          type: string
-
-    JsonApiErrors:
+        widget_type: {type: string, const: date_calendar}
+        data: {$ref: '#/components/schemas/WidgetDataDateCalendar'}
+    WeatherMessage:
       type: object
+      additionalProperties: false
+      required: *widget_attributes
+      properties:
+        widget_type: {type: string, const: weather}
+        data: {$ref: '#/components/schemas/WidgetDataWeather'}
+    DailyGoalsMessage:
+      type: object
+      additionalProperties: false
+      required: *widget_attributes
+      properties:
+        widget_type: {type: string, const: daily_goals}
+        data: {$ref: '#/components/schemas/WidgetDataDailyGoals'}
+    ActionItemsMessage:
+      type: object
+      additionalProperties: false
+      required: *widget_attributes
+      properties:
+        widget_type: {type: string, const: action_items}
+        data: {$ref: '#/components/schemas/WidgetDataActionItems'}
+    LongTermGoalsMessage:
+      type: object
+      additionalProperties: false
+      required: *widget_attributes
+      properties:
+        widget_type: {type: string, const: long_term_goals}
+        data: {$ref: '#/components/schemas/WidgetDataLongTermGoals'}
+    AgentActivityMessage:
+      type: object
+      additionalProperties: false
+      required: *widget_attributes
+      properties:
+        widget_type: {type: string, const: agent_activity}
+        data: {$ref: '#/components/schemas/WidgetDataAgentActivity'}
+    WidgetDataDateCalendar:
+      title: Date/Calendar Widget
+      description: Calendar events for the current day.
+      x-briefing-column: calendar_data
+      type: object
+      additionalProperties: false
+      properties:
+        events:
+          type: array
+          items:
+            type: object
+            additionalProperties: false
+            required: [title]
+            properties:
+              title: &nonblank {type: string, minLength: 1, pattern: '\S', not: &null_character {type: string, pattern: '\u0000'}}
+              time: &string {type: string, not: *null_character}
+              duration_minutes: {type: integer, minimum: 0}
+              dot_color: *string
+      examples:
+        - events: [{title: Team standup, time: '09:00', duration_minutes: 15, dot_color: '#D4916E'}]
+    WidgetDataWeather:
+      title: Weather Widget
+      description: Current conditions and hourly forecast.
+      x-briefing-column: weather_data
+      type: object
+      additionalProperties: false
+      properties:
+        location: *string
+        current_temp: &number {type: number}
+        unit: {type: string, enum: [F, C]}
+        condition: *string
+        hi: *number
+        lo: *number
+        hourly:
+          type: array
+          items:
+            type: object
+            additionalProperties: false
+            required: [hour, temp]
+            properties:
+              hour: *nonblank
+              temp: *number
+              condition: *string
+              is_current: {type: boolean}
+      examples:
+        - location: San Francisco
+          current_temp: 68
+          unit: F
+          condition: Partly Cloudy
+          hi: 72
+          lo: 63
+          hourly: [{hour: 9AM, temp: 63, condition: Foggy, is_current: true}]
+    WidgetDataDailyGoals:
+      title: Daily Goals Widget
+      description: Map from goal identifier to progress goal. Completion is inferred from current and target when status is omitted.
+      x-briefing-column: daily_goals_data
+      type: object
+      propertyNames: *string
+      additionalProperties: {$ref: '#/components/schemas/DailyGoal'}
+      examples:
+        - steps: {label: Steps, current: 4200, target: 10000, unit: steps, status: in_progress}
+    DailyGoal:
+      type: object
+      additionalProperties: false
+      required: [label, current, target, unit]
+      properties:
+        label: *string
+        current: *number
+        target: *number
+        unit: *string
+        status: {type: string, enum: [complete, in_progress]}
+    WidgetDataActionItems:
+      title: Action Items Widget
+      description: Personal and work action items. An omitted done flag is equivalent to false.
+      x-briefing-column: action_items_data
+      type: object
+      additionalProperties: false
+      properties:
+        personal: &action_list {type: array, items: {$ref: '#/components/schemas/ActionItem'}}
+        work: *action_list
+      examples:
+        - personal: [{text: Call dentist, priority: high, done: false, link: 'https://example.com/dentist'}]
+          work: [{text: Review PR, priority: medium, done: false, link: 'https://example.com/pr'}]
+    ActionItem:
+      type: object
+      additionalProperties: false
+      required: [text]
+      properties:
+        text: *nonblank
+        priority: &priority {type: string, enum: [high, medium, low]}
+        done: {type: boolean}
+        link: *string
+    WidgetDataLongTermGoals:
+      title: Long-Term Goals Widget
+      description: List of long-term goals with progress tracking.
+      x-briefing-column: long_term_goals_data
+      type: array
+      items:
+        type: object
+        additionalProperties: false
+        required: [text, progress, target, unit]
+        properties:
+          text: *nonblank
+          progress: *number
+          target: *number
+          unit: *nonblank
+          insight: *string
+          subtitle: *string
+      examples:
+        - - {text: Read 24 books, progress: 9, target: 24, unit: books, insight: On track, subtitle: 9 of 24 books}
+    WidgetDataAgentActivity:
+      title: Agent Activity Widget
+      description: List of recent assistant activity entries.
+      x-briefing-column: agent_activity_data
+      type: array
+      items:
+        type: object
+        additionalProperties: false
+        required: [text, timestamp]
+        properties:
+          text: *nonblank
+          timestamp: {type: string, format: date-time}
+          icon: *string
+          body: *string
+          status: {type: string, enum: [Completed, Pending]}
+      examples:
+        - - {text: Fetched weather, timestamp: '2026-08-09T09:00:00Z', icon: cloud, body: Updated today's forecast, status: Completed}
+    WidgetTypeName:
+      type: string
+      oneOf:
+        - {$ref: '#/components/schemas/DateCalendarMessage/properties/widget_type'}
+        - {$ref: '#/components/schemas/WeatherMessage/properties/widget_type'}
+        - {$ref: '#/components/schemas/DailyGoalsMessage/properties/widget_type'}
+        - {$ref: '#/components/schemas/ActionItemsMessage/properties/widget_type'}
+        - {$ref: '#/components/schemas/LongTermGoalsMessage/properties/widget_type'}
+        - {$ref: '#/components/schemas/AgentActivityMessage/properties/widget_type'}
+    WidgetMessageResponse:
+      type: object
+      additionalProperties: false
+      required: [data]
+      properties:
+        data:
+          type: object
+          additionalProperties: false
+          required: &resource_required [type, id, attributes]
+          properties:
+            type: *widget_resource_type
+            id: &iso_date {type: string, format: date}
+            attributes:
+              type: object
+              additionalProperties: false
+              required: [widget_type, date]
+              properties:
+                widget_type: {$ref: '#/components/schemas/WidgetTypeName'}
+                date: *iso_date
+    TokenResponse:
+      type: object
+      additionalProperties: false
+      required: [data]
+      properties:
+        data:
+          type: object
+          additionalProperties: false
+          required: *resource_required
+          properties:
+            type: {type: string, const: api_tokens}
+            id: &numeric_id {type: string, pattern: '^[0-9]+$'}
+            attributes:
+              type: object
+              additionalProperties: false
+              required: [token]
+              properties:
+                token: {type: string, minLength: 1}
+    AgentRegistrationRequest:
+      type: object
+      additionalProperties: false
+      required: [data]
+      properties:
+        data:
+          type: object
+          additionalProperties: false
+          required: [type, attributes]
+          properties:
+            type: &registration_type {type: string, const: agent_registrations}
+            attributes: {$ref: '#/components/schemas/AgentRegistrationAttributes'}
+    AgentRegistrationAttributes:
+      type: object
+      additionalProperties: false
+      required: [callback_url]
+      properties:
+        callback_url: {type: string, format: uri, pattern: '^https?://[^/?#]+'}
+    AgentRegistrationResponse:
+      type: object
+      additionalProperties: false
+      required: [data]
+      properties:
+        data:
+          type: object
+          additionalProperties: false
+          required: *resource_required
+          properties:
+            type: *registration_type
+            id: *numeric_id
+            attributes: {$ref: '#/components/schemas/AgentRegistrationAttributes'}
+    StatusResponse:
+      type: object
+      additionalProperties: false
+      required: [data]
+      properties:
+        data:
+          type: object
+          additionalProperties: false
+          required: [type, id, attributes, links]
+          properties:
+            type: {type: string, const: status}
+            id: {type: string, const: current}
+            attributes:
+              type: object
+              additionalProperties: false
+              required: [version, sha, db_version]
+              properties:
+                version: &nullable_string {type: [string, 'null']}
+                sha: *nullable_string
+                db_version: *nullable_string
+            links:
+              type: object
+              additionalProperties: false
+              required: [self]
+              properties:
+                self: {type: string, const: /status}
+    CatalogResponse:
+      type: object
+      additionalProperties: false
+      required: [data, links, meta]
+      properties:
+        data:
+          type: array
+          items: {$ref: '#/components/schemas/WidgetTypeResource'}
+        links: {$ref: '#/components/schemas/CollectionLinks'}
+        meta:
+          type: object
+          additionalProperties: false
+          required: [total_count, contract]
+          properties:
+            total_count: {type: integer, minimum: 0}
+            contract: {$ref: '#/components/schemas/ContractMetadata'}
+    WidgetTypeResource:
+      type: object
+      additionalProperties: false
+      required: *resource_required
+      properties:
+        type: {type: string, const: widget_types}
+        id: {$ref: '#/components/schemas/WidgetTypeName'}
+        attributes:
+          type: object
+          additionalProperties: false
+          required: [name, description, schema]
+          properties:
+            name: *nonblank
+            description: *nonblank
+            schema: {$ref: '#/components/schemas/SchemaNode'}
+    CollectionLinks:
+      type: object
+      additionalProperties: false
+      required: [self, first, last, prev, next]
+      properties:
+        self: &catalog_link {type: string, const: /api/catalog}
+        first: *catalog_link
+        last: *catalog_link
+        prev: {type: 'null'}
+        next: {type: 'null'}
+    ContractMetadata:
+      type: object
+      additionalProperties: false
+      required: [version, sha256, producer_commit]
+      properties:
+        version: {type: string, pattern: '^[0-9]+\.[0-9]+\.[0-9]+$'}
+        sha256: {type: string, pattern: '^[a-f0-9]{64}$'}
+        producer_commit: *nullable_string
+    ErrorResponse:
+      type: object
+      additionalProperties: false
       required: [errors]
       properties:
         errors:
           type: array
+          minItems: 1
           items:
-            $ref: '#/components/schemas/JsonApiError'
-
-    WidgetMessageAttributes:
+            type: object
+            additionalProperties: false
+            required: [detail]
+            properties:
+              detail: {type: string, minLength: 1}
+              source:
+                type: object
+                additionalProperties: false
+                required: [pointer]
+                properties:
+                  pointer: {type: string, pattern: '^(/|$)'}
+    CompletionRequest:
       type: object
-      required: [widget_type]
+      additionalProperties: false
+      required: [context, text]
       properties:
-        widget_type:
-          type: string
-          enum:
-            - date_calendar
-            - weather
-            - daily_goals
-            - action_items
-            - long_term_goals
-            - agent_activity
-        data:
-          type: object
-          description: >
-            Widget data payload. Shape varies by type — see the widget catalog
-            (GET /api/catalog) for each type's schema.
-
-    WidgetMessageResponseAttributes:
+        context: &context {type: string, enum: [personal, work]}
+        text: *nonblank
+        priority:
+          oneOf:
+            - *priority
+            - {type: 'null'}
+        link: {type: [string, 'null'], not: *null_character}
+    OutboundAction:
       type: object
-      required: [widget_type, date]
-      properties:
-        widget_type:
-          type: string
-        date:
-          type: string
-          format: date
-
-    WidgetTypeAttributes:
-      type: object
-      required: [name, description, schema]
-      properties:
-        name:
-          type: string
-        description:
-          type: string
-        schema:
-          type: object
-
-    ApiTokenAttributes:
-      type: object
-      required: [token]
-      properties:
-        token:
-          type: string
-          description: Bearer token for API authentication. Store this value; it is returned only once.
-
-    AgentRegistrationAttributes:
-      type: object
-      required: [callback_url]
-      properties:
-        callback_url:
-          type: string
-          format: uri
-
-    OutboundActionData:
-      type: object
+      additionalProperties: false
       required: [type, action, data]
-      description: >
-        Message pushed from Daybreak to the agent (via SSE or callback POST)
-        when a user acts on a widget.
       properties:
-        type:
-          type: string
-          enum: [action_items]
-        action:
-          type: string
-          enum: [item_completed]
+        type: {type: string, const: action_items}
+        action: {type: string, const: item_completed}
         data:
           type: object
+          additionalProperties: false
           required: [context, item]
           properties:
-            context:
-              type: string
-              enum: [personal, work]
+            context: *context
             item:
               type: object
+              additionalProperties: false
               required: [text]
               properties:
-                text:
-                  type: string
-                priority:
-                  type: string
-                  enum: [high, medium, low]
-                link:
-                  type: string
-                  description: URL the item links to, if set on the item
-
-paths:
-  /status:
-    servers:
-      - url: /
-    get:
-      operationId: getDeployStatus
-      summary: Application deploy status
-      security: []
-      description: >
-        Returns application version, commit SHA (baked in at Docker build time),
-        and the current database schema migration version. version and sha are
-        null when the image was built without those build args.
-      responses:
-        "200":
-          description: Current deploy status
-          content:
-            application/vnd.api+json:
-              schema:
-                type: object
-                required: [data]
-                properties:
-                  data:
-                    type: object
-                    required: [type, id, attributes]
-                    properties:
-                      type:
-                        type: string
-                        enum: [status]
-                      id:
-                        type: string
-                        enum: [current]
-                      attributes:
-                        $ref: '#/components/schemas/StatusAttributes'
-                      links:
-                        $ref: '#/components/schemas/ResourceLinks'
-              example:
-                data:
-                  type: status
-                  id: current
-                  attributes:
-                    version: "1.2.3"
-                    sha: "abc1234"
-                    db_version: "20260811000254"
-                  links:
-                    self: /status
-
-  /registrations:
-    post:
-      operationId: createRegistration
-      summary: Create a new account and mint a bound API token
-      description: >
-        Creates a new account and returns an API token bound to that account.
-        Use this path when no browser session is available (headless / programmatic agents).
-        No authentication is required.
-      security: []
-      requestBody:
-        required: false
-      responses:
-        "201":
-          description: Account created, token returned
-          content:
-            application/vnd.api+json:
-              schema:
-                type: object
-                required: [data]
-                properties:
-                  data:
-                    type: object
-                    required: [type, id, attributes]
-                    properties:
-                      type:
-                        type: string
-                        enum: [api_tokens]
-                      id:
-                        type: string
-                      attributes:
-                        $ref: '#/components/schemas/ApiTokenAttributes'
-              example:
-                data:
-                  type: api_tokens
-                  id: "1"
-                  attributes:
-                    token: "a3f7b91c2d6e..."
-
-  /tokens:
-    post:
-      operationId: createApiToken
-      summary: Create an API token for the signed-in user
-      description: >
-        Mints a new bearer token for the authenticated user's account.
-        Requires an active browser session (signed_in cookie).
-        The returned token must be stored by the caller and presented as a Bearer
-        token in the Authorization header on all other API requests.
-      responses:
-        "201":
-          description: Token created
-          content:
-            application/vnd.api+json:
-              schema:
-                type: object
-                required: [data]
-                properties:
-                  data:
-                    type: object
-                    required: [type, id, attributes]
-                    properties:
-                      type:
-                        type: string
-                        enum: [api_tokens]
-                      id:
-                        type: string
-                      attributes:
-                        $ref: '#/components/schemas/ApiTokenAttributes'
-              example:
-                data:
-                  type: api_tokens
-                  id: "1"
-                  attributes:
-                    token: "a3f7b91c2d6e..."
-        "401":
-          description: Unauthorized — no valid browser session
-          content:
-            application/vnd.api+json:
-              schema:
-                $ref: '#/components/schemas/JsonApiErrors'
-
-  /catalog:
-    get:
-      operationId: listWidgetTypes
-      summary: List available widget types and their message schemas
-      responses:
-        "200":
-          description: Array of widget type definitions
-          content:
-            application/vnd.api+json:
-              schema:
-                type: object
-                required: [data]
-                properties:
-                  data:
-                    type: array
-                    items:
-                      type: object
-                      required: [type, id, attributes]
-                      properties:
-                        type:
-                          type: string
-                          enum: [widget_types]
-                        id:
-                          type: string
-                        attributes:
-                          $ref: '#/components/schemas/WidgetTypeAttributes'
-                        links:
-                          $ref: '#/components/schemas/ResourceLinks'
-                  links:
-                    $ref: '#/components/schemas/CollectionLinks'
-                  meta:
-                    $ref: '#/components/schemas/CollectionMeta'
-              example:
-                data:
-                  - type: widget_types
-                    id: weather
-                    attributes:
-                      name: Weather Widget
-                      description: Current conditions and hourly forecast.
-                      schema:
-                        type: object
-                        properties:
-                          location:
-                            type: string
-                    links:
-                      self: /api/catalog/weather
-                links:
-                  self: /api/catalog
-                  first: /api/catalog
-                  last: /api/catalog
-                  prev: null
-                  next: null
-                meta:
-                  total_count: 6
-        "401":
-          description: Unauthorized
-          content:
-            application/vnd.api+json:
-              schema:
-                $ref: '#/components/schemas/JsonApiErrors'
-
-  /widgets:
-    post:
-      operationId: createWidgetMessage
-      summary: Create or update a widget for today
-      requestBody:
-        required: true
-        content:
-          application/vnd.api+json:
-            schema:
+                text: *nonblank
+                priority: *priority
+                link: *string
+      examples:
+        - {type: action_items, action: item_completed, data: {context: personal, item: {text: Call dentist, priority: high, link: 'https://example.com/dentist'}}}
+    ConnectedFrame:
+      type: object
+      additionalProperties: false
+      required: [event, retry, data]
+      properties:
+        event: {type: string, const: connected}
+        retry: &retry {type: integer, const: 5000}
+        data:
+          type: object
+          additionalProperties: false
+          required: [status]
+          properties:
+            status: {type: string, const: connected}
+    PingFrame:
+      type: object
+      additionalProperties: false
+      required: [event, retry, data]
+      properties:
+        event: {type: string, const: ping}
+        retry: *retry
+        data:
+          type: object
+          additionalProperties: false
+          required: [type]
+          properties:
+            type: {type: string, const: ping}
+    ActionFrame:
+      type: object
+      additionalProperties: false
+      required: [event, retry, data]
+      properties:
+        event: {type: string, const: action}
+        retry: *retry
+        data: {$ref: '#/components/schemas/OutboundAction'}
+    PublishedContract:
+      type: object
+      additionalProperties: false
+      required: [$schema, $id, $ref, $defs, description, x-contract, x-widget-endpoint, x-widgets, x-outbound]
+      properties:
+        $schema: {type: string, const: 'https://json-schema.org/draft/2020-12/schema'}
+        $id: {type: string, const: /widget_contract.json}
+        $ref: {type: string, const: '#/$defs/WidgetMessageRequest'}
+        $defs:
+          type: object
+          additionalProperties: {$ref: '#/components/schemas/SchemaNode'}
+        description: *nonblank
+        x-contract: {$ref: '#/components/schemas/ContractMetadata'}
+        x-widget-endpoint: {type: string, pattern: '^POST /'}
+        x-widgets:
+          type: object
+          additionalProperties: &published_pointer {type: string, pattern: '^#/\$defs/'}
+        x-outbound:
+          type: object
+          additionalProperties: false
+          required: [events_endpoint, registration_endpoint, events, callback]
+          properties:
+            events_endpoint: {type: string, pattern: '^GET /'}
+            registration_endpoint: {type: string, pattern: '^POST /'}
+            events:
               type: object
-              required: [data]
-              properties:
-                data:
-                  type: object
-                  required: [type, attributes]
-                  properties:
-                    type:
-                      type: string
-                      enum: [widget_messages]
-                    attributes:
-                      $ref: '#/components/schemas/WidgetMessageAttributes'
-            examples:
-              weather:
-                summary: Weather widget
-                value:
-                  data:
-                    type: widget_messages
-                    attributes:
-                      widget_type: weather
-                      data:
-                        location: San Francisco
-                        current_temp: 68
-                        unit: F
-                        condition: Partly Cloudy
-                        hourly:
-                          - hour: 9AM
-                            temp: 63
-                            condition: Foggy
-              date_calendar:
-                summary: Date/Calendar widget
-                value:
-                  data:
-                    type: widget_messages
-                    attributes:
-                      widget_type: date_calendar
-                      data:
-                        events:
-                          - title: Team standup
-                            time: "09:00"
-                            duration_minutes: 15
-              daily_goals:
-                summary: Daily Goals widget
-                value:
-                  data:
-                    type: widget_messages
-                    attributes:
-                      widget_type: daily_goals
-                      data:
-                        steps:
-                          label: Steps
-                          current: 4200
-                          target: 10000
-                          unit: steps
-              action_items:
-                summary: Action Items widget
-                value:
-                  data:
-                    type: widget_messages
-                    attributes:
-                      widget_type: action_items
-                      data:
-                        personal:
-                          - text: Call dentist
-                            priority: high
-                            done: true
-                            link: https://example.com/dentist
-                        work:
-                          - text: Review PR
-                            priority: medium
-                            link: https://example.com/pr
-              long_term_goals:
-                summary: Long-Term Goals widget
-                value:
-                  data:
-                    type: widget_messages
-                    attributes:
-                      widget_type: long_term_goals
-                      data:
-                        - text: Read 24 books this year
-                          progress: 9
-                          target: 24
-                          unit: books
-              agent_activity:
-                summary: Agent Activity widget
-                value:
-                  data:
-                    type: widget_messages
-                    attributes:
-                      widget_type: agent_activity
-                      data:
-                        - text: Fetched weather data
-                          timestamp: "2026-08-09T09:00:00Z"
-                          icon: cloud
-      responses:
-        "201":
-          description: Widget updated successfully
-          content:
-            application/vnd.api+json:
-              schema:
-                type: object
-                required: [data]
-                properties:
-                  data:
-                    type: object
-                    required: [type, id, attributes]
-                    properties:
-                      type:
-                        type: string
-                        enum: [widget_messages]
-                      id:
-                        type: string
-                        description: ISO 8601 date string for today
-                      attributes:
-                        $ref: '#/components/schemas/WidgetMessageResponseAttributes'
-              example:
-                data:
-                  type: widget_messages
-                  id: "2026-08-10"
-                  attributes:
-                    widget_type: weather
-                    date: "2026-08-10"
-        "401":
-          description: Unauthorized
-          content:
-            application/vnd.api+json:
-              schema:
-                $ref: '#/components/schemas/JsonApiErrors'
-        "422":
-          description: Validation error
-          content:
-            application/vnd.api+json:
-              schema:
-                $ref: '#/components/schemas/JsonApiErrors'
-
-  /events:
-    get:
-      operationId: streamAgentEvents
-      summary: SSE stream for outbound agent events
-      description: >
-        Establishes a Server-Sent Events stream. The agent receives outbound
-        action messages (see OutboundActionData schema) when users interact with
-        widgets. The connection sends periodic ping events to keep it alive.
-      responses:
-        "200":
-          description: SSE stream established
-          content:
-            text/event-stream:
-              schema:
-                type: string
-                description: SSE-formatted event stream
-          x-sse-event-schema:
-            $ref: '#/components/schemas/OutboundActionData'
-        "401":
-          description: Unauthorized
-          content:
-            application/vnd.api+json:
-              schema:
-                $ref: '#/components/schemas/JsonApiErrors'
-
-  /agent/registrations:
-    post:
-      operationId: createAgentRegistration
-      summary: Register or update the agent callback URL
-      description: >
-        Registers a callback URL for the agent. When a user acts on a widget
-        and no SSE connection is active, Daybreak will POST the OutboundActionData
-        payload to this URL.
-      requestBody:
-        required: true
-        content:
-          application/vnd.api+json:
-            schema:
-              type: object
-              required: [data]
-              properties:
-                data:
-                  type: object
-                  required: [type, attributes]
-                  properties:
-                    type:
-                      type: string
-                      enum: [agent_registrations]
-                    attributes:
-                      $ref: '#/components/schemas/AgentRegistrationAttributes'
-            example:
-              data:
-                type: agent_registrations
-                attributes:
-                  callback_url: https://agent.example.com/daybreak/callback
-      responses:
-        "201":
-          description: Registration created successfully
-          content:
-            application/vnd.api+json:
-              schema:
-                type: object
-                required: [data]
-                properties:
-                  data:
-                    type: object
-                    required: [type, id, attributes]
-                    properties:
-                      type:
-                        type: string
-                        enum: [agent_registrations]
-                      id:
-                        type: string
-                      attributes:
-                        $ref: '#/components/schemas/AgentRegistrationAttributes'
-              example:
-                data:
-                  type: agent_registrations
-                  id: "42"
-                  attributes:
-                    callback_url: https://agent.example.com/daybreak/callback
-        "401":
-          description: Unauthorized
-          content:
-            application/vnd.api+json:
-              schema:
-                $ref: '#/components/schemas/JsonApiErrors'
-        "422":
-          description: Validation error
-          content:
-            application/vnd.api+json:
-              schema:
-                $ref: '#/components/schemas/JsonApiErrors'
+              additionalProperties: *published_pointer
+            callback: *published_pointer
+    SchemaNode:
+      description: JSON Schema vocabulary used by Daybreak's generated documents.
+      type: object
+      additionalProperties: false
+      properties:
+        $ref: *published_pointer
+        type: {type: string, enum: [object, array, string, number, integer, boolean]}
+        title: *string
+        description: *string
+        format: *string
+        pattern: *string
+        minLength: {type: integer, minimum: 0}
+        minimum: *number
+        const: {$ref: '#/components/schemas/JsonValue'}
+        enum:
+          type: array
+          items: *string
+        required:
+          type: array
+          items: *string
+        properties:
+          type: object
+          additionalProperties: {$ref: '#/components/schemas/SchemaNode'}
+        additionalProperties:
+          oneOf:
+            - {type: boolean}
+            - {$ref: '#/components/schemas/SchemaNode'}
+        items: {$ref: '#/components/schemas/SchemaNode'}
+        not: {$ref: '#/components/schemas/SchemaNode'}
+        propertyNames: {$ref: '#/components/schemas/SchemaNode'}
+        oneOf:
+          type: array
+          items: {$ref: '#/components/schemas/SchemaNode'}
+        examples:
+          type: array
+          items: {$ref: '#/components/schemas/JsonValue'}
+    JsonValue:
+      description: A non-null JSON literal embedded in the published examples and constants.
+      oneOf:
+        - {type: boolean}
+        - {type: number}
+        - {type: string}
+        - type: array
+          items: {$ref: '#/components/schemas/JsonValue'}
+        - type: object
+          additionalProperties: {$ref: '#/components/schemas/JsonValue'}

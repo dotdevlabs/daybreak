@@ -1,18 +1,22 @@
 module Api
   module Agent
     class RegistrationsController < Api::ApplicationController
+      before_action :require_jsonapi_media_type
+
       def create
-        raw = JSON.parse(request.body.read)
-        attrs = raw.dig("data", "attributes") || {}
-        @endpoint = Current.account.agent_endpoints.build(callback_url: attrs["callback_url"])
+        document = ApiContract.decode_json(request.raw_post)
+        errors = ApiContract.errors("AgentRegistrationRequest", document)
+        return render_jsonapi_errors(errors, status: :unprocessable_entity) if errors.any?
+
+        attrs = document.fetch("data").fetch("attributes")
+        @endpoint = Current.account.agent_endpoints.build(callback_url: attrs.fetch("callback_url"))
 
         if @endpoint.save
           render_jsonapi(
             data: {
               type: "agent_registrations",
               id: @endpoint.id.to_s,
-              attributes: { callback_url: @endpoint.callback_url },
-              links: { self: "/api/agent/registrations/#{@endpoint.id}" }
+              attributes: { callback_url: @endpoint.callback_url }
             },
             status: :created
           )
@@ -21,8 +25,7 @@ module Api
                                 status: :unprocessable_entity)
         end
       rescue JSON::ParserError
-        render_jsonapi_errors([ "Request body must be valid JSON" ],
-                              status: :unprocessable_entity)
+        render_invalid_json
       end
     end
   end

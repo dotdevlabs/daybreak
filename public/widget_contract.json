@@ -1,36 +1,115 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "/widget_contract.json",
-  "title": "Daybreak Widget Message",
-  "description": "Message format for the Daybreak agent widget protocol v1. POST to /api/widgets with Authorization: Bearer <token>. Sending a message replaces all of that widget's data for today on the authenticated account's surface. Obtain a token via POST /api/registrations (programmatic/headless) or POST /api/tokens (browser session required).",
-  "type": "object",
-  "required": ["type", "data"],
-  "properties": {
-    "type": {
-      "type": "string",
-      "enum": ["date_calendar", "weather", "daily_goals", "action_items", "long_term_goals", "agent_activity"],
-      "description": "Widget to update. Sending a message replaces all of that widget's data for today."
-    },
-    "data": {
-      "description": "Widget data payload. Shape varies by type — see $defs for each type's schema and examples."
-    }
-  },
+  "$ref": "#/$defs/WidgetMessageRequest",
   "$defs": {
-    "date_calendar": {
+    "WidgetMessageRequest": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "data"
+      ],
+      "properties": {
+        "data": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "attributes"
+          ],
+          "properties": {
+            "type": {
+              "type": "string",
+              "const": "widget_messages"
+            },
+            "attributes": {
+              "$ref": "#/$defs/WidgetMessageAttributes"
+            }
+          }
+        }
+      }
+    },
+    "WidgetMessageAttributes": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/DateCalendarMessage"
+        },
+        {
+          "$ref": "#/$defs/WeatherMessage"
+        },
+        {
+          "$ref": "#/$defs/DailyGoalsMessage"
+        },
+        {
+          "$ref": "#/$defs/ActionItemsMessage"
+        },
+        {
+          "$ref": "#/$defs/LongTermGoalsMessage"
+        },
+        {
+          "$ref": "#/$defs/AgentActivityMessage"
+        }
+      ]
+    },
+    "DateCalendarMessage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "widget_type",
+        "data"
+      ],
+      "properties": {
+        "widget_type": {
+          "type": "string",
+          "const": "date_calendar"
+        },
+        "data": {
+          "$ref": "#/$defs/WidgetDataDateCalendar"
+        }
+      }
+    },
+    "WidgetDataDateCalendar": {
       "title": "Date/Calendar Widget",
       "description": "Calendar events for the current day.",
       "type": "object",
+      "additionalProperties": false,
       "properties": {
         "events": {
           "type": "array",
           "items": {
             "type": "object",
-            "required": ["title"],
+            "additionalProperties": false,
+            "required": [
+              "title"
+            ],
             "properties": {
-              "title": { "type": "string", "description": "Event title (required)" },
-              "time": { "type": "string", "description": "Event time, e.g. '09:00'" },
-              "duration_minutes": { "type": "integer", "description": "Duration in minutes" },
-              "dot_color": { "type": "string", "description": "CSS color for event dot, e.g. '#D4916E'" }
+              "title": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S",
+                "not": {
+                  "type": "string",
+                  "pattern": "\\u0000"
+                }
+              },
+              "time": {
+                "type": "string",
+                "not": {
+                  "type": "string",
+                  "pattern": "\\u0000"
+                }
+              },
+              "duration_minutes": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "dot_color": {
+                "type": "string",
+                "not": {
+                  "type": "string",
+                  "pattern": "\\u0000"
+                }
+              }
             }
           }
         }
@@ -38,34 +117,101 @@
       "examples": [
         {
           "events": [
-            { "title": "Team standup", "time": "09:00", "duration_minutes": 15 },
-            { "title": "Design review", "time": "14:00", "duration_minutes": 60 },
-            { "title": "End-of-day wrap-up", "time": "17:00" }
+            {
+              "title": "Team standup",
+              "time": "09:00",
+              "duration_minutes": 15,
+              "dot_color": "#D4916E"
+            }
           ]
         }
       ]
     },
-    "weather": {
+    "WeatherMessage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "widget_type",
+        "data"
+      ],
+      "properties": {
+        "widget_type": {
+          "type": "string",
+          "const": "weather"
+        },
+        "data": {
+          "$ref": "#/$defs/WidgetDataWeather"
+        }
+      }
+    },
+    "WidgetDataWeather": {
       "title": "Weather Widget",
       "description": "Current conditions and hourly forecast.",
       "type": "object",
+      "additionalProperties": false,
       "properties": {
-        "location": { "type": "string", "description": "Location name" },
-        "current_temp": { "type": "number", "description": "Current temperature" },
-        "unit": { "type": "string", "enum": ["F", "C"], "description": "Temperature unit" },
-        "condition": { "type": "string", "description": "Current weather condition, e.g. 'Sunny'" },
-        "hi": { "type": "number", "description": "Daily high temperature" },
-        "lo": { "type": "number", "description": "Daily low temperature" },
+        "location": {
+          "type": "string",
+          "not": {
+            "type": "string",
+            "pattern": "\\u0000"
+          }
+        },
+        "current_temp": {
+          "type": "number"
+        },
+        "unit": {
+          "type": "string",
+          "enum": [
+            "F",
+            "C"
+          ]
+        },
+        "condition": {
+          "type": "string",
+          "not": {
+            "type": "string",
+            "pattern": "\\u0000"
+          }
+        },
+        "hi": {
+          "type": "number"
+        },
+        "lo": {
+          "type": "number"
+        },
         "hourly": {
           "type": "array",
           "items": {
             "type": "object",
-            "required": ["hour", "temp"],
+            "additionalProperties": false,
+            "required": [
+              "hour",
+              "temp"
+            ],
             "properties": {
-              "hour": { "type": "string", "description": "Hour label, e.g. '9AM' (required)" },
-              "temp": { "type": "number", "description": "Temperature at this hour (required)" },
-              "condition": { "type": "string", "description": "Weather condition at this hour" },
-              "is_current": { "type": "boolean", "description": "True if this is the current or next hour slot" }
+              "hour": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S",
+                "not": {
+                  "type": "string",
+                  "pattern": "\\u0000"
+                }
+              },
+              "temp": {
+                "type": "number"
+              },
+              "condition": {
+                "type": "string",
+                "not": {
+                  "type": "string",
+                  "pattern": "\\u0000"
+                }
+              },
+              "is_current": {
+                "type": "boolean"
+              }
             }
           }
         }
@@ -76,151 +222,418 @@
           "current_temp": 68,
           "unit": "F",
           "condition": "Partly Cloudy",
+          "hi": 72,
+          "lo": 63,
           "hourly": [
-            { "hour": "9AM", "temp": 63, "condition": "Foggy" },
-            { "hour": "12PM", "temp": 68, "condition": "Partly Cloudy" },
-            { "hour": "3PM", "temp": 72, "condition": "Sunny" },
-            { "hour": "6PM", "temp": 65, "condition": "Clear" }
+            {
+              "hour": "9AM",
+              "temp": 63,
+              "condition": "Foggy",
+              "is_current": true
+            }
           ]
         }
       ]
     },
-    "daily_goals": {
-      "title": "Daily Goals Widget",
-      "description": "Keyed map of progress metrics for daily goals. Each key is a goal identifier; each value is a progress object.",
+    "DailyGoalsMessage": {
       "type": "object",
-      "additionalProperties": {
-        "type": "object",
-        "required": ["label", "current", "target", "unit"],
-        "properties": {
-          "label": { "type": "string", "description": "Display label for the goal (required)" },
-          "current": { "type": "number", "description": "Current progress value (required)" },
-          "target": { "type": "number", "description": "Target value (required)" },
-          "unit": { "type": "string", "description": "Unit of measurement, e.g. 'steps', 'oz', 'minutes' (required)" },
-          "status": { "type": "string", "enum": ["complete", "in_progress"], "description": "Explicit completion status; inferred from current >= target if omitted" }
+      "additionalProperties": false,
+      "required": [
+        "widget_type",
+        "data"
+      ],
+      "properties": {
+        "widget_type": {
+          "type": "string",
+          "const": "daily_goals"
+        },
+        "data": {
+          "$ref": "#/$defs/WidgetDataDailyGoals"
         }
+      }
+    },
+    "WidgetDataDailyGoals": {
+      "title": "Daily Goals Widget",
+      "description": "Map from goal identifier to progress goal. Completion is inferred from current and target when status is omitted.",
+      "type": "object",
+      "propertyNames": {
+        "type": "string",
+        "not": {
+          "type": "string",
+          "pattern": "\\u0000"
+        }
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/DailyGoal"
       },
       "examples": [
         {
-          "steps": { "label": "Steps", "current": 4200, "target": 10000, "unit": "steps" },
-          "water": { "label": "Water", "current": 48, "target": 64, "unit": "oz" },
-          "exercise": { "label": "Exercise", "current": 20, "target": 30, "unit": "minutes" }
+          "steps": {
+            "label": "Steps",
+            "current": 4200,
+            "target": 10000,
+            "unit": "steps",
+            "status": "in_progress"
+          }
         }
       ]
     },
-    "action_items": {
-      "title": "Action Items Widget",
-      "description": "Action items organized by context (personal and work).",
+    "DailyGoal": {
       "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "label",
+        "current",
+        "target",
+        "unit"
+      ],
+      "properties": {
+        "label": {
+          "type": "string",
+          "not": {
+            "type": "string",
+            "pattern": "\\u0000"
+          }
+        },
+        "current": {
+          "type": "number"
+        },
+        "target": {
+          "type": "number"
+        },
+        "unit": {
+          "type": "string",
+          "not": {
+            "type": "string",
+            "pattern": "\\u0000"
+          }
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "complete",
+            "in_progress"
+          ]
+        }
+      }
+    },
+    "ActionItemsMessage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "widget_type",
+        "data"
+      ],
+      "properties": {
+        "widget_type": {
+          "type": "string",
+          "const": "action_items"
+        },
+        "data": {
+          "$ref": "#/$defs/WidgetDataActionItems"
+        }
+      }
+    },
+    "WidgetDataActionItems": {
+      "title": "Action Items Widget",
+      "description": "Personal and work action items. An omitted done flag is equivalent to false.",
+      "type": "object",
+      "additionalProperties": false,
       "properties": {
         "personal": {
           "type": "array",
           "items": {
-            "type": "object",
-            "required": ["text"],
-            "properties": {
-              "text": { "type": "string", "description": "Action item text (required)" },
-              "priority": { "type": "string", "enum": ["high", "medium", "low"], "description": "Priority level" },
-              "done": { "type": "boolean", "description": "True if the item is already completed; absent or false means not yet done" },
-              "link": { "type": "string", "description": "Optional URL the item links to" }
-            }
+            "$ref": "#/$defs/ActionItem"
           }
         },
         "work": {
           "type": "array",
           "items": {
-            "type": "object",
-            "required": ["text"],
-            "properties": {
-              "text": { "type": "string", "description": "Action item text (required)" },
-              "priority": { "type": "string", "enum": ["high", "medium", "low"], "description": "Priority level" },
-              "done": { "type": "boolean", "description": "True if the item is already completed; absent or false means not yet done" },
-              "link": { "type": "string", "description": "Optional URL the item links to" }
-            }
+            "$ref": "#/$defs/ActionItem"
           }
         }
       },
       "examples": [
         {
           "personal": [
-            { "text": "Call dentist to reschedule appointment", "priority": "high", "done": true, "link": "https://example.com/dentist" },
-            { "text": "Pick up groceries", "priority": "medium" }
+            {
+              "text": "Call dentist",
+              "priority": "high",
+              "done": false,
+              "link": "https://example.com/dentist"
+            }
           ],
           "work": [
-            { "text": "Review PR #142 before end of day", "priority": "high", "link": "https://example.com/pr/142" },
-            { "text": "Send project status update to stakeholders", "priority": "medium" },
-            { "text": "Update Jira tickets", "priority": "low" }
+            {
+              "text": "Review PR",
+              "priority": "medium",
+              "done": false,
+              "link": "https://example.com/pr"
+            }
           ]
         }
       ]
     },
-    "long_term_goals": {
-      "title": "Long-Term Goals Widget",
-      "description": "Array of long-term goals with progress tracking. data is an array (not an object).",
-      "type": "array",
-      "items": {
-        "type": "object",
-        "required": ["text", "progress", "target", "unit"],
-        "properties": {
-          "text": { "type": "string", "description": "Goal description (required)" },
-          "progress": { "type": "number", "description": "Current progress value (required)" },
-          "target": { "type": "number", "description": "Target value (required)" },
-          "unit": { "type": "string", "description": "Unit of measurement (required)" },
-          "insight": { "type": "string", "description": "One-line agent insight sentence about progress" },
-          "subtitle": { "type": "string", "description": "Subtitle line, e.g. '8 of 24 books' or 'Target: May 2026'" }
-        }
-      },
-      "examples": [
-        [
-          { "text": "Read 24 books this year", "progress": 9, "target": 24, "unit": "books" },
-          { "text": "Run a half marathon", "progress": 8.5, "target": 13.1, "unit": "miles" },
-          { "text": "Save for vacation fund", "progress": 2400, "target": 5000, "unit": "dollars" }
-        ]
-      ]
-    },
-    "agent_activity": {
-      "title": "Agent Activity Widget",
-      "description": "Log of recent activity entries from the assistant agent. data is an array (not an object).",
-      "type": "array",
-      "items": {
-        "type": "object",
-        "required": ["text", "timestamp"],
-        "properties": {
-          "text": { "type": "string", "description": "Activity description (required)" },
-          "timestamp": { "type": "string", "description": "ISO 8601 timestamp (required)" },
-          "icon": { "type": "string", "description": "Lucide icon name for the activity type" },
-          "body": { "type": "string", "description": "Longer activity summary shown in card body" },
-          "status": { "type": "string", "enum": ["Completed", "Pending"], "description": "Activity status" }
-        }
-      },
-      "examples": [
-        [
-          { "text": "Fetched weather data for San Francisco", "timestamp": "2026-08-09T09:00:00Z", "icon": "cloud" },
-          { "text": "Synced 3 new calendar events from Google Calendar", "timestamp": "2026-08-09T09:01:30Z", "icon": "calendar" },
-          { "text": "Updated daily goals progress", "timestamp": "2026-08-09T09:02:00Z", "icon": "target" }
-        ]
-      ]
-    },
-    "outbound_action": {
-      "title": "User Action (Outbound Message)",
-      "description": "Message sent from Daybreak to the registered agent when a user acts on a widget. Delivered over the SSE push connection (GET /api/events) when connected, or POSTed to the registered callback URL (POST /api/agent/registrations) when not.",
+    "ActionItem": {
       "type": "object",
-      "required": ["type", "action", "data"],
+      "additionalProperties": false,
+      "required": [
+        "text"
+      ],
       "properties": {
-        "type": { "type": "string", "enum": ["action_items"] },
-        "action": { "type": "string", "enum": ["item_completed"] },
+        "text": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S",
+          "not": {
+            "type": "string",
+            "pattern": "\\u0000"
+          }
+        },
+        "priority": {
+          "type": "string",
+          "enum": [
+            "high",
+            "medium",
+            "low"
+          ]
+        },
+        "done": {
+          "type": "boolean"
+        },
+        "link": {
+          "type": "string",
+          "not": {
+            "type": "string",
+            "pattern": "\\u0000"
+          }
+        }
+      }
+    },
+    "LongTermGoalsMessage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "widget_type",
+        "data"
+      ],
+      "properties": {
+        "widget_type": {
+          "type": "string",
+          "const": "long_term_goals"
+        },
+        "data": {
+          "$ref": "#/$defs/WidgetDataLongTermGoals"
+        }
+      }
+    },
+    "WidgetDataLongTermGoals": {
+      "title": "Long-Term Goals Widget",
+      "description": "List of long-term goals with progress tracking.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "text",
+          "progress",
+          "target",
+          "unit"
+        ],
+        "properties": {
+          "text": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S",
+            "not": {
+              "type": "string",
+              "pattern": "\\u0000"
+            }
+          },
+          "progress": {
+            "type": "number"
+          },
+          "target": {
+            "type": "number"
+          },
+          "unit": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S",
+            "not": {
+              "type": "string",
+              "pattern": "\\u0000"
+            }
+          },
+          "insight": {
+            "type": "string",
+            "not": {
+              "type": "string",
+              "pattern": "\\u0000"
+            }
+          },
+          "subtitle": {
+            "type": "string",
+            "not": {
+              "type": "string",
+              "pattern": "\\u0000"
+            }
+          }
+        }
+      },
+      "examples": [
+        [
+          {
+            "text": "Read 24 books",
+            "progress": 9,
+            "target": 24,
+            "unit": "books",
+            "insight": "On track",
+            "subtitle": "9 of 24 books"
+          }
+        ]
+      ]
+    },
+    "AgentActivityMessage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "widget_type",
+        "data"
+      ],
+      "properties": {
+        "widget_type": {
+          "type": "string",
+          "const": "agent_activity"
+        },
+        "data": {
+          "$ref": "#/$defs/WidgetDataAgentActivity"
+        }
+      }
+    },
+    "WidgetDataAgentActivity": {
+      "title": "Agent Activity Widget",
+      "description": "List of recent assistant activity entries.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "text",
+          "timestamp"
+        ],
+        "properties": {
+          "text": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S",
+            "not": {
+              "type": "string",
+              "pattern": "\\u0000"
+            }
+          },
+          "timestamp": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "icon": {
+            "type": "string",
+            "not": {
+              "type": "string",
+              "pattern": "\\u0000"
+            }
+          },
+          "body": {
+            "type": "string",
+            "not": {
+              "type": "string",
+              "pattern": "\\u0000"
+            }
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "Completed",
+              "Pending"
+            ]
+          }
+        }
+      },
+      "examples": [
+        [
+          {
+            "text": "Fetched weather",
+            "timestamp": "2026-08-09T09:00:00Z",
+            "icon": "cloud",
+            "body": "Updated today's forecast",
+            "status": "Completed"
+          }
+        ]
+      ]
+    },
+    "OutboundAction": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "action",
+        "data"
+      ],
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "action_items"
+        },
+        "action": {
+          "type": "string",
+          "const": "item_completed"
+        },
         "data": {
           "type": "object",
-          "required": ["context", "item"],
+          "additionalProperties": false,
+          "required": [
+            "context",
+            "item"
+          ],
           "properties": {
-            "context": { "type": "string", "enum": ["personal", "work"] },
+            "context": {
+              "type": "string",
+              "enum": [
+                "personal",
+                "work"
+              ]
+            },
             "item": {
               "type": "object",
-              "required": ["text"],
+              "additionalProperties": false,
+              "required": [
+                "text"
+              ],
               "properties": {
-                "text": { "type": "string" },
-                "priority": { "type": "string", "enum": ["high", "medium", "low"] },
-                "link": { "type": "string", "description": "URL the item links to, if it was set on the item" }
+                "text": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "\\S",
+                  "not": {
+                    "type": "string",
+                    "pattern": "\\u0000"
+                  }
+                },
+                "priority": {
+                  "type": "string",
+                  "enum": [
+                    "high",
+                    "medium",
+                    "low"
+                  ]
+                },
+                "link": {
+                  "type": "string",
+                  "not": {
+                    "type": "string",
+                    "pattern": "\\u0000"
+                  }
+                }
               }
             }
           }
@@ -232,16 +645,125 @@
           "action": "item_completed",
           "data": {
             "context": "personal",
-            "item": { "text": "Call dentist to reschedule appointment", "priority": "high", "link": "https://example.com/dentist" }
+            "item": {
+              "text": "Call dentist",
+              "priority": "high",
+              "link": "https://example.com/dentist"
+            }
           }
         }
       ]
+    },
+    "ConnectedFrame": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "event",
+        "retry",
+        "data"
+      ],
+      "properties": {
+        "event": {
+          "type": "string",
+          "const": "connected"
+        },
+        "retry": {
+          "type": "integer",
+          "const": 5000
+        },
+        "data": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "status"
+          ],
+          "properties": {
+            "status": {
+              "type": "string",
+              "const": "connected"
+            }
+          }
+        }
+      }
+    },
+    "PingFrame": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "event",
+        "retry",
+        "data"
+      ],
+      "properties": {
+        "event": {
+          "type": "string",
+          "const": "ping"
+        },
+        "retry": {
+          "type": "integer",
+          "const": 5000
+        },
+        "data": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "type"
+          ],
+          "properties": {
+            "type": {
+              "type": "string",
+              "const": "ping"
+            }
+          }
+        }
+      }
+    },
+    "ActionFrame": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "event",
+        "retry",
+        "data"
+      ],
+      "properties": {
+        "event": {
+          "type": "string",
+          "const": "action"
+        },
+        "retry": {
+          "type": "integer",
+          "const": 5000
+        },
+        "data": {
+          "$ref": "#/$defs/OutboundAction"
+        }
+      }
     }
   },
-  "outbound": {
-    "description": "Messages sent from Daybreak to the agent when a user acts on a widget.",
+  "description": "Send application/vnd.api+json with data.type set to widget_messages, the widget name at data.attributes.widget_type, and the widget payload at data.attributes.data. Use finite numbers and strings without null characters.",
+  "x-contract": {
+    "version": "2.0.0",
+    "sha256": "75f919ed739082fccda4c0e8403e7d7bec25d375bb4539a43daf9db95b3fadc5",
+    "producer_commit": null
+  },
+  "x-widget-endpoint": "POST /api/widgets",
+  "x-widgets": {
+    "date_calendar": "#/$defs/WidgetDataDateCalendar",
+    "weather": "#/$defs/WidgetDataWeather",
+    "daily_goals": "#/$defs/WidgetDataDailyGoals",
+    "action_items": "#/$defs/WidgetDataActionItems",
+    "long_term_goals": "#/$defs/WidgetDataLongTermGoals",
+    "agent_activity": "#/$defs/WidgetDataAgentActivity"
+  },
+  "x-outbound": {
     "events_endpoint": "GET /api/events",
     "registration_endpoint": "POST /api/agent/registrations",
-    "message_format": { "$ref": "#/$defs/outbound_action" }
+    "events": {
+      "connected": "#/$defs/ConnectedFrame",
+      "ping": "#/$defs/PingFrame",
+      "action": "#/$defs/ActionFrame"
+    },
+    "callback": "#/$defs/OutboundAction"
   }
 }

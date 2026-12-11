@@ -1,18 +1,23 @@
 class WidgetCatalog
-  CONTRACT_PATH = Rails.root.join("public/widget_contract.json")
-
   def self.all
-    contract = JSON.parse(File.read(CONTRACT_PATH))
-    WidgetMessage::WIDGET_TYPES.map do |widget_type|
-      defn = contract.dig("$defs", widget_type) || {}
+    ApiContract.widget_payload_schemas.map do |widget_type, payload_schema|
+      definition = ApiContract.widget_schema(widget_type)
       new(
         id: widget_type,
-        name: defn["title"] || widget_type,
-        description: defn["description"] || "",
-        schema: defn.except("title", "description", "examples")
+        name: definition.fetch("title"),
+        description: definition.fetch("description"),
+        schema: inline_schema(payload_schema).except("title", "description", "examples")
       )
     end
   end
+
+  def self.inline_schema(schema)
+    ApiContract.json_schema(schema) do |pointer, siblings|
+      referenced = inline_schema(ApiContract.resolve(pointer))
+      siblings.empty? ? referenced : siblings.merge("allOf" => [ referenced, *siblings.fetch("allOf", []) ])
+    end
+  end
+  private_class_method :inline_schema
 
   attr_reader :id, :name, :description, :schema
 
@@ -27,8 +32,7 @@ class WidgetCatalog
     {
       type: "widget_types",
       id: id,
-      attributes: { name: name, description: description, schema: schema },
-      links: { self: "/api/catalog/#{id}" }
+      attributes: { name: name, description: description, schema: schema }
     }
   end
 end

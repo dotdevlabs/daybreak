@@ -1,6 +1,12 @@
 require "test_helper"
 
 class WidgetMessageTest < ActiveSupport::TestCase
+  def assert_schema_error(message, path, detail)
+    error = message.errors.find { |entry| entry.dig(:source, :pointer) == "/data/attributes#{path}" }
+    assert error, message.errors.inspect
+    assert_includes error.fetch(:detail), detail
+  end
+
   # --- valid cases for all 6 widget types ---
 
   test "valid date_calendar message passes" do
@@ -59,24 +65,22 @@ class WidgetMessageTest < ActiveSupport::TestCase
 
   # --- type validation ---
 
-  test "unknown type produces error naming the invalid type" do
+  test "unknown type identifies the invalid discriminator" do
     msg = WidgetMessage.new(type: "unknown_widget", data: {})
     assert msg.invalid?
-    error = msg.errors.full_messages.join
-    assert_includes error, "unknown_widget"
-    assert_includes error, "not a recognized widget type"
+    assert_schema_error msg, "", "discriminator"
   end
 
   test "nil type produces presence error" do
     msg = WidgetMessage.new(type: nil, data: {})
     assert msg.invalid?
-    assert_includes msg.errors[:type], "can't be blank"
+    assert_schema_error msg, "", "discriminator"
   end
 
   test "blank type produces presence error" do
     msg = WidgetMessage.new(type: "", data: {})
     assert msg.invalid?
-    assert_includes msg.errors[:type], "can't be blank"
+    assert_schema_error msg, "", "discriminator"
   end
 
   # --- date_calendar field validation ---
@@ -84,19 +88,19 @@ class WidgetMessageTest < ActiveSupport::TestCase
   test "date_calendar with non-hash data fails" do
     msg = WidgetMessage.new(type: "date_calendar", data: "not a hash")
     assert msg.invalid?
-    assert_includes msg.errors.full_messages.join, "must be an object"
+    assert_schema_error msg, "/data", "not an object"
   end
 
   test "date_calendar with events not an array fails" do
     msg = WidgetMessage.new(type: "date_calendar", data: { "events" => "not an array" })
     assert msg.invalid?
-    assert_includes msg.errors.full_messages.join, "events must be an array"
+    assert_schema_error msg, "/data/events", "not an array"
   end
 
   test "date_calendar event missing title fails" do
     msg = WidgetMessage.new(type: "date_calendar", data: { "events" => [ { "time" => "09:00" } ] })
     assert msg.invalid?
-    assert_includes msg.errors.full_messages.join, "events[0].title is required"
+    assert_schema_error msg, "/data/events/0", "title"
   end
 
   test "date_calendar with no events is valid" do
@@ -109,19 +113,19 @@ class WidgetMessageTest < ActiveSupport::TestCase
   test "weather with non-hash data fails" do
     msg = WidgetMessage.new(type: "weather", data: [])
     assert msg.invalid?
-    assert_includes msg.errors.full_messages.join, "must be an object"
+    assert_schema_error msg, "/data", "not an object"
   end
 
   test "weather hourly missing hour fails" do
     msg = WidgetMessage.new(type: "weather", data: { "hourly" => [ { "temp" => 70 } ] })
     assert msg.invalid?
-    assert_includes msg.errors.full_messages.join, "hourly[0].hour is required"
+    assert_schema_error msg, "/data/hourly/0", "hour"
   end
 
   test "weather hourly missing temp fails" do
     msg = WidgetMessage.new(type: "weather", data: { "hourly" => [ { "hour" => "9AM" } ] })
     assert msg.invalid?
-    assert_includes msg.errors.full_messages.join, "hourly[0].temp is required"
+    assert_schema_error msg, "/data/hourly/0", "temp"
   end
 
   test "weather with no hourly is valid" do
@@ -134,7 +138,7 @@ class WidgetMessageTest < ActiveSupport::TestCase
   test "daily_goals with non-hash data fails" do
     msg = WidgetMessage.new(type: "daily_goals", data: "not a hash")
     assert msg.invalid?
-    assert_includes msg.errors.full_messages.join, "must be an object"
+    assert_schema_error msg, "/data", "not an object"
   end
 
   test "daily_goals goal missing label fails" do
@@ -143,7 +147,7 @@ class WidgetMessageTest < ActiveSupport::TestCase
       data: { "steps" => { "current" => 5000, "target" => 10000, "unit" => "steps" } }
     )
     assert msg.invalid?
-    assert_includes msg.errors.full_messages.join, "steps.label is required"
+    assert_schema_error msg, "/data/steps", "label"
   end
 
   test "daily_goals goal with non-numeric current fails" do
@@ -152,7 +156,7 @@ class WidgetMessageTest < ActiveSupport::TestCase
       data: { "steps" => { "label" => "Steps", "current" => "not a number", "target" => 10000, "unit" => "steps" } }
     )
     assert msg.invalid?
-    assert_includes msg.errors.full_messages.join, "steps.current must be a number"
+    assert_schema_error msg, "/data/steps/current", "not a number"
   end
 
   # --- action_items field validation ---
@@ -160,13 +164,13 @@ class WidgetMessageTest < ActiveSupport::TestCase
   test "action_items with non-hash data fails" do
     msg = WidgetMessage.new(type: "action_items", data: [])
     assert msg.invalid?
-    assert_includes msg.errors.full_messages.join, "must be an object"
+    assert_schema_error msg, "/data", "not an object"
   end
 
   test "action_items personal item missing text fails" do
     msg = WidgetMessage.new(type: "action_items", data: { "personal" => [ { "priority" => "high" } ] })
     assert msg.invalid?
-    assert_includes msg.errors.full_messages.join, "personal[0].text is required"
+    assert_schema_error msg, "/data/personal/0", "text"
   end
 
   test "action_items with done=true is valid" do
@@ -191,7 +195,7 @@ class WidgetMessageTest < ActiveSupport::TestCase
       data: { "personal" => [ { "text" => "Call dentist", "done" => "yes" } ] }
     )
     assert msg.invalid?
-    assert_includes msg.errors.full_messages.join, "personal[0].done must be a boolean"
+    assert_schema_error msg, "/data/personal/0/done", "not a boolean"
   end
 
   test "action_items with link as string is valid" do
@@ -208,7 +212,7 @@ class WidgetMessageTest < ActiveSupport::TestCase
       data: { "work" => [ { "text" => "Review PR", "link" => 42 } ] }
     )
     assert msg.invalid?
-    assert_includes msg.errors.full_messages.join, "work[0].link must be a string"
+    assert_schema_error msg, "/data/work/0/link", "not a string"
   end
 
   test "action_items with done and link absent is valid" do
@@ -224,7 +228,7 @@ class WidgetMessageTest < ActiveSupport::TestCase
   test "long_term_goals with non-array data fails" do
     msg = WidgetMessage.new(type: "long_term_goals", data: { "not" => "an array" })
     assert msg.invalid?
-    assert_includes msg.errors.full_messages.join, "must be an array"
+    assert_schema_error msg, "/data", "not an array"
   end
 
   test "long_term_goals goal missing text fails" do
@@ -233,7 +237,7 @@ class WidgetMessageTest < ActiveSupport::TestCase
       data: [ { "progress" => 5, "target" => 10, "unit" => "books" } ]
     )
     assert msg.invalid?
-    assert_includes msg.errors.full_messages.join, "goals[0].text is required"
+    assert_schema_error msg, "/data/0", "text"
   end
 
   test "long_term_goals goal missing progress fails" do
@@ -242,7 +246,7 @@ class WidgetMessageTest < ActiveSupport::TestCase
       data: [ { "text" => "Read books", "target" => 10, "unit" => "books" } ]
     )
     assert msg.invalid?
-    assert_includes msg.errors.full_messages.join, "goals[0].progress is required"
+    assert_schema_error msg, "/data/0", "progress"
   end
 
   # --- agent_activity field validation ---
@@ -250,7 +254,7 @@ class WidgetMessageTest < ActiveSupport::TestCase
   test "agent_activity with non-array data fails" do
     msg = WidgetMessage.new(type: "agent_activity", data: {})
     assert msg.invalid?
-    assert_includes msg.errors.full_messages.join, "must be an array"
+    assert_schema_error msg, "/data", "not an array"
   end
 
   test "agent_activity entry missing text fails" do
@@ -259,7 +263,7 @@ class WidgetMessageTest < ActiveSupport::TestCase
       data: [ { "timestamp" => "2026-08-09T09:00:00Z" } ]
     )
     assert msg.invalid?
-    assert_includes msg.errors.full_messages.join, "activities[0].text is required"
+    assert_schema_error msg, "/data/0", "text"
   end
 
   test "agent_activity entry missing timestamp fails" do
@@ -268,7 +272,7 @@ class WidgetMessageTest < ActiveSupport::TestCase
       data: [ { "text" => "Did something" } ]
     )
     assert msg.invalid?
-    assert_includes msg.errors.full_messages.join, "activities[0].timestamp is required"
+    assert_schema_error msg, "/data/0", "timestamp"
   end
 
   # --- apply_to ---
