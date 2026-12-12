@@ -1,9 +1,10 @@
 require "fileutils"
 require "optparse"
+require_relative "github_checks"
 require_relative "publisher"
 
 module ApiContractReport
-  module CLI
+  module Cli
     def self.run(args, env: ENV, root: Dir.pwd, output: $stdout, errors: $stderr)
       options = {}
       parser = OptionParser.new do |flags|
@@ -21,7 +22,7 @@ module ApiContractReport
         index = snapshot(manifest, options.fetch(:snapshot))
       else
         destination = options[:dry_run] ? dry_run(options.fetch(:out)) :
-          GitHubChecks.new(repository: env.fetch("GITHUB_REPOSITORY"), token: env.fetch("GITHUB_TOKEN"))
+          GithubChecks.new(repository: env.fetch("GITHUB_REPOSITORY"), token: env.fetch("GITHUB_TOKEN"))
         index = Publisher.new(manifest).publish { |payload| destination.call(payload) }
       end
       output.puts(index)

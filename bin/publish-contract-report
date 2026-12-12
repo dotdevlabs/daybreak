@@ -2,4 +2,4 @@
 
 require_relative "../lib/api_contract_report/cli"
 
-exit ApiContractReport::CLI.run(ARGV)
+exit ApiContractReport::Cli.run(ARGV)

@@ -16,7 +16,7 @@ class ContractReportCLITest < Minitest::Test
       env = { "TESTED_SHA" => "a" * 40, "CONTRACT_BASE_REF" => "b" * 40, "REPORT_PHASE" => "candidate",
               "TEST_EXIT_STATUS" => "0", "DRIFT_EXIT_STATUS" => "0" }
 
-      assert_equal 1, ApiContractReport::CLI.run([ "--dry-run", "--out", out ], env: env, root: root, output: output)
+      assert_equal 1, ApiContractReport::Cli.run([ "--dry-run", "--out", out ], env: env, root: root, output: output)
       index = JSON.parse(File.read(File.join(out, output.string.strip)))
       assert_equal "failure", index.fetch("conclusion")
       manifest_parts = JSON.parse(index.dig("output", "text")).dig("manifest", "parts")

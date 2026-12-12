@@ -1,4 +1,5 @@
 require "minitest"
+require_relative "../../../lib/api_contract_report/github_checks"
 require_relative "../../../lib/api_contract_report/publisher"
 
 class ContractReportPublisherTest < Minitest::Test
@@ -48,7 +49,7 @@ class ContractReportPublisherTest < Minitest::Test
 
   def test_reads_back_its_exact_check_run_and_fails_on_http_errors
     http = FakeHTTP.new
-    checks = ApiContractReport::GitHubChecks.new(repository: "owner/repo", token: "secret", http: http)
+    checks = ApiContractReport::GithubChecks.new(repository: "owner/repo", token: "secret", http: http)
     payload = { name: "report", head_sha: "a" * 40, conclusion: "success", output: { text: "report text" } }
     assert_equal "https://api.github.com/repos/owner/repo/check-runs/123", checks.call(payload)
     assert_equal %w[POST GET], http.requests.map(&:method)
