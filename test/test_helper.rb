@@ -3,6 +3,7 @@ require_relative "../config/environment"
 require "rails/test_help"
 require "webauthn/fake_client"
 require_relative "support/contract_coverage"
+require_relative "support/contract_test_recorder"
 
 # Register JSON:API MIME type encoder so response.parsed_body works for
 # application/vnd.api+json responses in integration tests.

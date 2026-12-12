@@ -1,0 +1,3382 @@
+{
+  "totals": {
+    "passed": 337,
+    "failed": 0,
+    "errored": 0,
+    "skipped": 0,
+    "tests": 337,
+    "assertions": 1591
+  },
+  "tests": [
+    {
+      "class": "AgentEndpointTest",
+      "name": "test_account.agent_endpoints.last_returns_the_last_endpoint_for_that_account",
+      "outcome": "passed",
+      "assertions": 1,
+      "seconds": 0.006112627001130022,
+      "file": "test/models/agent_endpoint_test.rb",
+      "line": 29,
+      "failure_types": []
+    },
+    {
+      "class": "AgentEndpointTest",
+      "name": "test_belongs_to_account",
+      "outcome": "passed",
+      "assertions": 1,
+      "seconds": 0.003161462002026383,
+      "file": "test/models/agent_endpoint_test.rb",
+      "line": 24,
+      "failure_types": []
+    },
+    {
+      "class": "AgentEndpointTest",
+      "name": "test_is_invalid_without_account",
+      "outcome": "passed",
+      "assertions": 3,
+      "seconds": 0.002210885999375023,
+      "file": "test/models/agent_endpoint_test.rb",
+      "line": 18,
+      "failure_types": []
+    },
+    {
+      "class": "AgentEndpointTest",
+      "name": "test_is_invalid_without_callback_url",
+      "outcome": "passed",
+      "assertions": 3,
+      "seconds": 0.0024672300060046837,
+      "file": "test/models/agent_endpoint_test.rb",
+      "line": 12,
+      "failure_types": []
+    },
+    {
+      "class": "AgentEndpointTest",
+      "name": "test_is_valid_with_a_callback_url_and_account",
+      "outcome": "passed",
+      "assertions": 1,
+      "seconds": 0.0036615110002458096,
+      "file": "test/models/agent_endpoint_test.rb",
+      "line": 8,
+      "failure_types": []
+    },
+    {
+      "class": "AgentPushRegistryTest",
+      "name": "test_broadcast_to_returns_false_when_no_streams_are_registered_for_account",
+      "outcome": "passed",
+      "assertions": 1,
+      "seconds": 0.0007972849998623133,
+      "file": "test/models/agent_push_registry_test.rb",
+      "line": 12,
+      "failure_types": []
+    },
+    {
+      "class": "AgentPushRegistryTest",
+      "name": "test_broadcast_to_returns_true_and_writes_to_registered_streams_for_account",
+      "outcome": "passed",
+      "assertions": 2,
+      "seconds": 0.0006488430008175783,
+      "file": "test/models/agent_push_registry_test.rb",
+      "line": 16,
+      "failure_types": []
+    },
+    {
+      "class": "AgentPushRegistryTest",
+      "name": "test_broadcast_to_silences_errors_from_broken_streams_and_continues_to_healthy_ones",
+      "outcome": "passed",
+      "assertions": 2,
+      "seconds": 0.00060840199876111,
+      "file": "test/models/agent_push_registry_test.rb",
+      "line": 38,
+      "failure_types": []
+    },
+    {
+      "class": "AgentPushRegistryTest",
+      "name": "test_concurrent_register_and_unregister_does_not_corrupt_state",
+      "outcome": "passed",
+      "assertions": 2,
+      "seconds": 0.015587485999276396,
+      "file": "test/models/agent_push_registry_test.rb",
+      "line": 63,
+      "failure_types": []
+    },
+    {
+      "class": "AgentPushRegistryTest",
+      "name": "test_streams_registered_under_account_A_are_not_delivered_when_broadcasting_to_account_B",
+      "outcome": "passed",
+      "assertions": 2,
+      "seconds": 0.0007034849986666813,
+      "file": "test/models/agent_push_registry_test.rb",
+      "line": 52,
+      "failure_types": []
+    },
+    {
+      "class": "AgentPushRegistryTest",
+      "name": "test_unregister_removes_stream_so_broadcast_to_returns_false",
+      "outcome": "passed",
+      "assertions": 1,
+      "seconds": 0.0005783270025858656,
+      "file": "test/models/agent_push_registry_test.rb",
+      "line": 28,
+      "failure_types": []
+    },
+    {
+      "class": "Api::Agent::RegistrationsControllerTest",
+      "name": "test_POST_/api/agent/registrations_endpoint_is_scoped_to_the_authenticated_account",
+      "outcome": "passed",
+      "assertions": 2,
+      "seconds": 0.009513397999398876,
+      "file": "test/controllers/api/agent/registrations_controller_test.rb",
+      "line": 39,
+      "failure_types": []
+    },
+    {
+      "class": "Api::Agent::RegistrationsControllerTest",
+      "name": "test_POST_/api/agent/registrations_with_valid_token_creates_AgentEndpoint_and_returns_201",
+      "outcome": "passed",
+      "assertions": 6,
+      "seconds": 0.010337752995837945,
+      "file": "test/controllers/api/agent/registrations_controller_test.rb",
+      "line": 29,
+      "failure_types": []
+    },
+    {
+      "class": "Api::Agent::RegistrationsControllerTest",
+      "name": "test_POST_/api/agent/registrations_without_callback_url_returns_422",
+      "outcome": "passed",
+      "assertions": 3,
+      "seconds": 0.008433187002083287,
+      "file": "test/controllers/api/agent/registrations_controller_test.rb",
+      "line": 46,
+      "failure_types": []
+    },
+    {
+      "class": "Api::Agent::RegistrationsControllerTest",
+      "name": "test_POST_/api/agent/registrations_without_token_returns_401",
+      "outcome": "passed",
+      "assertions": 3,
+      "seconds": 0.006321400003798772,
+      "file": "test/controllers/api/agent/registrations_controller_test.rb",
+      "line": 20,
+      "failure_types": []
+    },
+    {
+      "class": "Api::Agent::RegistrationsControllerTest",
+      "name": "test_callback_registration_rejects_an_unsupported_media_type_without_storing_a_URL",
+      "outcome": "passed",
+      "assertions": 4,
+      "seconds": 0.007668409998586867,
+      "file": "test/controllers/api/agent/registrations_controller_test.rb",
+      "line": 53,
+      "failure_types": []
+    },
+    {
+      "class": "Api::Agent::RegistrationsControllerTest",
+      "name": "test_multiple_POSTs_create_multiple_records_under_the_same_account",
+      "outcome": "passed",
+      "assertions": 2,
+      "seconds": 0.015767627002787776,
+      "file": "test/controllers/api/agent/registrations_controller_test.rb",
+      "line": 62,
+      "failure_types": []
+    },
+    {
+      "class": "Api::CatalogControllerTest",
+      "name": "test_GET_/api/catalog_reports_the_image_producer_commit",
+      "outcome": "passed",
+      "assertions": 2,
+      "seconds": 0.02634165399649646,
+      "file": "test/controllers/api/catalog_controller_test.rb",
+      "line": 50,
+      "failure_types": []
+    },
+    {
+      "class": "Api::CatalogControllerTest",
+      "name": "test_GET_/api/catalog_returns_200_with_JSON:API_content_type",
+      "outcome": "passed",
+      "assertions": 2,
+      "seconds": 0.026964387005136814,
+      "file": "test/controllers/api/catalog_controller_test.rb",
+      "line": 13,
+      "failure_types": []
+    },
+    {
+      "class": "Api::CatalogControllerTest",
+      "name": "test_GET_/api/catalog_returns_all_6_widget_types",
+      "outcome": "passed",
+      "assertions": 3,
+      "seconds": 0.03241249900020193,
+      "file": "test/controllers/api/catalog_controller_test.rb",
+      "line": 19,
+      "failure_types": []
+    },
+    {
+      "class": "Api::CatalogControllerTest",
+      "name": "test_GET_/api/catalog_returns_weather_widget_with_correct_name",
+      "outcome": "passed",
+      "assertions": 2,
+      "seconds": 0.02241726900683716,
+      "file": "test/controllers/api/catalog_controller_test.rb",
+      "line": 42,
+      "failure_types": []
+    },
+    {
+      "class": "Api::CatalogControllerTest",
+      "name": "test_GET_/api/catalog_returns_widget_types_resources_with_correct_structure",
+      "outcome": "passed",
+      "assertions": 42,
+      "seconds": 0.027111427996715065,
+      "file": "test/controllers/api/catalog_controller_test.rb",
+      "line": 28,
+      "failure_types": []
+    },
+    {
+      "class": "Api::CatalogControllerTest",
+      "name": "test_GET_/api/catalog_without_token_returns_401",
+      "outcome": "passed",
+      "assertions": 3,
+      "seconds": 0.007381859999441076,
+      "file": "test/controllers/api/catalog_controller_test.rb",
+      "line": 60,
+      "failure_types": []
+    },
+    {
+      "class": "Api::EventsControllerTest",
+      "name": "test_GET_/api/events_with_invalid_token_returns_401",
+      "outcome": "passed",
+      "assertions": 1,
+      "seconds": 0.21752567699877545,
+      "file": "test/controllers/api/events_controller_test.rb",
+      "line": 16,
+      "failure_types": []
+    },
+    {
+      "class": "Api::EventsControllerTest",
+      "name": "test_GET_/api/events_with_valid_token_begins_SSE_stream",
+      "outcome": "passed",
+      "assertions": 1,
+      "seconds": 0.019474726002954412,
+      "file": "test/controllers/api/events_controller_test.rb",
+      "line": 21,
+      "failure_types": []
+    },
+    {
+      "class": "Api::EventsControllerTest",
+      "name": "test_GET_/api/events_without_token_returns_401",
+      "outcome": "passed",
+      "assertions": 1,
+      "seconds": 0.21538239299843553,
+      "file": "test/controllers/api/events_controller_test.rb",
+      "line": 11,
+      "failure_types": []
+    },
+    {
+      "class": "Api::RegistrationsControllerTest",
+      "name": "test_POST_/api/registrations_with_no_auth_returns_201_with_token",
+      "outcome": "passed",
+      "assertions": 6,
+      "seconds": 0.004552977996354457,
+      "file": "test/controllers/api/registrations_controller_test.rb",
+      "line": 4,
+      "failure_types": []
+    },
+    {
+      "class": "Api::RegistrationsControllerTest",
+      "name": "test_each_POST_creates_a_distinct_account",
+      "outcome": "passed",
+      "assertions": 2,
+      "seconds": 0.01004073800140759,
+      "file": "test/controllers/api/registrations_controller_test.rb",
+      "line": 25,
+      "failure_types": []
+    },
+    {
+      "class": "Api::RegistrationsControllerTest",
+      "name": "test_empty_body_POST_to_/api/tokens_returns_401_(cannot_mint_ownerless_token)",
+      "outcome": "passed",
+      "assertions": 1,
+      "seconds": 0.005438304993731435,
+      "file": "test/controllers/api/registrations_controller_test.rb",
+      "line": 43,
+      "failure_types": []
+    },
+    {
+      "class": "Api::RegistrationsControllerTest",
+      "name": "test_returned_token_is_valid_bearer_for_protected_endpoints",
+      "outcome": "passed",
+      "assertions": 2,
+      "seconds": 0.10388930000044638,
+      "file": "test/controllers/api/registrations_controller_test.rb",
+      "line": 16,
+      "failure_types": []
+    },
+    {
+      "class": "Api::RegistrationsControllerTest",
+      "name": "test_token_resolves_to_an_account_(not_ownerless)",
+      "outcome": "passed",
+      "assertions": 1,
+      "seconds": 0.00860008799645584,
+      "file": "test/controllers/api/registrations_controller_test.rb",
+      "line": 36,
+      "failure_types": []
+    },
+    {
+      "class": "Api::TokensControllerTest",
+      "name": "test_POST_/api/tokens_with_valid_browser_session_returns_201_with_token",
+      "outcome": "passed",
+      "assertions": 5,
+      "seconds": 0.007764082998619415,
+      "file": "test/controllers/api/tokens_controller_test.rb",
+      "line": 13,
+      "failure_types": []
+    },
+    {
+      "class": "Api::TokensControllerTest",
+      "name": "test_POST_/api/tokens_without_session_returns_401",
+      "outcome": "passed",
+      "assertions": 4,
+      "seconds": 0.0035316459980094805,
+      "file": "test/controllers/api/tokens_controller_test.rb",
+      "line": 4,
+      "failure_types": []
+    },
+    {
+      "class": "Api::TokensControllerTest",
+      "name": "test_request_without_token_returns_401_with_JSON:API_errors_body_on_protected_endpoint",
+      "outcome": "passed",
+      "assertions": 4,
+      "seconds": 0.002299298001162242,
+      "file": "test/controllers/api/tokens_controller_test.rb",
+      "line": 56,
+      "failure_types": []
+    },
+    {
+      "class": "Api::TokensControllerTest",
+      "name": "test_returned_token_authenticates_subsequent_requests_to_protected_endpoints",
+      "outcome": "passed",
+      "assertions": 2,
+      "seconds": 0.03446276300383033,
+      "file": "test/controllers/api/tokens_controller_test.rb",
+      "line": 34,
+      "failure_types": []
+    },
+    {
+      "class": "Api::TokensControllerTest",
+      "name": "test_token_returned_from_browser_path_belongs_to_signed-in_user_account",
+      "outcome": "passed",
+      "assertions": 2,
+      "seconds": 0.012523630997748114,
+      "file": "test/controllers/api/tokens_controller_test.rb",
+      "line": 25,
+      "failure_types": []
+    },
+    {
+      "class": "Api::TokensControllerTest",
+      "name": "test_two_POSTs_by_same_signed-in_user_create_distinct_tokens_on_same_account",
+      "outcome": "passed",
+      "assertions": 2,
+      "seconds": 0.013889159003156237,
+      "file": "test/controllers/api/tokens_controller_test.rb",
+      "line": 44,
+      "failure_types": []
+    },
+    {
+      "class": "Api::WidgetsControllerTest",
+      "name": "test_account_A_posting_widget_does_not_affect_account_B_briefing",
+      "outcome": "passed",
+      "assertions": 2,
+      "seconds": 0.01428422199387569,
+      "file": "test/controllers/api/widgets_controller_test.rb",
+      "line": 214,
+      "failure_types": []
+    },
+    {
+      "class": "Api::WidgetsControllerTest",
+      "name": "test_account_B_posting_widget_does_not_affect_account_A_briefing",
+      "outcome": "passed",
+      "assertions": 2,
+      "seconds": 0.01736366000113776,
+      "file": "test/controllers/api/widgets_controller_test.rb",
+      "line": 224,
+      "failure_types": []
+    },
+    {
+      "class": "Api::WidgetsControllerTest",
+      "name": "test_action_items_with_non-boolean_done_returns_422_with_error",
+      "outcome": "passed",
+      "assertions": 4,
+      "seconds": 0.010263741998642217,
+      "file": "test/controllers/api/widgets_controller_test.rb",
+      "line": 91,
+      "failure_types": []
+    },
+    {
+      "class": "Api::WidgetsControllerTest",
+      "name": "test_action_items_with_non-string_link_returns_422_with_error",
+      "outcome": "passed",
+      "assertions": 4,
+      "seconds": 0.008293828002933878,
+      "file": "test/controllers/api/widgets_controller_test.rb",
+      "line": 102,
+      "failure_types": []
+    },
+    {
+      "class": "Api::WidgetsControllerTest",
+      "name": "test_empty_token_returns_401",
+      "outcome": "passed",
+      "assertions": 1,
+      "seconds": 0.007929322004201822,
+      "file": "test/controllers/api/widgets_controller_test.rb",
+      "line": 130,
+      "failure_types": []
+    },
+    {
+      "class": "Api::WidgetsControllerTest",
+      "name": "test_missing_Authorization_header_returns_401",
+      "outcome": "passed",
+      "assertions": 3,
+      "seconds": 0.012951172997418325,
+      "file": "test/controllers/api/widgets_controller_test.rb",
+      "line": 115,
+      "failure_types": []
+    },
+    {
+      "class": "Api::WidgetsControllerTest",
+      "name": "test_missing_required_field_returns_422_with_field_error",
+      "outcome": "passed",
+      "assertions": 4,
+      "seconds": 0.010552435000136029,
+      "file": "test/controllers/api/widgets_controller_test.rb",
+      "line": 145,
+      "failure_types": []
+    },
+    {
+      "class": "Api::WidgetsControllerTest",
+      "name": "test_response_includes_date_in_iso8601_format",
+      "outcome": "passed",
+      "assertions": 2,
+      "seconds": 0.014606484997784719,
+      "file": "test/controllers/api/widgets_controller_test.rb",
+      "line": 192,
+      "failure_types": []
+    },
+    {
+      "class": "Api::WidgetsControllerTest",
+      "name": "test_successive_widget_messages_update_independently",
+      "outcome": "passed",
+      "assertions": 2,
+      "seconds": 0.02858215400192421,
+      "file": "test/controllers/api/widgets_controller_test.rb",
+      "line": 198,
+      "failure_types": []
+    },
+    {
+      "class": "Api::WidgetsControllerTest",
+      "name": "test_unknown_widget_type_returns_422_with_clear_error",
+      "outcome": "passed",
+      "assertions": 4,
+      "seconds": 0.009667999001976568,
+      "file": "test/controllers/api/widgets_controller_test.rb",
+      "line": 137,
+      "failure_types": []
+    },
+    {
+      "class": "Api::WidgetsControllerTest",
+      "name": "test_valid_action_items_message_returns_201",
+      "outcome": "passed",
+      "assertions": 1,
+      "seconds": 0.016064071001892444,
+      "file": "test/controllers/api/widgets_controller_test.rb",
+      "line": 66,
+      "failure_types": []
+    },
+    {
+      "class": "Api::WidgetsControllerTest",
+      "name": "test_valid_action_items_message_with_done_and_link_fields_returns_201",
+      "outcome": "passed",
+      "assertions": 3,
+      "seconds": 0.017664430000877474,
+      "file": "test/controllers/api/widgets_controller_test.rb",
+      "line": 77,
+      "failure_types": []
+    },
+    {
+      "class": "Api::WidgetsControllerTest",
+      "name": "test_valid_agent_activity_message_with_array_data_returns_201",
+      "outcome": "passed",
+      "assertions": 1,
+      "seconds": 0.019098411001323257,
+      "file": "test/controllers/api/widgets_controller_test.rb",
+      "line": 50,
+      "failure_types": []
+    },
+    {
+      "class": "Api::WidgetsControllerTest",
+      "name": "test_valid_daily_goals_message_returns_201",
+      "outcome": "passed",
+      "assertions": 1,
+      "seconds": 0.017197018998558633,
+      "file": "test/controllers/api/widgets_controller_test.rb",
+      "line": 58,
+      "failure_types": []
+    },
+    {
+      "class": "Api::WidgetsControllerTest",
+      "name": "test_valid_date_calendar_message_creates_briefing_and_returns_201",
+      "outcome": "passed",
+      "assertions": 3,
+      "seconds": 0.016804291000880767,
+      "file": "test/controllers/api/widgets_controller_test.rb",
+      "line": 32,
+      "failure_types": []
+    },
+    {
+      "class": "Api::WidgetsControllerTest",
+      "name": "test_valid_long_term_goals_message_with_array_data_returns_201",
+      "outcome": "passed",
+      "assertions": 1,
+      "seconds": 0.014151483002933674,
+      "file": "test/controllers/api/widgets_controller_test.rb",
+      "line": 42,
+      "failure_types": []
+    },
+    {
+      "class": "Api::WidgetsControllerTest",
+      "name": "test_valid_weather_message_returns_201",
+      "outcome": "passed",
+      "assertions": 3,
+      "seconds": 0.0157239709951682,
+      "file": "test/controllers/api/widgets_controller_test.rb",
+      "line": 22,
+      "failure_types": []
+    },
+    {
+      "class": "Api::WidgetsControllerTest",
+      "name": "test_widget_update_creates_briefing_when_none_exists",
+      "outcome": "passed",
+      "assertions": 4,
+      "seconds": 0.017679582997516263,
+      "file": "test/controllers/api/widgets_controller_test.rb",
+      "line": 169,
+      "failure_types": []
+    },
+    {
+      "class": "Api::WidgetsControllerTest",
+      "name": "test_widget_update_modifies_existing_briefing_without_creating_a_duplicate",
+      "outcome": "passed",
+      "assertions": 4,
+      "seconds": 0.017310991002887022,
+      "file": "test/controllers/api/widgets_controller_test.rb",
+      "line": 180,
+      "failure_types": []
+    },
+    {
+      "class": "Api::WidgetsControllerTest",
+      "name": "test_wrong_data_shape_for_array_type_returns_422",
+      "outcome": "passed",
+      "assertions": 3,
+      "seconds": 0.009658654998929705,
+      "file": "test/controllers/api/widgets_controller_test.rb",
+      "line": 153,
+      "failure_types": []
+    },
+    {
+      "class": "Api::WidgetsControllerTest",
+      "name": "test_wrong_data_shape_for_object_type_returns_422",
+      "outcome": "passed",
+      "assertions": 3,
+      "seconds": 0.010079825995489955,
+      "file": "test/controllers/api/widgets_controller_test.rb",
+      "line": 160,
+      "failure_types": []
+    },
+    {
+      "class": "Api::WidgetsControllerTest",
+      "name": "test_wrong_token_returns_401",
+      "outcome": "passed",
+      "assertions": 2,
+      "seconds": 0.009676150999439415,
+      "file": "test/controllers/api/widgets_controller_test.rb",
+      "line": 124,
+      "failure_types": []
+    },
+    {
+      "class": "ApiSpecContractTest",
+      "name": "test_GET_/api/catalog_returns_200_JSON:API_data_array_of_widget_types",
+      "outcome": "passed",
+      "assertions": 47,
+      "seconds": 0.025380393002706114,
+      "file": "test/contracts/api_spec_contract_test.rb",
+      "line": 80,
+      "failure_types": []
+    },
+    {
+      "class": "ApiSpecContractTest",
+      "name": "test_GET_/api/events_with_auth_returns_200_SSE_stream",
+      "outcome": "passed",
+      "assertions": 1,
+      "seconds": 0.006127278997155372,
+      "file": "test/contracts/api_spec_contract_test.rb",
+      "line": 143,
+      "failure_types": []
+    },
+    {
+      "class": "ApiSpecContractTest",
+      "name": "test_GET_/status_returns_200_JSON:API_status_resource_with_deploy_attributes",
+      "outcome": "passed",
+      "assertions": 7,
+      "seconds": 0.007432105005136691,
+      "file": "test/contracts/api_spec_contract_test.rb",
+      "line": 65,
+      "failure_types": []
+    },
+    {
+      "class": "ApiSpecContractTest",
+      "name": "test_POST_/api/agent/registrations_with_missing_callback_url_returns_422",
+      "outcome": "passed",
+      "assertions": 3,
+      "seconds": 0.006480618001660332,
+      "file": "test/contracts/api_spec_contract_test.rb",
+      "line": 167,
+      "failure_types": []
+    },
+    {
+      "class": "ApiSpecContractTest",
+      "name": "test_POST_/api/agent/registrations_with_valid_payload_returns_201",
+      "outcome": "passed",
+      "assertions": 6,
+      "seconds": 0.011609761000727303,
+      "file": "test/contracts/api_spec_contract_test.rb",
+      "line": 148,
+      "failure_types": []
+    },
+    {
+      "class": "ApiSpecContractTest",
+      "name": "test_POST_/api/registrations_without_auth_returns_201_JSON:API_data_with_token",
+      "outcome": "passed",
+      "assertions": 7,
+      "seconds": 0.007785546004015487,
+      "file": "test/contracts/api_spec_contract_test.rb",
+      "line": 188,
+      "failure_types": []
+    },
+    {
+      "class": "ApiSpecContractTest",
+      "name": "test_POST_/api/tokens_without_browser_session_returns_401",
+      "outcome": "passed",
+      "assertions": 4,
+      "seconds": 0.007381549999990966,
+      "file": "test/contracts/api_spec_contract_test.rb",
+      "line": 179,
+      "failure_types": []
+    },
+    {
+      "class": "ApiSpecContractTest",
+      "name": "test_POST_/api/widgets_with_invalid_widget_type_returns_422",
+      "outcome": "passed",
+      "assertions": 3,
+      "seconds": 0.01096873999631498,
+      "file": "test/contracts/api_spec_contract_test.rb",
+      "line": 131,
+      "failure_types": []
+    },
+    {
+      "class": "ApiSpecContractTest",
+      "name": "test_POST_/api/widgets_with_valid_weather_payload_returns_201",
+      "outcome": "passed",
+      "assertions": 6,
+      "seconds": 0.014896749999024905,
+      "file": "test/contracts/api_spec_contract_test.rb",
+      "line": 109,
+      "failure_types": []
+    },
+    {
+      "class": "ApiSpecContractTest",
+      "name": "test_missing_credentials_return_a_JSON_API_error_for_GET_/api/catalog",
+      "outcome": "passed",
+      "assertions": 3,
+      "seconds": 0.00465406000148505,
+      "file": "test/contracts/api_spec_contract_test.rb",
+      "line": 57,
+      "failure_types": []
+    },
+    {
+      "class": "ApiSpecContractTest",
+      "name": "test_missing_credentials_return_a_JSON_API_error_for_GET_/api/events",
+      "outcome": "passed",
+      "assertions": 3,
+      "seconds": 0.0052162120045977645,
+      "file": "test/contracts/api_spec_contract_test.rb",
+      "line": 57,
+      "failure_types": []
+    },
+    {
+      "class": "ApiSpecContractTest",
+      "name": "test_missing_credentials_return_a_JSON_API_error_for_POST_/api/agent/registrations",
+      "outcome": "passed",
+      "assertions": 3,
+      "seconds": 0.005254290001175832,
+      "file": "test/contracts/api_spec_contract_test.rb",
+      "line": 57,
+      "failure_types": []
+    },
+    {
+      "class": "ApiSpecContractTest",
+      "name": "test_missing_credentials_return_a_JSON_API_error_for_POST_/api/tokens",
+      "outcome": "passed",
+      "assertions": 3,
+      "seconds": 0.006253418003325351,
+      "file": "test/contracts/api_spec_contract_test.rb",
+      "line": 57,
+      "failure_types": []
+    },
+    {
+      "class": "ApiSpecContractTest",
+      "name": "test_missing_credentials_return_a_JSON_API_error_for_POST_/api/widgets",
+      "outcome": "passed",
+      "assertions": 3,
+      "seconds": 0.005387520002841484,
+      "file": "test/contracts/api_spec_contract_test.rb",
+      "line": 57,
+      "failure_types": []
+    },
+    {
+      "class": "ApiSpecContractTest",
+      "name": "test_schemas_declare_a_concrete_shape_and_the_inventory_covers_every_operation",
+      "outcome": "passed",
+      "assertions": 394,
+      "seconds": 0.02531602499948349,
+      "file": "test/contracts/api_spec_contract_test.rb",
+      "line": 33,
+      "failure_types": []
+    },
+    {
+      "class": "ApiSpecContractTest",
+      "name": "test_the_Rails_and_public_routes_match_the_API_and_browser_route_inventories",
+      "outcome": "passed",
+      "assertions": 4,
+      "seconds": 0.003926658995624166,
+      "file": "test/contracts/api_spec_contract_test.rb",
+      "line": 15,
+      "failure_types": []
+    },
+    {
+      "class": "ConsumerRegistryTest",
+      "name": "test_registered_consumers_accept_this_revision's_published_contract",
+      "outcome": "passed",
+      "assertions": 5,
+      "seconds": 15.143810338995536,
+      "file": "test/integration/consumer_registry_test.rb",
+      "line": 5,
+      "failure_types": []
+    },
+    {
+      "class": "ContractCoverageTest",
+      "name": "test_status_reports_a_null_migration_version_when_the_schema_is_unavailable",
+      "outcome": "passed",
+      "assertions": 2,
+      "seconds": 0.005314198999258224,
+      "file": "test/integration/contract_coverage_test.rb",
+      "line": 33,
+      "failure_types": []
+    },
+    {
+      "class": "ContractCoverageTest",
+      "name": "test_the_public_artifact_supports_conditional_and_range_requests",
+      "outcome": "passed",
+      "assertions": 9,
+      "seconds": 0.05252739300340181,
+      "file": "test/integration/contract_coverage_test.rb",
+      "line": 12,
+      "failure_types": []
+    },
+    {
+      "class": "ContractCoverageTest",
+      "name": "test_the_public_contract_over_HTTP_matches_the_generated_artifact",
+      "outcome": "passed",
+      "assertions": 3,
+      "seconds": 0.04959633800172014,
+      "file": "test/integration/contract_coverage_test.rb",
+      "line": 4,
+      "failure_types": []
+    },
+    {
+      "class": "ContractScenariosTest",
+      "name": "test_POST_/api/widgets_persists_action_items_example_1_and_renders_it_on_the_dashboard",
+      "outcome": "passed",
+      "assertions": 9,
+      "seconds": 0.03671700300037628,
+      "file": "test/integration/contract_scenarios_test.rb",
+      "line": 18,
+      "failure_types": []
+    },
+    {
+      "class": "ContractScenariosTest",
+      "name": "test_POST_/api/widgets_persists_agent_activity_example_1_and_renders_it_on_the_dashboard",
+      "outcome": "passed",
+      "assertions": 9,
+      "seconds": 0.028681733005214483,
+      "file": "test/integration/contract_scenarios_test.rb",
+      "line": 18,
+      "failure_types": []
+    },
+    {
+      "class": "ContractScenariosTest",
+      "name": "test_POST_/api/widgets_persists_daily_goals_example_1_and_renders_it_on_the_dashboard",
+      "outcome": "passed",
+      "assertions": 9,
+      "seconds": 0.12499595199915348,
+      "file": "test/integration/contract_scenarios_test.rb",
+      "line": 18,
+      "failure_types": []
+    },
+    {
+      "class": "ContractScenariosTest",
+      "name": "test_POST_/api/widgets_persists_date_calendar_example_1_and_renders_it_on_the_dashboard",
+      "outcome": "passed",
+      "assertions": 9,
+      "seconds": 0.02796608000062406,
+      "file": "test/integration/contract_scenarios_test.rb",
+      "line": 18,
+      "failure_types": []
+    },
+    {
+      "class": "ContractScenariosTest",
+      "name": "test_POST_/api/widgets_persists_long_term_goals_example_1_and_renders_it_on_the_dashboard",
+      "outcome": "passed",
+      "assertions": 9,
+      "seconds": 0.023325620997638907,
+      "file": "test/integration/contract_scenarios_test.rb",
+      "line": 18,
+      "failure_types": []
+    },
+    {
+      "class": "ContractScenariosTest",
+      "name": "test_POST_/api/widgets_persists_weather_example_1_and_renders_it_on_the_dashboard",
+      "outcome": "passed",
+      "assertions": 9,
+      "seconds": 0.02567439300037222,
+      "file": "test/integration/contract_scenarios_test.rb",
+      "line": 18,
+      "failure_types": []
+    },
+    {
+      "class": "ContractScenariosTest",
+      "name": "test_POST_/api/widgets_rejects_blank_title_without_a_briefing_write",
+      "outcome": "passed",
+      "assertions": 9,
+      "seconds": 0.017297140002483502,
+      "file": "test/integration/contract_scenarios_test.rb",
+      "line": 43,
+      "failure_types": []
+    },
+    {
+      "class": "ContractScenariosTest",
+      "name": "test_POST_/api/widgets_rejects_invalid_enum_without_a_briefing_write",
+      "outcome": "passed",
+      "assertions": 9,
+      "seconds": 0.01908459100377513,
+      "file": "test/integration/contract_scenarios_test.rb",
+      "line": 43,
+      "failure_types": []
+    },
+    {
+      "class": "ContractScenariosTest",
+      "name": "test_POST_/api/widgets_rejects_malformed_JSON_without_a_briefing_write",
+      "outcome": "passed",
+      "assertions": 9,
+      "seconds": 0.011673206005070824,
+      "file": "test/integration/contract_scenarios_test.rb",
+      "line": 43,
+      "failure_types": []
+    },
+    {
+      "class": "ContractScenariosTest",
+      "name": "test_POST_/api/widgets_rejects_missing_payload_without_a_briefing_write",
+      "outcome": "passed",
+      "assertions": 9,
+      "seconds": 0.015523860005487222,
+      "file": "test/integration/contract_scenarios_test.rb",
+      "line": 43,
+      "failure_types": []
+    },
+    {
+      "class": "ContractScenariosTest",
+      "name": "test_POST_/api/widgets_rejects_missing_required_leaf_without_a_briefing_write",
+      "outcome": "passed",
+      "assertions": 9,
+      "seconds": 0.013345093000680208,
+      "file": "test/integration/contract_scenarios_test.rb",
+      "line": 43,
+      "failure_types": []
+    },
+    {
+      "class": "ContractScenariosTest",
+      "name": "test_POST_/api/widgets_rejects_missing_resource_without_a_briefing_write",
+      "outcome": "passed",
+      "assertions": 9,
+      "seconds": 0.011585704996832646,
+      "file": "test/integration/contract_scenarios_test.rb",
+      "line": 43,
+      "failure_types": []
+    },
+    {
+      "class": "ContractScenariosTest",
+      "name": "test_POST_/api/widgets_rejects_no_bearer_token_without_a_briefing_write",
+      "outcome": "passed",
+      "assertions": 9,
+      "seconds": 0.008061680004175287,
+      "file": "test/integration/contract_scenarios_test.rb",
+      "line": 43,
+      "failure_types": []
+    },
+    {
+      "class": "ContractScenariosTest",
+      "name": "test_POST_/api/widgets_rejects_non-object_attributes_without_a_briefing_write",
+      "outcome": "passed",
+      "assertions": 9,
+      "seconds": 0.02214852500037523,
+      "file": "test/integration/contract_scenarios_test.rb",
+      "line": 43,
+      "failure_types": []
+    },
+    {
+      "class": "ContractScenariosTest",
+      "name": "test_POST_/api/widgets_rejects_non-object_body_without_a_briefing_write",
+      "outcome": "passed",
+      "assertions": 9,
+      "seconds": 0.011181718997249845,
+      "file": "test/integration/contract_scenarios_test.rb",
+      "line": 43,
+      "failure_types": []
+    },
+    {
+      "class": "ContractScenariosTest",
+      "name": "test_POST_/api/widgets_rejects_non-object_resource_without_a_briefing_write",
+      "outcome": "passed",
+      "assertions": 9,
+      "seconds": 0.01414730599935865,
+      "file": "test/integration/contract_scenarios_test.rb",
+      "line": 43,
+      "failure_types": []
+    },
+    {
+      "class": "ContractScenariosTest",
+      "name": "test_POST_/api/widgets_rejects_null_character_in_map_key_without_a_briefing_write",
+      "outcome": "passed",
+      "assertions": 9,
+      "seconds": 0.014389930001925677,
+      "file": "test/integration/contract_scenarios_test.rb",
+      "line": 43,
+      "failure_types": []
+    },
+    {
+      "class": "ContractScenariosTest",
+      "name": "test_POST_/api/widgets_rejects_null_character_in_string_without_a_briefing_write",
+      "outcome": "passed",
+      "assertions": 9,
+      "seconds": 0.014182669998263009,
+      "file": "test/integration/contract_scenarios_test.rb",
+      "line": 43,
+      "failure_types": []
+    },
+    {
+      "class": "ContractScenariosTest",
+      "name": "test_POST_/api/widgets_rejects_undeclared_envelope_field_without_a_briefing_write",
+      "outcome": "passed",
+      "assertions": 9,
+      "seconds": 0.012351181998383254,
+      "file": "test/integration/contract_scenarios_test.rb",
+      "line": 43,
+      "failure_types": []
+    },
+    {
+      "class": "ContractScenariosTest",
+      "name": "test_POST_/api/widgets_rejects_undeclared_leaf_without_a_briefing_write",
+      "outcome": "passed",
+      "assertions": 9,
+      "seconds": 0.013616501004435122,
+      "file": "test/integration/contract_scenarios_test.rb",
+      "line": 43,
+      "failure_types": []
+    },
+    {
+      "class": "ContractScenariosTest",
+      "name": "test_POST_/api/widgets_rejects_unknown_widget_type_without_a_briefing_write",
+      "outcome": "passed",
+      "assertions": 9,
+      "seconds": 0.012028769000608008,
+      "file": "test/integration/contract_scenarios_test.rb",
+      "line": 43,
+      "failure_types": []
+    },
+    {
+      "class": "ContractScenariosTest",
+      "name": "test_POST_/api/widgets_rejects_unrepresentable_number_without_a_briefing_write",
+      "outcome": "passed",
+      "assertions": 9,
+      "seconds": 0.01950607300386764,
+      "file": "test/integration/contract_scenarios_test.rb",
+      "line": 43,
+      "failure_types": []
+    },
+    {
+      "class": "ContractScenariosTest",
+      "name": "test_POST_/api/widgets_rejects_unsupported_media_without_a_briefing_write",
+      "outcome": "passed",
+      "assertions": 9,
+      "seconds": 0.012506325001595542,
+      "file": "test/integration/contract_scenarios_test.rb",
+      "line": 43,
+      "failure_types": []
+    },
+    {
+      "class": "ContractScenariosTest",
+      "name": "test_POST_/api/widgets_rejects_wrong_array_item_without_a_briefing_write",
+      "outcome": "passed",
+      "assertions": 9,
+      "seconds": 0.03170215299905976,
+      "file": "test/integration/contract_scenarios_test.rb",
+      "line": 43,
+      "failure_types": []
+    },
+    {
+      "class": "ContractScenariosTest",
+      "name": "test_POST_/api/widgets_rejects_wrong_container_without_a_briefing_write",
+      "outcome": "passed",
+      "assertions": 9,
+      "seconds": 0.014167456996801775,
+      "file": "test/integration/contract_scenarios_test.rb",
+      "line": 43,
+      "failure_types": []
+    },
+    {
+      "class": "ContractScenariosTest",
+      "name": "test_POST_/api/widgets_rejects_wrong_map_value_without_a_briefing_write",
+      "outcome": "passed",
+      "assertions": 9,
+      "seconds": 0.01655854199634632,
+      "file": "test/integration/contract_scenarios_test.rb",
+      "line": 43,
+      "failure_types": []
+    },
+    {
+      "class": "ContractScenariosTest",
+      "name": "test_POST_/api/widgets_rejects_wrong_resource_type_without_a_briefing_write",
+      "outcome": "passed",
+      "assertions": 9,
+      "seconds": 0.012872213999798987,
+      "file": "test/integration/contract_scenarios_test.rb",
+      "line": 43,
+      "failure_types": []
+    },
+    {
+      "class": "ContractScenariosTest",
+      "name": "test_POST_/api/widgets_rejects_wrong_scalar_without_a_briefing_write",
+      "outcome": "passed",
+      "assertions": 9,
+      "seconds": 0.011851292998471763,
+      "file": "test/integration/contract_scenarios_test.rb",
+      "line": 43,
+      "failure_types": []
+    },
+    {
+      "class": "ContractSemverTest",
+      "name": "test_adding_a_route_or_an_optional_field_to_a_closed_request_requires_a_minor_bump",
+      "outcome": "passed",
+      "assertions": 3,
+      "seconds": 0.0018608810059959069,
+      "file": "test/integration/contract_semver_test.rb",
+      "line": 20,
+      "failure_types": []
+    },
+    {
+      "class": "ContractSemverTest",
+      "name": "test_documentation_changes_require_a_patch_bump",
+      "outcome": "passed",
+      "assertions": 3,
+      "seconds": 0.0023012409947114065,
+      "file": "test/integration/contract_semver_test.rb",
+      "line": 13,
+      "failure_types": []
+    },
+    {
+      "class": "ContractSemverTest",
+      "name": "test_identical_bytes_need_no_bump_and_a_spec_byte_change_cannot_reuse_the_version",
+      "outcome": "passed",
+      "assertions": 4,
+      "seconds": 0.003583104000426829,
+      "file": "test/integration/contract_semver_test.rb",
+      "line": 64,
+      "failure_types": []
+    },
+    {
+      "class": "ContractSemverTest",
+      "name": "test_missing,_invalid,_unchanged,_regressed_and_insufficient_versions_fail",
+      "outcome": "passed",
+      "assertions": 18,
+      "seconds": 0.01670116600143956,
+      "file": "test/integration/contract_semver_test.rb",
+      "line": 53,
+      "failure_types": []
+    },
+    {
+      "class": "ContractSemverTest",
+      "name": "test_published_contract_changes_use_a_sufficient_semantic_version_against_main",
+      "outcome": "passed",
+      "assertions": 2,
+      "seconds": 0.03185552299692063,
+      "file": "test/integration/contract_semver_test.rb",
+      "line": 4,
+      "failure_types": []
+    },
+    {
+      "class": "ContractSemverTest",
+      "name": "test_status_removal_and_output_nullability_and_header_changes_are_breaking",
+      "outcome": "passed",
+      "assertions": 4,
+      "seconds": 0.0017793279985198751,
+      "file": "test/integration/contract_semver_test.rb",
+      "line": 37,
+      "failure_types": []
+    },
+    {
+      "class": "ContractSemverTest",
+      "name": "test_tightening_a_referenced_request_requires_a_major_bump_and_normalizes_the_historical_version",
+      "outcome": "passed",
+      "assertions": 5,
+      "seconds": 0.001508793000539299,
+      "file": "test/integration/contract_semver_test.rb",
+      "line": 28,
+      "failure_types": []
+    },
+    {
+      "class": "CredentialTest",
+      "name": "test_belongs_to_user",
+      "outcome": "passed",
+      "assertions": 1,
+      "seconds": 0.012055188999511302,
+      "file": "test/models/credential_test.rb",
+      "line": 26,
+      "failure_types": []
+    },
+    {
+      "class": "CredentialTest",
+      "name": "test_external_id_must_be_unique",
+      "outcome": "passed",
+      "assertions": 1,
+      "seconds": 0.007018486001470592,
+      "file": "test/models/credential_test.rb",
+      "line": 20,
+      "failure_types": []
+    },
+    {
+      "class": "CredentialTest",
+      "name": "test_requires_external_id",
+      "outcome": "passed",
+      "assertions": 3,
+      "seconds": 0.0033482509970781393,
+      "file": "test/models/credential_test.rb",
+      "line": 8,
+      "failure_types": []
+    },
+    {
+      "class": "CredentialTest",
+      "name": "test_requires_public_key",
+      "outcome": "passed",
+      "assertions": 3,
+      "seconds": 0.0023698340010014363,
+      "file": "test/models/credential_test.rb",
+      "line": 14,
+      "failure_types": []
+    },
+    {
+      "class": "CredentialsControllerTest",
+      "name": "test_GET_/credentials_lists_user_passkeys",
+      "outcome": "passed",
+      "assertions": 1,
+      "seconds": 0.011435528998845257,
+      "file": "test/controllers/credentials_controller_test.rb",
+      "line": 18,
+      "failure_types": []
+    },
+    {
+      "class": "CredentialsControllerTest",
+      "name": "test_adding_a_passkey_stores_a_new_credential",
+      "outcome": "passed",
+      "assertions": 2,
+      "seconds": 0.018911081002443098,
+      "file": "test/controllers/credentials_controller_test.rb",
+      "line": 23,
+      "failure_types": []
+    },
+    {
+      "class": "CredentialsControllerTest",
+      "name": "test_credentials_require_authentication",
+      "outcome": "passed",
+      "assertions": 3,
+      "seconds": 0.008904292997613084,
+      "file": "test/controllers/credentials_controller_test.rb",
+      "line": 58,
+      "failure_types": []
+    },
+    {
+      "class": "CredentialsControllerTest",
+      "name": "test_removing_a_passkey_when_multiple_exist_succeeds",
+      "outcome": "passed",
+      "assertions": 5,
+      "seconds": 0.04435956499946769,
+      "file": "test/controllers/credentials_controller_test.rb",
+      "line": 37,
+      "failure_types": []
+    },
+    {
+      "class": "CredentialsControllerTest",
+      "name": "test_removing_the_last_passkey_is_refused",
+      "outcome": "passed",
+      "assertions": 6,
+      "seconds": 0.02464505900570657,
+      "file": "test/controllers/credentials_controller_test.rb",
+      "line": 47,
+      "failure_types": []
+    },
+    {
+      "class": "CredentialsControllerTest",
+      "name": "test_renaming_a_passkey_updates_nickname",
+      "outcome": "passed",
+      "assertions": 4,
+      "seconds": 0.027844418000313453,
+      "file": "test/controllers/credentials_controller_test.rb",
+      "line": 29,
+      "failure_types": []
+    },
+    {
+      "class": "DailyBriefingTest",
+      "name": "test_action_items_personal_returns_empty_array_for_blank_action_items_data",
+      "outcome": "passed",
+      "assertions": 1,
+      "seconds": 0.0022034739959053695,
+      "file": "test/models/daily_briefing_test.rb",
+      "line": 92,
+      "failure_types": []
+    },
+    {
+      "class": "DailyBriefingTest",
+      "name": "test_action_items_personal_returns_personal_items",
+      "outcome": "passed",
+      "assertions": 2,
+      "seconds": 0.002274581005622167,
+      "file": "test/models/daily_briefing_test.rb",
+      "line": 78,
+      "failure_types": []
+    },
+    {
+      "class": "DailyBriefingTest",
+      "name": "test_action_items_work_returns_work_items",
+      "outcome": "passed",
+      "assertions": 2,
+      "seconds": 0.0025668099988251925,
+      "file": "test/models/daily_briefing_test.rb",
+      "line": 85,
+      "failure_types": []
+    },
+    {
+      "class": "DailyBriefingTest",
+      "name": "test_agent_activities_returns_array_from_agent_activity_data",
+      "outcome": "passed",
+      "assertions": 2,
+      "seconds": 0.002229263998742681,
+      "file": "test/models/daily_briefing_test.rb",
+      "line": 109,
+      "failure_types": []
+    },
+    {
+      "class": "DailyBriefingTest",
+      "name": "test_agent_activities_returns_empty_array_for_blank_data",
+      "outcome": "passed",
+      "assertions": 1,
+      "seconds": 0.0019413620029808953,
+      "file": "test/models/daily_briefing_test.rb",
+      "line": 116,
+      "failure_types": []
+    },
+    {
+      "class": "DailyBriefingTest",
+      "name": "test_calendar_events_returns_empty_array_for_blank_calendar_data",
+      "outcome": "passed",
+      "assertions": 1,
+      "seconds": 0.0026920279997284524,
+      "file": "test/models/daily_briefing_test.rb",
+      "line": 50,
+      "failure_types": []
+    },
+    {
+      "class": "DailyBriefingTest",
+      "name": "test_calendar_events_returns_events_from_calendar_data",
+      "outcome": "passed",
+      "assertions": 2,
+      "seconds": 0.008442050006124191,
+      "file": "test/models/daily_briefing_test.rb",
+      "line": 55,
+      "failure_types": []
+    },
+    {
+      "class": "DailyBriefingTest",
+      "name": "test_for_today_falls_back_to_most_recent_record_when_no_today_record",
+      "outcome": "passed",
+      "assertions": 1,
+      "seconds": 0.008305815994390287,
+      "file": "test/models/daily_briefing_test.rb",
+      "line": 38,
+      "failure_types": []
+    },
+    {
+      "class": "DailyBriefingTest",
+      "name": "test_for_today_returns_nil_when_no_records_exist_for_account",
+      "outcome": "passed",
+      "assertions": 1,
+      "seconds": 0.006258825997065287,
+      "file": "test/models/daily_briefing_test.rb",
+      "line": 45,
+      "failure_types": []
+    },
+    {
+      "class": "DailyBriefingTest",
+      "name": "test_for_today_returns_today_record_when_scoped_to_account",
+      "outcome": "passed",
+      "assertions": 1,
+      "seconds": 0.0036862679990008473,
+      "file": "test/models/daily_briefing_test.rb",
+      "line": 33,
+      "failure_types": []
+    },
+    {
+      "class": "DailyBriefingTest",
+      "name": "test_hourly_forecast_returns_empty_array_for_blank_weather_data",
+      "outcome": "passed",
+      "assertions": 1,
+      "seconds": 0.0019017809972865507,
+      "file": "test/models/daily_briefing_test.rb",
+      "line": 61,
+      "failure_types": []
+    },
+    {
+      "class": "DailyBriefingTest",
+      "name": "test_hourly_forecast_returns_hourly_data_from_weather_data",
+      "outcome": "passed",
+      "assertions": 2,
+      "seconds": 0.0027113559990539216,
+      "file": "test/models/daily_briefing_test.rb",
+      "line": 66,
+      "failure_types": []
+    },
+    {
+      "class": "DailyBriefingTest",
+      "name": "test_invalid_with_duplicate_date_within_same_account",
+      "outcome": "passed",
+      "assertions": 3,
+      "seconds": 0.008381970001209993,
+      "file": "test/models/daily_briefing_test.rb",
+      "line": 19,
+      "failure_types": []
+    },
+    {
+      "class": "DailyBriefingTest",
+      "name": "test_invalid_without_date",
+      "outcome": "passed",
+      "assertions": 3,
+      "seconds": 0.0036881600026390515,
+      "file": "test/models/daily_briefing_test.rb",
+      "line": 13,
+      "failure_types": []
+    },
+    {
+      "class": "DailyBriefingTest",
+      "name": "test_long_term_goals_returns_array_from_long_term_goals_data",
+      "outcome": "passed",
+      "assertions": 2,
+      "seconds": 0.0021010499986005016,
+      "file": "test/models/daily_briefing_test.rb",
+      "line": 97,
+      "failure_types": []
+    },
+    {
+      "class": "DailyBriefingTest",
+      "name": "test_long_term_goals_returns_empty_array_for_blank_data",
+      "outcome": "passed",
+      "assertions": 1,
+      "seconds": 0.002010785996390041,
+      "file": "test/models/daily_briefing_test.rb",
+      "line": 104,
+      "failure_types": []
+    },
+    {
+      "class": "DailyBriefingTest",
+      "name": "test_same_date_is_valid_for_different_accounts",
+      "outcome": "passed",
+      "assertions": 1,
+      "seconds": 0.003993117999925744,
+      "file": "test/models/daily_briefing_test.rb",
+      "line": 26,
+      "failure_types": []
+    },
+    {
+      "class": "DailyBriefingTest",
+      "name": "test_valid_with_required_attributes",
+      "outcome": "passed",
+      "assertions": 1,
+      "seconds": 0.003283934995124582,
+      "file": "test/models/daily_briefing_test.rb",
+      "line": 8,
+      "failure_types": []
+    },
+    {
+      "class": "DailyBriefingTest",
+      "name": "test_weather_current_excludes_hourly_key",
+      "outcome": "passed",
+      "assertions": 3,
+      "seconds": 0.002217054003267549,
+      "file": "test/models/daily_briefing_test.rb",
+      "line": 72,
+      "failure_types": []
+    },
+    {
+      "class": "Dashboard::ActionItemCompletionsControllerTest",
+      "name": "test_POST_/dashboard/action_item_completions_delivers_outbound_message_with_correct_data",
+      "outcome": "passed",
+      "assertions": 5,
+      "seconds": 0.013783690999844112,
+      "file": "test/controllers/dashboard/action_item_completions_controller_test.rb",
+      "line": 28,
+      "failure_types": []
+    },
+    {
+      "class": "Dashboard::ActionItemCompletionsControllerTest",
+      "name": "test_POST_/dashboard/action_item_completions_includes_link_in_outbound_message_when_present",
+      "outcome": "passed",
+      "assertions": 1,
+      "seconds": 0.0092482399995788,
+      "file": "test/controllers/dashboard/action_item_completions_controller_test.rb",
+      "line": 46,
+      "failure_types": []
+    },
+    {
+      "class": "Dashboard::ActionItemCompletionsControllerTest",
+      "name": "test_POST_/dashboard/action_item_completions_omits_link_from_outbound_message_when_absent",
+      "outcome": "passed",
+      "assertions": 1,
+      "seconds": 0.00877843500347808,
+      "file": "test/controllers/dashboard/action_item_completions_controller_test.rb",
+      "line": 52,
+      "failure_types": []
+    },
+    {
+      "class": "Dashboard::ActionItemCompletionsControllerTest",
+      "name": "test_POST_/dashboard/action_item_completions_omits_nil_priority_from_item_data",
+      "outcome": "passed",
+      "assertions": 1,
+      "seconds": 0.008264162999694236,
+      "file": "test/controllers/dashboard/action_item_completions_controller_test.rb",
+      "line": 39,
+      "failure_types": []
+    },
+    {
+      "class": "Dashboard::ActionItemCompletionsControllerTest",
+      "name": "test_POST_/dashboard/action_item_completions_returns_200",
+      "outcome": "passed",
+      "assertions": 1,
+      "seconds": 0.012139425001805648,
+      "file": "test/controllers/dashboard/action_item_completions_controller_test.rb",
+      "line": 23,
+      "failure_types": []
+    },
+    {
+      "class": "DashboardControllerTest",
+      "name": "test_GET_root_returns_200_OK_when_authenticated",
+      "outcome": "passed",
+      "assertions": 1,
+      "seconds": 0.007950273000460584,
+      "file": "test/controllers/dashboard_controller_test.rb",
+      "line": 15,
+      "failure_types": []
+    },
+    {
+      "class": "DashboardControllerTest",
+      "name": "test_GET_root_returns_200_OK_when_unauthenticated",
+      "outcome": "passed",
+      "assertions": 1,
+      "seconds": 0.0035303040058352053,
+      "file": "test/controllers/dashboard_controller_test.rb",
+      "line": 10,
+      "failure_types": []
+    },
+    {
+      "class": "DashboardControllerTest",
+      "name": "test_authenticated_GET_root_does_not_render_auth_overlay",
+      "outcome": "passed",
+      "assertions": 1,
+      "seconds": 0.012401749001583084,
+      "file": "test/controllers/dashboard_controller_test.rb",
+      "line": 31,
+      "failure_types": []
+    },
+    {
+      "class": "DashboardControllerTest",
+      "name": "test_authenticated_GET_root_renders_sign-out_button",
+      "outcome": "passed",
+      "assertions": 2,
+      "seconds": 0.013608678003947716,
+      "file": "test/controllers/dashboard_controller_test.rb",
+      "line": 37,
+      "failure_types": []
+    },
+    {
+      "class": "DashboardControllerTest",
+      "name": "test_authenticated_user_sees_only_their_own_briefing",
+      "outcome": "passed",
+      "assertions": 3,
+      "seconds": 0.01641076100349892,
+      "file": "test/controllers/dashboard_controller_test.rb",
+      "line": 118,
+      "failure_types": []
+    },
+    {
+      "class": "DashboardControllerTest",
+      "name": "test_layout_head_has_application_name_Daybreak",
+      "outcome": "passed",
+      "assertions": 2,
+      "seconds": 0.006212225998751819,
+      "file": "test/controllers/dashboard_controller_test.rb",
+      "line": 142,
+      "failure_types": []
+    },
+    {
+      "class": "DashboardControllerTest",
+      "name": "test_layout_head_includes_PWA_manifest_link",
+      "outcome": "passed",
+      "assertions": 2,
+      "seconds": 0.003992136997112539,
+      "file": "test/controllers/dashboard_controller_test.rb",
+      "line": 125,
+      "failure_types": []
+    },
+    {
+      "class": "DashboardControllerTest",
+      "name": "test_layout_head_includes_favicon_links",
+      "outcome": "passed",
+      "assertions": 6,
+      "seconds": 0.004573578997224104,
+      "file": "test/controllers/dashboard_controller_test.rb",
+      "line": 130,
+      "failure_types": []
+    },
+    {
+      "class": "DashboardControllerTest",
+      "name": "test_layout_head_includes_theme-color_meta",
+      "outcome": "passed",
+      "assertions": 2,
+      "seconds": 0.0073881399948732,
+      "file": "test/controllers/dashboard_controller_test.rb",
+      "line": 137,
+      "failure_types": []
+    },
+    {
+      "class": "DashboardControllerTest",
+      "name": "test_no_auth_overlay_form_uses_GET_method",
+      "outcome": "passed",
+      "assertions": 1,
+      "seconds": 0.0048028519959189,
+      "file": "test/controllers/dashboard_controller_test.rb",
+      "line": 168,
+      "failure_types": []
+    },
+    {
+      "class": "DashboardControllerTest",
+      "name": "test_renders_action_items_section_when_authenticated_with_briefing",
+      "outcome": "passed",
+      "assertions": 2,
+      "seconds": 0.019227254000725225,
+      "file": "test/controllers/dashboard_controller_test.rb",
+      "line": 61,
+      "failure_types": []
+    },
+    {
+      "class": "DashboardControllerTest",
+      "name": "test_renders_agent_activity_section_when_authenticated_with_briefing",
+      "outcome": "passed",
+      "assertions": 2,
+      "seconds": 0.014365893002832308,
+      "file": "test/controllers/dashboard_controller_test.rb",
+      "line": 73,
+      "failure_types": []
+    },
+    {
+      "class": "DashboardControllerTest",
+      "name": "test_renders_daily_goals_widget_when_authenticated_with_briefing",
+      "outcome": "passed",
+      "assertions": 2,
+      "seconds": 0.01641023999400204,
+      "file": "test/controllers/dashboard_controller_test.rb",
+      "line": 55,
+      "failure_types": []
+    },
+    {
+      "class": "DashboardControllerTest",
+      "name": "test_renders_date_widget_when_authenticated_with_briefing",
+      "outcome": "passed",
+      "assertions": 2,
+      "seconds": 0.020008065999718383,
+      "file": "test/controllers/dashboard_controller_test.rb",
+      "line": 43,
+      "failure_types": []
+    },
+    {
+      "class": "DashboardControllerTest",
+      "name": "test_renders_long_term_goals_section_when_authenticated_with_briefing",
+      "outcome": "passed",
+      "assertions": 2,
+      "seconds": 0.016301087001920678,
+      "file": "test/controllers/dashboard_controller_test.rb",
+      "line": 67,
+      "failure_types": []
+    },
+    {
+      "class": "DashboardControllerTest",
+      "name": "test_renders_weather_widget_when_authenticated_with_briefing",
+      "outcome": "passed",
+      "assertions": 2,
+      "seconds": 0.03007241899467772,
+      "file": "test/controllers/dashboard_controller_test.rb",
+      "line": 49,
+      "failure_types": []
+    },
+    {
+      "class": "DashboardControllerTest",
+      "name": "test_renders_without_error_when_no_briefing_record_exists",
+      "outcome": "passed",
+      "assertions": 3,
+      "seconds": 0.0046773240028414875,
+      "file": "test/controllers/dashboard_controller_test.rb",
+      "line": 85,
+      "failure_types": []
+    },
+    {
+      "class": "DashboardControllerTest",
+      "name": "test_shows_agent_activity_cards_when_authenticated",
+      "outcome": "passed",
+      "assertions": 2,
+      "seconds": 0.016980494998279028,
+      "file": "test/controllers/dashboard_controller_test.rb",
+      "line": 112,
+      "failure_types": []
+    },
+    {
+      "class": "DashboardControllerTest",
+      "name": "test_shows_briefing_date_in_calendar_week_when_authenticated",
+      "outcome": "passed",
+      "assertions": 4,
+      "seconds": 0.011204722999536898,
+      "file": "test/controllers/dashboard_controller_test.rb",
+      "line": 91,
+      "failure_types": []
+    },
+    {
+      "class": "DashboardControllerTest",
+      "name": "test_shows_goal_progress_bars_when_authenticated",
+      "outcome": "passed",
+      "assertions": 4,
+      "seconds": 0.016727545000321697,
+      "file": "test/controllers/dashboard_controller_test.rb",
+      "line": 98,
+      "failure_types": []
+    },
+    {
+      "class": "DashboardControllerTest",
+      "name": "test_shows_personal_and_work_action_item_cards_when_authenticated",
+      "outcome": "passed",
+      "assertions": 4,
+      "seconds": 0.012284613003430422,
+      "file": "test/controllers/dashboard_controller_test.rb",
+      "line": 105,
+      "failure_types": []
+    },
+    {
+      "class": "DashboardControllerTest",
+      "name": "test_signin_email_form_has_data-turbo=false_to_prevent_Turbo_interception",
+      "outcome": "passed",
+      "assertions": 2,
+      "seconds": 0.008783391996985301,
+      "file": "test/controllers/dashboard_controller_test.rb",
+      "line": 163,
+      "failure_types": []
+    },
+    {
+      "class": "DashboardControllerTest",
+      "name": "test_signin_email_form_renders_as_POST_to_session_path",
+      "outcome": "passed",
+      "assertions": 2,
+      "seconds": 0.005840788995556068,
+      "file": "test/controllers/dashboard_controller_test.rb",
+      "line": 158,
+      "failure_types": []
+    },
+    {
+      "class": "DashboardControllerTest",
+      "name": "test_signup_email_form_has_data-turbo=false_to_prevent_Turbo_interception",
+      "outcome": "passed",
+      "assertions": 2,
+      "seconds": 0.0069204780011205,
+      "file": "test/controllers/dashboard_controller_test.rb",
+      "line": 153,
+      "failure_types": []
+    },
+    {
+      "class": "DashboardControllerTest",
+      "name": "test_signup_email_form_renders_as_POST_to_registration_path",
+      "outcome": "passed",
+      "assertions": 2,
+      "seconds": 0.004507218996877782,
+      "file": "test/controllers/dashboard_controller_test.rb",
+      "line": 148,
+      "failure_types": []
+    },
+    {
+      "class": "DashboardControllerTest",
+      "name": "test_unauthenticated_GET_root_does_not_render_sign-out_button",
+      "outcome": "passed",
+      "assertions": 1,
+      "seconds": 0.004671825998229906,
+      "file": "test/controllers/dashboard_controller_test.rb",
+      "line": 26,
+      "failure_types": []
+    },
+    {
+      "class": "DashboardControllerTest",
+      "name": "test_unauthenticated_GET_root_renders_auth_overlay",
+      "outcome": "passed",
+      "assertions": 2,
+      "seconds": 0.004121990998100955,
+      "file": "test/controllers/dashboard_controller_test.rb",
+      "line": 21,
+      "failure_types": []
+    },
+    {
+      "class": "DashboardControllerTest",
+      "name": "test_unauthenticated_visitor_sees_empty_state,_not_another_user's_briefing",
+      "outcome": "passed",
+      "assertions": 3,
+      "seconds": 0.005136302999744657,
+      "file": "test/controllers/dashboard_controller_test.rb",
+      "line": 79,
+      "failure_types": []
+    },
+    {
+      "class": "DatabaseConfigurationTest",
+      "name": "test_development_and_test_databases_are_unchanged",
+      "outcome": "passed",
+      "assertions": 2,
+      "seconds": 0.001956975000211969,
+      "file": "test/config/database_configuration_test.rb",
+      "line": 36,
+      "failure_types": []
+    },
+    {
+      "class": "DatabaseConfigurationTest",
+      "name": "test_production_cable_database_is_daybreak_production_cable",
+      "outcome": "passed",
+      "assertions": 1,
+      "seconds": 0.0010782570025185123,
+      "file": "test/config/database_configuration_test.rb",
+      "line": 23,
+      "failure_types": []
+    },
+    {
+      "class": "DatabaseConfigurationTest",
+      "name": "test_production_cache_database_is_daybreak_production_cache",
+      "outcome": "passed",
+      "assertions": 1,
+      "seconds": 0.0010669700059224851,
+      "file": "test/config/database_configuration_test.rb",
+      "line": 15,
+      "failure_types": []
+    },
+    {
+      "class": "DatabaseConfigurationTest",
+      "name": "test_production_password_reads_from_DAYBREAK_DATABASE_PASSWORD",
+      "outcome": "passed",
+      "assertions": 1,
+      "seconds": 0.0010154129995498806,
+      "file": "test/config/database_configuration_test.rb",
+      "line": 31,
+      "failure_types": []
+    },
+    {
+      "class": "DatabaseConfigurationTest",
+      "name": "test_production_primary_database_is_daybreak_production",
+      "outcome": "passed",
+      "assertions": 1,
+      "seconds": 0.0010859179965336807,
+      "file": "test/config/database_configuration_test.rb",
+      "line": 11,
+      "failure_types": []
+    },
+    {
+      "class": "DatabaseConfigurationTest",
+      "name": "test_production_queue_database_is_daybreak_production_queue",
+      "outcome": "passed",
+      "assertions": 1,
+      "seconds": 0.001691666002443526,
+      "file": "test/config/database_configuration_test.rb",
+      "line": 19,
+      "failure_types": []
+    },
+    {
+      "class": "DatabaseConfigurationTest",
+      "name": "test_production_role_is_daybreak",
+      "outcome": "passed",
+      "assertions": 1,
+      "seconds": 0.001035192995914258,
+      "file": "test/config/database_configuration_test.rb",
+      "line": 27,
+      "failure_types": []
+    },
+    {
+      "class": "EmailVerification::ResendsControllerTest",
+      "name": "test_POST_resend_does_not_send_email_for_already-verified_user",
+      "outcome": "passed",
+      "assertions": 3,
+      "seconds": 0.009185435003018938,
+      "file": "test/controllers/email_verification/resends_controller_test.rb",
+      "line": 18,
+      "failure_types": []
+    },
+    {
+      "class": "EmailVerification::ResendsControllerTest",
+      "name": "test_POST_resend_enqueues_one_verification_email_for_unverified_pending_user",
+      "outcome": "passed",
+      "assertions": 4,
+      "seconds": 0.022237067998503335,
+      "file": "test/controllers/email_verification/resends_controller_test.rb",
+      "line": 4,
+      "failure_types": []
+    },
+    {
+      "class": "EmailVerification::ResendsControllerTest",
+      "name": "test_POST_resend_returns_sent_true_even_when_no_pending_user_in_session",
+      "outcome": "passed",
+      "assertions": 4,
+      "seconds": 0.004928419999487232,
+      "file": "test/controllers/email_verification/resends_controller_test.rb",
+      "line": 30,
+      "failure_types": []
+    },
+    {
+      "class": "EmailVerificationsControllerTest",
+      "name": "test_already_verified_user_clicking_link_still_redirects_to_root",
+      "outcome": "passed",
+      "assertions": 4,
+      "seconds": 0.012311102997045964,
+      "file": "test/controllers/email_verifications_controller_test.rb",
+      "line": 17,
+      "failure_types": []
+    },
+    {
+      "class": "EmailVerificationsControllerTest",
+      "name": "test_clicking_valid_verification_link_verifies_user_and_starts_session",
+      "outcome": "passed",
+      "assertions": 6,
+      "seconds": 0.009693485997559037,
+      "file": "test/controllers/email_verifications_controller_test.rb",
+      "line": 4,
+      "failure_types": []
+    },
+    {
+      "class": "EmailVerificationsControllerTest",
+      "name": "test_invalid_token_redirects_to_root_with_alert",
+      "outcome": "passed",
+      "assertions": 4,
+      "seconds": 0.005856101997778751,
+      "file": "test/controllers/email_verifications_controller_test.rb",
+      "line": 27,
+      "failure_types": []
+    },
+    {
+      "class": "EmailVerificationsControllerTest",
+      "name": "test_used_token_(second_click)_is_rejected_because_verified_at_changed",
+      "outcome": "passed",
+      "assertions": 5,
+      "seconds": 0.026922675002424512,
+      "file": "test/controllers/email_verifications_controller_test.rb",
+      "line": 33,
+      "failure_types": []
+    },
+    {
+      "class": "EmailVerificationsMailerTest",
+      "name": "test_body_contains_the_email_verification_URL",
+      "outcome": "passed",
+      "assertions": 2,
+      "seconds": 0.010920476997853257,
+      "file": "test/mailers/email_verifications_mailer_test.rb",
+      "line": 26,
+      "failure_types": []
+    },
+    {
+      "class": "EmailVerificationsMailerTest",
+      "name": "test_from_address_is_a_daybreak.cool_address",
+      "outcome": "passed",
+      "assertions": 2,
+      "seconds": 0.0076355199998943135,
+      "file": "test/mailers/email_verifications_mailer_test.rb",
+      "line": 18,
+      "failure_types": []
+    },
+    {
+      "class": "EmailVerificationsMailerTest",
+      "name": "test_renders_both_html_and_text_parts",
+      "outcome": "passed",
+      "assertions": 1,
+      "seconds": 0.02030234699486755,
+      "file": "test/mailers/email_verifications_mailer_test.rb",
+      "line": 10,
+      "failure_types": []
+    },
+    {
+      "class": "EmailVerificationsMailerTest",
+      "name": "test_sends_to_the_user_email_address",
+      "outcome": "passed",
+      "assertions": 1,
+      "seconds": 0.08089517700136639,
+      "file": "test/mailers/email_verifications_mailer_test.rb",
+      "line": 14,
+      "failure_types": []
+    },
+    {
+      "class": "EmailVerificationsMailerTest",
+      "name": "test_subject_is_the_localized_verification_subject",
+      "outcome": "passed",
+      "assertions": 1,
+      "seconds": 0.007810162998794112,
+      "file": "test/mailers/email_verifications_mailer_test.rb",
+      "line": 22,
+      "failure_types": []
+    },
+    {
+      "class": "FaviconTest",
+      "name": "test_apple-touch-icon.png_exists_and_is_180×180",
+      "outcome": "passed",
+      "assertions": 3,
+      "seconds": 0.0010672299977159128,
+      "file": "test/assets/favicon_test.rb",
+      "line": 50,
+      "failure_types": []
+    },
+    {
+      "class": "FaviconTest",
+      "name": "test_favicon-16x16.png_exists_and_is_16×16",
+      "outcome": "passed",
+      "assertions": 3,
+      "seconds": 0.000826450006570667,
+      "file": "test/assets/favicon_test.rb",
+      "line": 50,
+      "failure_types": []
+    },
+    {
+      "class": "FaviconTest",
+      "name": "test_favicon-32x32.png_exists_and_is_32×32",
+      "outcome": "passed",
+      "assertions": 3,
+      "seconds": 0.0006858990018372424,
+      "file": "test/assets/favicon_test.rb",
+      "line": 50,
+      "failure_types": []
+    },
+    {
+      "class": "FaviconTest",
+      "name": "test_favicon-dark-16x16.png_exists_and_is_16×16",
+      "outcome": "passed",
+      "assertions": 3,
+      "seconds": 0.001195181997900363,
+      "file": "test/assets/favicon_test.rb",
+      "line": 50,
+      "failure_types": []
+    },
+    {
+      "class": "FaviconTest",
+      "name": "test_favicon-dark-32x32.png_exists_and_is_32×32",
+      "outcome": "passed",
+      "assertions": 3,
+      "seconds": 0.0015386379964184016,
+      "file": "test/assets/favicon_test.rb",
+      "line": 50,
+      "failure_types": []
+    },
+    {
+      "class": "FaviconTest",
+      "name": "test_favicon.ico_is_a_valid_multi-image_ICO_with_16,_32,_and_48_layers",
+      "outcome": "passed",
+      "assertions": 8,
+      "seconds": 0.0016733099982957356,
+      "file": "test/assets/favicon_test.rb",
+      "line": 28,
+      "failure_types": []
+    },
+    {
+      "class": "FaviconTest",
+      "name": "test_icon-192.png_exists_and_is_192×192",
+      "outcome": "passed",
+      "assertions": 3,
+      "seconds": 0.0013384369958657771,
+      "file": "test/assets/favicon_test.rb",
+      "line": 50,
+      "failure_types": []
+    },
+    {
+      "class": "FaviconTest",
+      "name": "test_icon-512.png_exists_and_is_512×512",
+      "outcome": "passed",
+      "assertions": 3,
+      "seconds": 0.0014166149994707666,
+      "file": "test/assets/favicon_test.rb",
+      "line": 50,
+      "failure_types": []
+    },
+    {
+      "class": "FaviconTest",
+      "name": "test_icon-maskable-512.png_exists_and_is_512×512",
+      "outcome": "passed",
+      "assertions": 3,
+      "seconds": 0.0016183569969143718,
+      "file": "test/assets/favicon_test.rb",
+      "line": 50,
+      "failure_types": []
+    },
+    {
+      "class": "FaviconTest",
+      "name": "test_icon.png_exists_and_is_512×512",
+      "outcome": "passed",
+      "assertions": 3,
+      "seconds": 0.0012323379996814765,
+      "file": "test/assets/favicon_test.rb",
+      "line": 50,
+      "failure_types": []
+    },
+    {
+      "class": "FaviconTest",
+      "name": "test_icon.svg_exists_and_contains_SVG_content",
+      "outcome": "passed",
+      "assertions": 3,
+      "seconds": 0.0006857480038888752,
+      "file": "test/assets/favicon_test.rb",
+      "line": 59,
+      "failure_types": []
+    },
+    {
+      "class": "ImportmapTest",
+      "name": "test_importmap_pin_for_webauthn-json_uses_local_vendored_file,_not_remote_CDN",
+      "outcome": "passed",
+      "assertions": 4,
+      "seconds": 0.0007021929995971732,
+      "file": "test/importmap_test.rb",
+      "line": 18,
+      "failure_types": []
+    },
+    {
+      "class": "ImportmapTest",
+      "name": "test_webauthn-json_vendored_file_exists",
+      "outcome": "passed",
+      "assertions": 1,
+      "seconds": 0.0011772459984058514,
+      "file": "test/importmap_test.rb",
+      "line": 4,
+      "failure_types": []
+    },
+    {
+      "class": "ImportmapTest",
+      "name": "test_webauthn-json_vendored_file_exports_create_and_get",
+      "outcome": "passed",
+      "assertions": 4,
+      "seconds": 0.0006960440005059354,
+      "file": "test/importmap_test.rb",
+      "line": 10,
+      "failure_types": []
+    },
+    {
+      "class": "OutboundContractTest",
+      "name": "test_browser_completion_sends_a_real_SSE_action_and_falls_back_to_the_account_callback_on_disconnect",
+      "outcome": "passed",
+      "assertions": 19,
+      "seconds": 15.031446180000785,
+      "file": "test/integration/outbound_contract_test.rb",
+      "line": 14,
+      "failure_types": []
+    },
+    {
+      "class": "OutboundContractTest",
+      "name": "test_dashboard_completion_requires_a_browser_session",
+      "outcome": "passed",
+      "assertions": 1,
+      "seconds": 0.009660767995228525,
+      "file": "test/integration/outbound_contract_test.rb",
+      "line": 41,
+      "failure_types": []
+    },
+    {
+      "class": "OutboundContractTest",
+      "name": "test_the_browser's_CSRF_token_authorizes_a_completion_and_missing_or_invalid_input_does_not_deliver",
+      "outcome": "passed",
+      "assertions": 7,
+      "seconds": 0.03101779600547161,
+      "file": "test/integration/outbound_contract_test.rb",
+      "line": 46,
+      "failure_types": []
+    },
+    {
+      "class": "OutboundMessageTest",
+      "name": "test_as_json_returns_correct_type,_action,_and_data_keys",
+      "outcome": "passed",
+      "assertions": 5,
+      "seconds": 0.001348532001429703,
+      "file": "test/models/outbound_message_test.rb",
+      "line": 15,
+      "failure_types": []
+    },
+    {
+      "class": "OutboundMessageTest",
+      "name": "test_deliver_falls_back_to_callback_endpoint_when_no_push_connection",
+      "outcome": "passed",
+      "assertions": 3,
+      "seconds": 0.004085526998096611,
+      "file": "test/models/outbound_message_test.rb",
+      "line": 37,
+      "failure_types": []
+    },
+    {
+      "class": "OutboundMessageTest",
+      "name": "test_deliver_returns_true_and_does_not_raise_when_callback_HTTP_fails",
+      "outcome": "passed",
+      "assertions": 2,
+      "seconds": 0.005913717999646906,
+      "file": "test/models/outbound_message_test.rb",
+      "line": 64,
+      "failure_types": []
+    },
+    {
+      "class": "OutboundMessageTest",
+      "name": "test_deliver_returns_true_even_when_no_push_connection_and_no_endpoint",
+      "outcome": "passed",
+      "assertions": 1,
+      "seconds": 0.0032382759964093566,
+      "file": "test/models/outbound_message_test.rb",
+      "line": 32,
+      "failure_types": []
+    },
+    {
+      "class": "OutboundMessageTest",
+      "name": "test_deliver_returns_true_when_push_broadcast_succeeds",
+      "outcome": "passed",
+      "assertions": 1,
+      "seconds": 0.0015041650040075183,
+      "file": "test/models/outbound_message_test.rb",
+      "line": 24,
+      "failure_types": []
+    },
+    {
+      "class": "ProductionMailerConfigurationTest",
+      "name": "test_Postmark_API_token_is_sourced_from_ENV_POSTMARK_API_TOKEN",
+      "outcome": "passed",
+      "assertions": 2,
+      "seconds": 0.000654381001368165,
+      "file": "test/config/production_mailer_configuration_test.rb",
+      "line": 15,
+      "failure_types": []
+    },
+    {
+      "class": "ProductionMailerConfigurationTest",
+      "name": "test_perform_deliveries_is_set_to_true",
+      "outcome": "passed",
+      "assertions": 2,
+      "seconds": 0.001335763001407031,
+      "file": "test/config/production_mailer_configuration_test.rb",
+      "line": 30,
+      "failure_types": []
+    },
+    {
+      "class": "ProductionMailerConfigurationTest",
+      "name": "test_production_delivery_method_is_postmark",
+      "outcome": "passed",
+      "assertions": 2,
+      "seconds": 0.0014960139960749075,
+      "file": "test/config/production_mailer_configuration_test.rb",
+      "line": 10,
+      "failure_types": []
+    },
+    {
+      "class": "ProductionMailerConfigurationTest",
+      "name": "test_production_mailer_host_is_daybreak.cool",
+      "outcome": "passed",
+      "assertions": 2,
+      "seconds": 0.0009555330034345388,
+      "file": "test/config/production_mailer_configuration_test.rb",
+      "line": 20,
+      "failure_types": []
+    },
+    {
+      "class": "ProductionMailerConfigurationTest",
+      "name": "test_raise_delivery_errors_is_set_to_true",
+      "outcome": "passed",
+      "assertions": 2,
+      "seconds": 0.0007115979969967157,
+      "file": "test/config/production_mailer_configuration_test.rb",
+      "line": 25,
+      "failure_types": []
+    },
+    {
+      "class": "PwaManifestControllerTest",
+      "name": "test_GET_/manifest_returns_200_with_JSON_content",
+      "outcome": "passed",
+      "assertions": 2,
+      "seconds": 0.0053035839955555275,
+      "file": "test/controllers/pwa_manifest_controller_test.rb",
+      "line": 4,
+      "failure_types": []
+    },
+    {
+      "class": "PwaManifestControllerTest",
+      "name": "test_manifest_JSON_contains_Daybreak_name",
+      "outcome": "passed",
+      "assertions": 2,
+      "seconds": 0.0014757230019313283,
+      "file": "test/controllers/pwa_manifest_controller_test.rb",
+      "line": 10,
+      "failure_types": []
+    },
+    {
+      "class": "PwaManifestControllerTest",
+      "name": "test_manifest_JSON_display_is_standalone",
+      "outcome": "passed",
+      "assertions": 1,
+      "seconds": 0.0015694829999119975,
+      "file": "test/controllers/pwa_manifest_controller_test.rb",
+      "line": 32,
+      "failure_types": []
+    },
+    {
+      "class": "PwaManifestControllerTest",
+      "name": "test_manifest_JSON_has_a_dedicated_maskable_icon_at_/icon-maskable-512.png",
+      "outcome": "passed",
+      "assertions": 3,
+      "seconds": 0.001437225000699982,
+      "file": "test/controllers/pwa_manifest_controller_test.rb",
+      "line": 38,
+      "failure_types": []
+    },
+    {
+      "class": "PwaManifestControllerTest",
+      "name": "test_manifest_JSON_has_correct_theme_and_background_colors",
+      "outcome": "passed",
+      "assertions": 2,
+      "seconds": 0.001871296000899747,
+      "file": "test/controllers/pwa_manifest_controller_test.rb",
+      "line": 17,
+      "failure_types": []
+    },
+    {
+      "class": "PwaManifestControllerTest",
+      "name": "test_manifest_JSON_references_icon-192_and_icon-512",
+      "outcome": "passed",
+      "assertions": 4,
+      "seconds": 0.0016010010003810748,
+      "file": "test/controllers/pwa_manifest_controller_test.rb",
+      "line": 24,
+      "failure_types": []
+    },
+    {
+      "class": "RegistrationsControllerTest",
+      "name": "test_HTML_POST_registration_with_already-verified_email_redirects_(no_email_in_URL)",
+      "outcome": "passed",
+      "assertions": 3,
+      "seconds": 0.026812140000401996,
+      "file": "test/controllers/registrations_controller_test.rb",
+      "line": 58,
+      "failure_types": []
+    },
+    {
+      "class": "RegistrationsControllerTest",
+      "name": "test_HTML_POST_registration_with_invalid_email_redirects_(no_email_in_URL)",
+      "outcome": "passed",
+      "assertions": 3,
+      "seconds": 0.006025807000696659,
+      "file": "test/controllers/registrations_controller_test.rb",
+      "line": 64,
+      "failure_types": []
+    },
+    {
+      "class": "RegistrationsControllerTest",
+      "name": "test_HTML_POST_registration_with_valid_email_redirects_and_email_not_in_redirect_URL",
+      "outcome": "passed",
+      "assertions": 5,
+      "seconds": 0.022344539996993262,
+      "file": "test/controllers/registrations_controller_test.rb",
+      "line": 45,
+      "failure_types": []
+    },
+    {
+      "class": "RegistrationsControllerTest",
+      "name": "test_HTML_POST_registration_with_valid_email_stores_pending_user_id_in_session",
+      "outcome": "passed",
+      "assertions": 1,
+      "seconds": 0.006509131999337114,
+      "file": "test/controllers/registrations_controller_test.rb",
+      "line": 52,
+      "failure_types": []
+    },
+    {
+      "class": "RegistrationsControllerTest",
+      "name": "test_POST_registration_does_not_create_a_session_cookie",
+      "outcome": "passed",
+      "assertions": 1,
+      "seconds": 0.024451088000205345,
+      "file": "test/controllers/registrations_controller_test.rb",
+      "line": 13,
+      "failure_types": []
+    },
+    {
+      "class": "RegistrationsControllerTest",
+      "name": "test_POST_registration_re-uses_existing_pending_user",
+      "outcome": "passed",
+      "assertions": 3,
+      "seconds": 0.020557338997605257,
+      "file": "test/controllers/registrations_controller_test.rb",
+      "line": 36,
+      "failure_types": []
+    },
+    {
+      "class": "RegistrationsControllerTest",
+      "name": "test_POST_registration_stores_pending_user_id_in_session_for_next_step",
+      "outcome": "passed",
+      "assertions": 1,
+      "seconds": 0.0153550679970067,
+      "file": "test/controllers/registrations_controller_test.rb",
+      "line": 18,
+      "failure_types": []
+    },
+    {
+      "class": "RegistrationsControllerTest",
+      "name": "test_POST_registration_with_already-verified_email_returns_conflict",
+      "outcome": "passed",
+      "assertions": 1,
+      "seconds": 0.004508291000092868,
+      "file": "test/controllers/registrations_controller_test.rb",
+      "line": 24,
+      "failure_types": []
+    },
+    {
+      "class": "RegistrationsControllerTest",
+      "name": "test_POST_registration_with_invalid_email_returns_422",
+      "outcome": "passed",
+      "assertions": 1,
+      "seconds": 0.07000715700269211,
+      "file": "test/controllers/registrations_controller_test.rb",
+      "line": 31,
+      "failure_types": []
+    },
+    {
+      "class": "RegistrationsControllerTest",
+      "name": "test_POST_registration_with_valid_email_creates_pending_user",
+      "outcome": "passed",
+      "assertions": 4,
+      "seconds": 0.007775600999593735,
+      "file": "test/controllers/registrations_controller_test.rb",
+      "line": 4,
+      "failure_types": []
+    },
+    {
+      "class": "SentryInitializerTest",
+      "name": "test_DSN_is_read_from_SENTRY_DSN_env_var",
+      "outcome": "passed",
+      "assertions": 1,
+      "seconds": 0.0036923980005667545,
+      "file": "test/initializers/sentry_initializer_test.rb",
+      "line": 24,
+      "failure_types": []
+    },
+    {
+      "class": "SentryInitializerTest",
+      "name": "test_Sentry_initializes_when_SENTRY_DSN_is_present",
+      "outcome": "passed",
+      "assertions": 1,
+      "seconds": 0.001419578999048099,
+      "file": "test/initializers/sentry_initializer_test.rb",
+      "line": 17,
+      "failure_types": []
+    },
+    {
+      "class": "SentryInitializerTest",
+      "name": "test_Sentry_keeps_job_receive_latency_and_omits_job_payload_size",
+      "outcome": "passed",
+      "assertions": 2,
+      "seconds": 0.0020691030003945343,
+      "file": "test/initializers/sentry_initializer_test.rb",
+      "line": 68,
+      "failure_types": []
+    },
+    {
+      "class": "SentryInitializerTest",
+      "name": "test_Sentry_skips_redirect_transactions_for_status_codes_302_and_303",
+      "outcome": "passed",
+      "assertions": 2,
+      "seconds": 0.001825016996008344,
+      "file": "test/initializers/sentry_initializer_test.rb",
+      "line": 59,
+      "failure_types": []
+    },
+    {
+      "class": "SentryInitializerTest",
+      "name": "test_Sentry_stays_inert_when_SENTRY_DSN_is_absent",
+      "outcome": "passed",
+      "assertions": 1,
+      "seconds": 0.0005885330028831959,
+      "file": "test/initializers/sentry_initializer_test.rb",
+      "line": 10,
+      "failure_types": []
+    },
+    {
+      "class": "SentryInitializerTest",
+      "name": "test_environment_is_set_from_Rails.env",
+      "outcome": "passed",
+      "assertions": 1,
+      "seconds": 0.00234630900376942,
+      "file": "test/initializers/sentry_initializer_test.rb",
+      "line": 38,
+      "failure_types": []
+    },
+    {
+      "class": "SentryInitializerTest",
+      "name": "test_release_is_read_from_APP_SHA_env_var",
+      "outcome": "passed",
+      "assertions": 1,
+      "seconds": 0.002942293001979124,
+      "file": "test/initializers/sentry_initializer_test.rb",
+      "line": 31,
+      "failure_types": []
+    },
+    {
+      "class": "SentryInitializerTest",
+      "name": "test_send_default_pii_is_false",
+      "outcome": "passed",
+      "assertions": 1,
+      "seconds": 0.0014613820021622814,
+      "file": "test/initializers/sentry_initializer_test.rb",
+      "line": 45,
+      "failure_types": []
+    },
+    {
+      "class": "SentryInitializerTest",
+      "name": "test_traces_sample_rate_is_0.1",
+      "outcome": "passed",
+      "assertions": 1,
+      "seconds": 0.0016001600015442818,
+      "file": "test/initializers/sentry_initializer_test.rb",
+      "line": 52,
+      "failure_types": []
+    },
+    {
+      "class": "SessionTest",
+      "name": "test_belongs_to_user",
+      "outcome": "passed",
+      "assertions": 2,
+      "seconds": 0.0017308159949607216,
+      "file": "test/models/session_test.rb",
+      "line": 4,
+      "failure_types": []
+    },
+    {
+      "class": "SessionTest",
+      "name": "test_is_destroyed_when_user_is_destroyed",
+      "outcome": "passed",
+      "assertions": 2,
+      "seconds": 0.007784002998960204,
+      "file": "test/models/session_test.rb",
+      "line": 15,
+      "failure_types": []
+    },
+    {
+      "class": "SessionTest",
+      "name": "test_is_valid_with_a_user",
+      "outcome": "passed",
+      "assertions": 1,
+      "seconds": 0.002092187001835555,
+      "file": "test/models/session_test.rb",
+      "line": 10,
+      "failure_types": []
+    },
+    {
+      "class": "SessionsControllerTest",
+      "name": "test_DELETE_session_destroys_session_record_and_redirects_to_root",
+      "outcome": "passed",
+      "assertions": 5,
+      "seconds": 0.008563171999412589,
+      "file": "test/controllers/sessions_controller_test.rb",
+      "line": 4,
+      "failure_types": []
+    },
+    {
+      "class": "SessionsControllerTest",
+      "name": "test_DELETE_session_when_unauthenticated_redirects_to_root",
+      "outcome": "passed",
+      "assertions": 3,
+      "seconds": 0.001637795998249203,
+      "file": "test/controllers/sessions_controller_test.rb",
+      "line": 12,
+      "failure_types": []
+    },
+    {
+      "class": "SessionsControllerTest",
+      "name": "test_POST_session_(no-JS_sign-in_fallback)_redirects_to_root",
+      "outcome": "passed",
+      "assertions": 3,
+      "seconds": 0.0034437440044712275,
+      "file": "test/controllers/sessions_controller_test.rb",
+      "line": 25,
+      "failure_types": []
+    },
+    {
+      "class": "SessionsControllerTest",
+      "name": "test_POST_session_does_not_place_email_in_the_redirect_URL",
+      "outcome": "passed",
+      "assertions": 5,
+      "seconds": 0.004309053001634311,
+      "file": "test/controllers/sessions_controller_test.rb",
+      "line": 30,
+      "failure_types": []
+    },
+    {
+      "class": "SessionsControllerTest",
+      "name": "test_POST_session_is_accessible_when_unauthenticated_(no_require_authentication_redirect)",
+      "outcome": "passed",
+      "assertions": 3,
+      "seconds": 0.003976674001023639,
+      "file": "test/controllers/sessions_controller_test.rb",
+      "line": 37,
+      "failure_types": []
+    },
+    {
+      "class": "SessionsControllerTest",
+      "name": "test_after_DELETE_session_the_auth_overlay_is_shown_again",
+      "outcome": "passed",
+      "assertions": 2,
+      "seconds": 0.032558265993429814,
+      "file": "test/controllers/sessions_controller_test.rb",
+      "line": 17,
+      "failure_types": []
+    },
+    {
+      "class": "StatusControllerTest",
+      "name": "test_GET_/status_attributes_contain_exactly_version,_sha,_and_db_version",
+      "outcome": "passed",
+      "assertions": 1,
+      "seconds": 0.007382140996924136,
+      "file": "test/controllers/status_controller_test.rb",
+      "line": 21,
+      "failure_types": []
+    },
+    {
+      "class": "StatusControllerTest",
+      "name": "test_GET_/status_db_version_is_the_current_applied_migration_version_as_a_string",
+      "outcome": "passed",
+      "assertions": 1,
+      "seconds": 0.0025161630037473515,
+      "file": "test/controllers/status_controller_test.rb",
+      "line": 27,
+      "failure_types": []
+    },
+    {
+      "class": "StatusControllerTest",
+      "name": "test_GET_/status_requires_no_Authorization_header",
+      "outcome": "passed",
+      "assertions": 1,
+      "seconds": 0.0037129579941392876,
+      "file": "test/controllers/status_controller_test.rb",
+      "line": 55,
+      "failure_types": []
+    },
+    {
+      "class": "StatusControllerTest",
+      "name": "test_GET_/status_returns_200",
+      "outcome": "passed",
+      "assertions": 1,
+      "seconds": 0.0036699039992527105,
+      "file": "test/controllers/status_controller_test.rb",
+      "line": 4,
+      "failure_types": []
+    },
+    {
+      "class": "StatusControllerTest",
+      "name": "test_GET_/status_returns_JSON:API_envelope_with_type=status_and_id=current",
+      "outcome": "passed",
+      "assertions": 2,
+      "seconds": 0.002130053995642811,
+      "file": "test/controllers/status_controller_test.rb",
+      "line": 14,
+      "failure_types": []
+    },
+    {
+      "class": "StatusControllerTest",
+      "name": "test_GET_/status_returns_application/vnd.api+json_content_type",
+      "outcome": "passed",
+      "assertions": 1,
+      "seconds": 0.0033797680007410236,
+      "file": "test/controllers/status_controller_test.rb",
+      "line": 9,
+      "failure_types": []
+    },
+    {
+      "class": "StatusControllerTest",
+      "name": "test_GET_/status_returns_injected_version_and_sha_from_ENV",
+      "outcome": "passed",
+      "assertions": 2,
+      "seconds": 0.004568260999803897,
+      "file": "test/controllers/status_controller_test.rb",
+      "line": 43,
+      "failure_types": []
+    },
+    {
+      "class": "StatusControllerTest",
+      "name": "test_GET_/status_returns_null_version_and_sha_when_ENV_vars_not_set",
+      "outcome": "passed",
+      "assertions": 2,
+      "seconds": 0.0030046559986658394,
+      "file": "test/controllers/status_controller_test.rb",
+      "line": 34,
+      "failure_types": []
+    },
+    {
+      "class": "UserPreferencesControllerTest",
+      "name": "test_PATCH_user_preference_accepts_all_supported_locales",
+      "outcome": "passed",
+      "assertions": 7,
+      "seconds": 0.05276304700237233,
+      "file": "test/controllers/user_preferences_controller_test.rb",
+      "line": 25,
+      "failure_types": []
+    },
+    {
+      "class": "UserPreferencesControllerTest",
+      "name": "test_PATCH_user_preference_redirects_to_root",
+      "outcome": "passed",
+      "assertions": 3,
+      "seconds": 0.006662011001026258,
+      "file": "test/controllers/user_preferences_controller_test.rb",
+      "line": 14,
+      "failure_types": []
+    },
+    {
+      "class": "UserPreferencesControllerTest",
+      "name": "test_PATCH_user_preference_requires_authentication",
+      "outcome": "passed",
+      "assertions": 3,
+      "seconds": 0.008144013001583517,
+      "file": "test/controllers/user_preferences_controller_test.rb",
+      "line": 32,
+      "failure_types": []
+    },
+    {
+      "class": "UserPreferencesControllerTest",
+      "name": "test_PATCH_user_preference_with_invalid_locale_does_not_change_locale",
+      "outcome": "passed",
+      "assertions": 1,
+      "seconds": 0.009141778995399363,
+      "file": "test/controllers/user_preferences_controller_test.rb",
+      "line": 19,
+      "failure_types": []
+    },
+    {
+      "class": "UserPreferencesControllerTest",
+      "name": "test_PATCH_user_preference_with_valid_locale_updates_user_locale",
+      "outcome": "passed",
+      "assertions": 1,
+      "seconds": 0.007062210999720264,
+      "file": "test/controllers/user_preferences_controller_test.rb",
+      "line": 9,
+      "failure_types": []
+    },
+    {
+      "class": "UserTest",
+      "name": "test_SUPPORTED_LOCALES_contains_all_7_required_locales",
+      "outcome": "passed",
+      "assertions": 1,
+      "seconds": 0.0005050870022387244,
+      "file": "test/models/user_test.rb",
+      "line": 7,
+      "failure_types": []
+    },
+    {
+      "class": "UserTest",
+      "name": "test_email_address_must_be_unique",
+      "outcome": "passed",
+      "assertions": 1,
+      "seconds": 0.0014725479995831847,
+      "file": "test/models/user_test.rb",
+      "line": 43,
+      "failure_types": []
+    },
+    {
+      "class": "UserTest",
+      "name": "test_email_address_normalizes_to_lowercase_and_strips_whitespace",
+      "outcome": "passed",
+      "assertions": 1,
+      "seconds": 0.0011955730005865917,
+      "file": "test/models/user_test.rb",
+      "line": 31,
+      "failure_types": []
+    },
+    {
+      "class": "UserTest",
+      "name": "test_email_address_presence_is_required",
+      "outcome": "passed",
+      "assertions": 3,
+      "seconds": 0.001656253996770829,
+      "file": "test/models/user_test.rb",
+      "line": 37,
+      "failure_types": []
+    },
+    {
+      "class": "UserTest",
+      "name": "test_email_address_rejects_invalid_format",
+      "outcome": "passed",
+      "assertions": 1,
+      "seconds": 0.0010485430029802956,
+      "file": "test/models/user_test.rb",
+      "line": 54,
+      "failure_types": []
+    },
+    {
+      "class": "UserTest",
+      "name": "test_email_address_uniqueness_is_case-insensitive",
+      "outcome": "passed",
+      "assertions": 1,
+      "seconds": 0.002401110999926459,
+      "file": "test/models/user_test.rb",
+      "line": 49,
+      "failure_types": []
+    },
+    {
+      "class": "UserTest",
+      "name": "test_email_verification_token_is_invalidated_after_verification",
+      "outcome": "passed",
+      "assertions": 1,
+      "seconds": 0.005803364001621958,
+      "file": "test/models/user_test.rb",
+      "line": 97,
+      "failure_types": []
+    },
+    {
+      "class": "UserTest",
+      "name": "test_generates_token_for_email_verification_produces_valid_token",
+      "outcome": "passed",
+      "assertions": 2,
+      "seconds": 0.0030667600003653206,
+      "file": "test/models/user_test.rb",
+      "line": 88,
+      "failure_types": []
+    },
+    {
+      "class": "UserTest",
+      "name": "test_has_many_credentials_dependent_destroy",
+      "outcome": "passed",
+      "assertions": 2,
+      "seconds": 0.016064502000517678,
+      "file": "test/models/user_test.rb",
+      "line": 105,
+      "failure_types": []
+    },
+    {
+      "class": "UserTest",
+      "name": "test_has_many_sessions_dependent_destroy",
+      "outcome": "passed",
+      "assertions": 1,
+      "seconds": 0.005122552000102587,
+      "file": "test/models/user_test.rb",
+      "line": 117,
+      "failure_types": []
+    },
+    {
+      "class": "UserTest",
+      "name": "test_locale_accepts_supported_locales",
+      "outcome": "passed",
+      "assertions": 7,
+      "seconds": 0.003279458003817126,
+      "file": "test/models/user_test.rb",
+      "line": 17,
+      "failure_types": []
+    },
+    {
+      "class": "UserTest",
+      "name": "test_locale_allows_nil",
+      "outcome": "passed",
+      "assertions": 1,
+      "seconds": 0.0016102349982247688,
+      "file": "test/models/user_test.rb",
+      "line": 11,
+      "failure_types": []
+    },
+    {
+      "class": "UserTest",
+      "name": "test_locale_rejects_unsupported_locale_strings",
+      "outcome": "passed",
+      "assertions": 1,
+      "seconds": 0.0015594380020047538,
+      "file": "test/models/user_test.rb",
+      "line": 25,
+      "failure_types": []
+    },
+    {
+      "class": "UserTest",
+      "name": "test_verified?_returns_false_when_verified_at_is_nil",
+      "outcome": "passed",
+      "assertions": 1,
+      "seconds": 0.0008914370046113618,
+      "file": "test/models/user_test.rb",
+      "line": 70,
+      "failure_types": []
+    },
+    {
+      "class": "UserTest",
+      "name": "test_verified?_returns_true_when_verified_at_is_present",
+      "outcome": "passed",
+      "assertions": 1,
+      "seconds": 0.0009138909954344854,
+      "file": "test/models/user_test.rb",
+      "line": 76,
+      "failure_types": []
+    },
+    {
+      "class": "UserTest",
+      "name": "test_verify!_sets_verified_at",
+      "outcome": "passed",
+      "assertions": 1,
+      "seconds": 0.00448241300182417,
+      "file": "test/models/user_test.rb",
+      "line": 81,
+      "failure_types": []
+    },
+    {
+      "class": "UserTest",
+      "name": "test_webauthn_id_is_assigned_on_create",
+      "outcome": "passed",
+      "assertions": 1,
+      "seconds": 0.0030746709962841123,
+      "file": "test/models/user_test.rb",
+      "line": 59,
+      "failure_types": []
+    },
+    {
+      "class": "UserTest",
+      "name": "test_webauthn_id_is_unique_across_users",
+      "outcome": "passed",
+      "assertions": 1,
+      "seconds": 0.004577824998705182,
+      "file": "test/models/user_test.rb",
+      "line": 64,
+      "failure_types": []
+    },
+    {
+      "class": "Webauthn::AuthenticationsControllerTest",
+      "name": "test_POST_/webauthn/authentication/challenge_returns_options_for_known_user",
+      "outcome": "passed",
+      "assertions": 2,
+      "seconds": 0.022835806004877668,
+      "file": "test/controllers/webauthn/authentications_controller_test.rb",
+      "line": 18,
+      "failure_types": []
+    },
+    {
+      "class": "Webauthn::AuthenticationsControllerTest",
+      "name": "test_authentication_refused_for_unverified_user",
+      "outcome": "passed",
+      "assertions": 3,
+      "seconds": 0.03925799400167307,
+      "file": "test/controllers/webauthn/authentications_controller_test.rb",
+      "line": 56,
+      "failure_types": []
+    },
+    {
+      "class": "Webauthn::AuthenticationsControllerTest",
+      "name": "test_authentication_updates_sign_count",
+      "outcome": "passed",
+      "assertions": 1,
+      "seconds": 0.05187005799962208,
+      "file": "test/controllers/webauthn/authentications_controller_test.rb",
+      "line": 44,
+      "failure_types": []
+    },
+    {
+      "class": "Webauthn::AuthenticationsControllerTest",
+      "name": "test_full_authentication_ceremony_signs_in_a_verified_user",
+      "outcome": "passed",
+      "assertions": 3,
+      "seconds": 0.04698510199523298,
+      "file": "test/controllers/webauthn/authentications_controller_test.rb",
+      "line": 27,
+      "failure_types": []
+    },
+    {
+      "class": "Webauthn::RegistrationsControllerTest",
+      "name": "test_POST_/webauthn/registration/challenge_returns_WebAuthn_options",
+      "outcome": "passed",
+      "assertions": 3,
+      "seconds": 0.008838624999043532,
+      "file": "test/controllers/webauthn/registrations_controller_test.rb",
+      "line": 10,
+      "failure_types": []
+    },
+    {
+      "class": "Webauthn::RegistrationsControllerTest",
+      "name": "test_full_registration_ceremony_creates_credential_and_sends_verification_email",
+      "outcome": "passed",
+      "assertions": 5,
+      "seconds": 0.03616208099992946,
+      "file": "test/controllers/webauthn/registrations_controller_test.rb",
+      "line": 18,
+      "failure_types": []
+    },
+    {
+      "class": "Webauthn::RegistrationsControllerTest",
+      "name": "test_invalid_credential_returns_422",
+      "outcome": "passed",
+      "assertions": 1,
+      "seconds": 0.013891323003917933,
+      "file": "test/controllers/webauthn/registrations_controller_test.rb",
+      "line": 44,
+      "failure_types": []
+    },
+    {
+      "class": "Webauthn::RegistrationsControllerTest",
+      "name": "test_registration_leaves_user_unverified_and_no_session_cookie",
+      "outcome": "passed",
+      "assertions": 2,
+      "seconds": 0.02573841900448315,
+      "file": "test/controllers/webauthn/registrations_controller_test.rb",
+      "line": 34,
+      "failure_types": []
+    },
+    {
+      "class": "WidgetContractTest",
+      "name": "test_OpenAPI_references_resolve_and_examples_match_their_schemas",
+      "outcome": "passed",
+      "assertions": 17,
+      "seconds": 0.4010655659949407,
+      "file": "test/models/widget_contract_test.rb",
+      "line": 80,
+      "failure_types": []
+    },
+    {
+      "class": "WidgetContractTest",
+      "name": "test_a_widget_request_constraint_beside_a_reference_is_published_and_requires_a_major_bump",
+      "outcome": "passed",
+      "assertions": 11,
+      "seconds": 0.08484494900039863,
+      "file": "test/models/widget_contract_test.rb",
+      "line": 45,
+      "failure_types": []
+    },
+    {
+      "class": "WidgetContractTest",
+      "name": "test_committed_publications_match_the_current_OpenAPI_bytes",
+      "outcome": "passed",
+      "assertions": 2,
+      "seconds": 0.004867929994361475,
+      "file": "test/models/widget_contract_test.rb",
+      "line": 4,
+      "failure_types": []
+    },
+    {
+      "class": "WidgetContractTest",
+      "name": "test_published_references_resolve_and_examples_validate_against_the_transport_envelope",
+      "outcome": "passed",
+      "assertions": 40,
+      "seconds": 0.08621857900288887,
+      "file": "test/models/widget_contract_test.rb",
+      "line": 20,
+      "failure_types": []
+    },
+    {
+      "class": "WidgetContractTest",
+      "name": "test_the_build_stamps_both_publications_with_the_producer_commit",
+      "outcome": "passed",
+      "assertions": 5,
+      "seconds": 0.007531896000728011,
+      "file": "test/models/widget_contract_test.rb",
+      "line": 10,
+      "failure_types": []
+    },
+    {
+      "class": "WidgetMessageTest",
+      "name": "test_action_items_personal_item_missing_text_fails",
+      "outcome": "passed",
+      "assertions": 4,
+      "seconds": 0.0008408110006712377,
+      "file": "test/models/widget_message_test.rb",
+      "line": 170,
+      "failure_types": []
+    },
+    {
+      "class": "WidgetMessageTest",
+      "name": "test_action_items_with_done=false_is_valid",
+      "outcome": "passed",
+      "assertions": 1,
+      "seconds": 0.0011110359992017038,
+      "file": "test/models/widget_message_test.rb",
+      "line": 184,
+      "failure_types": []
+    },
+    {
+      "class": "WidgetMessageTest",
+      "name": "test_action_items_with_done=true_is_valid",
+      "outcome": "passed",
+      "assertions": 1,
+      "seconds": 0.0011824140019598417,
+      "file": "test/models/widget_message_test.rb",
+      "line": 176,
+      "failure_types": []
+    },
+    {
+      "class": "WidgetMessageTest",
+      "name": "test_action_items_with_done_and_link_absent_is_valid",
+      "outcome": "passed",
+      "assertions": 1,
+      "seconds": 0.0018170249968534335,
+      "file": "test/models/widget_message_test.rb",
+      "line": 218,
+      "failure_types": []
+    },
+    {
+      "class": "WidgetMessageTest",
+      "name": "test_action_items_with_link_as_string_is_valid",
+      "outcome": "passed",
+      "assertions": 1,
+      "seconds": 0.0007519580030930229,
+      "file": "test/models/widget_message_test.rb",
+      "line": 201,
+      "failure_types": []
+    },
+    {
+      "class": "WidgetMessageTest",
+      "name": "test_action_items_with_non-boolean_done_fails",
+      "outcome": "passed",
+      "assertions": 4,
+      "seconds": 0.0022969850033405237,
+      "file": "test/models/widget_message_test.rb",
+      "line": 192,
+      "failure_types": []
+    },
+    {
+      "class": "WidgetMessageTest",
+      "name": "test_action_items_with_non-hash_data_fails",
+      "outcome": "passed",
+      "assertions": 4,
+      "seconds": 0.0017158629998448305,
+      "file": "test/models/widget_message_test.rb",
+      "line": 164,
+      "failure_types": []
+    },
+    {
+      "class": "WidgetMessageTest",
+      "name": "test_action_items_with_non-string_link_fails",
+      "outcome": "passed",
+      "assertions": 4,
+      "seconds": 0.0009932300017680973,
+      "file": "test/models/widget_message_test.rb",
+      "line": 209,
+      "failure_types": []
+    },
+    {
+      "class": "WidgetMessageTest",
+      "name": "test_agent_activity_entry_missing_text_fails",
+      "outcome": "passed",
+      "assertions": 4,
+      "seconds": 0.0021112260001245886,
+      "file": "test/models/widget_message_test.rb",
+      "line": 260,
+      "failure_types": []
+    },
+    {
+      "class": "WidgetMessageTest",
+      "name": "test_agent_activity_entry_missing_timestamp_fails",
+      "outcome": "passed",
+      "assertions": 4,
+      "seconds": 0.0026236539997626096,
+      "file": "test/models/widget_message_test.rb",
+      "line": 269,
+      "failure_types": []
+    },
+    {
+      "class": "WidgetMessageTest",
+      "name": "test_agent_activity_with_non-array_data_fails",
+      "outcome": "passed",
+      "assertions": 4,
+      "seconds": 0.0016784969993750565,
+      "file": "test/models/widget_message_test.rb",
+      "line": 254,
+      "failure_types": []
+    },
+    {
+      "class": "WidgetMessageTest",
+      "name": "test_apply_to_sets_array_column_for_agent_activity",
+      "outcome": "passed",
+      "assertions": 1,
+      "seconds": 0.002143054000043776,
+      "file": "test/models/widget_message_test.rb",
+      "line": 296,
+      "failure_types": []
+    },
+    {
+      "class": "WidgetMessageTest",
+      "name": "test_apply_to_sets_array_column_for_long_term_goals",
+      "outcome": "passed",
+      "assertions": 1,
+      "seconds": 0.0026486720016691834,
+      "file": "test/models/widget_message_test.rb",
+      "line": 288,
+      "failure_types": []
+    },
+    {
+      "class": "WidgetMessageTest",
+      "name": "test_apply_to_sets_the_correct_column_on_a_DailyBriefing",
+      "outcome": "passed",
+      "assertions": 1,
+      "seconds": 0.0018854980007745326,
+      "file": "test/models/widget_message_test.rb",
+      "line": 280,
+      "failure_types": []
+    },
+    {
+      "class": "WidgetMessageTest",
+      "name": "test_blank_type_produces_presence_error",
+      "outcome": "passed",
+      "assertions": 4,
+      "seconds": 0.000646799999231007,
+      "file": "test/models/widget_message_test.rb",
+      "line": 80,
+      "failure_types": []
+    },
+    {
+      "class": "WidgetMessageTest",
+      "name": "test_daily_goals_goal_missing_label_fails",
+      "outcome": "passed",
+      "assertions": 4,
+      "seconds": 0.0027227430036873557,
+      "file": "test/models/widget_message_test.rb",
+      "line": 144,
+      "failure_types": []
+    },
+    {
+      "class": "WidgetMessageTest",
+      "name": "test_daily_goals_goal_with_non-numeric_current_fails",
+      "outcome": "passed",
+      "assertions": 4,
+      "seconds": 0.0007483720037271269,
+      "file": "test/models/widget_message_test.rb",
+      "line": 153,
+      "failure_types": []
+    },
+    {
+      "class": "WidgetMessageTest",
+      "name": "test_daily_goals_with_non-hash_data_fails",
+      "outcome": "passed",
+      "assertions": 4,
+      "seconds": 0.0021842560017830692,
+      "file": "test/models/widget_message_test.rb",
+      "line": 138,
+      "failure_types": []
+    },
+    {
+      "class": "WidgetMessageTest",
+      "name": "test_date_calendar_event_missing_title_fails",
+      "outcome": "passed",
+      "assertions": 4,
+      "seconds": 0.0007408199962810613,
+      "file": "test/models/widget_message_test.rb",
+      "line": 100,
+      "failure_types": []
+    },
+    {
+      "class": "WidgetMessageTest",
+      "name": "test_date_calendar_with_events_not_an_array_fails",
+      "outcome": "passed",
+      "assertions": 4,
+      "seconds": 0.0007750229997327551,
+      "file": "test/models/widget_message_test.rb",
+      "line": 94,
+      "failure_types": []
+    },
+    {
+      "class": "WidgetMessageTest",
+      "name": "test_date_calendar_with_no_events_is_valid",
+      "outcome": "passed",
+      "assertions": 1,
+      "seconds": 0.0008615019978606142,
+      "file": "test/models/widget_message_test.rb",
+      "line": 106,
+      "failure_types": []
+    },
+    {
+      "class": "WidgetMessageTest",
+      "name": "test_date_calendar_with_non-hash_data_fails",
+      "outcome": "passed",
+      "assertions": 4,
+      "seconds": 0.0012935599952470511,
+      "file": "test/models/widget_message_test.rb",
+      "line": 88,
+      "failure_types": []
+    },
+    {
+      "class": "WidgetMessageTest",
+      "name": "test_long_term_goals_goal_missing_progress_fails",
+      "outcome": "passed",
+      "assertions": 4,
+      "seconds": 0.0008810509971226566,
+      "file": "test/models/widget_message_test.rb",
+      "line": 243,
+      "failure_types": []
+    },
+    {
+      "class": "WidgetMessageTest",
+      "name": "test_long_term_goals_goal_missing_text_fails",
+      "outcome": "passed",
+      "assertions": 4,
+      "seconds": 0.002055803000985179,
+      "file": "test/models/widget_message_test.rb",
+      "line": 234,
+      "failure_types": []
+    },
+    {
+      "class": "WidgetMessageTest",
+      "name": "test_long_term_goals_with_non-array_data_fails",
+      "outcome": "passed",
+      "assertions": 4,
+      "seconds": 0.0008129589987220243,
+      "file": "test/models/widget_message_test.rb",
+      "line": 228,
+      "failure_types": []
+    },
+    {
+      "class": "WidgetMessageTest",
+      "name": "test_nil_type_produces_presence_error",
+      "outcome": "passed",
+      "assertions": 4,
+      "seconds": 0.0016667800009599887,
+      "file": "test/models/widget_message_test.rb",
+      "line": 74,
+      "failure_types": []
+    },
+    {
+      "class": "WidgetMessageTest",
+      "name": "test_unknown_type_identifies_the_invalid_discriminator",
+      "outcome": "passed",
+      "assertions": 4,
+      "seconds": 0.0006845070020062849,
+      "file": "test/models/widget_message_test.rb",
+      "line": 68,
+      "failure_types": []
+    },
+    {
+      "class": "WidgetMessageTest",
+      "name": "test_valid_action_items_message_passes",
+      "outcome": "passed",
+      "assertions": 1,
+      "seconds": 0.0013341000012587756,
+      "file": "test/models/widget_message_test.rb",
+      "line": 39,
+      "failure_types": []
+    },
+    {
+      "class": "WidgetMessageTest",
+      "name": "test_valid_agent_activity_message_with_array_data_passes",
+      "outcome": "passed",
+      "assertions": 1,
+      "seconds": 0.0008379270002478734,
+      "file": "test/models/widget_message_test.rb",
+      "line": 58,
+      "failure_types": []
+    },
+    {
+      "class": "WidgetMessageTest",
+      "name": "test_valid_daily_goals_message_passes",
+      "outcome": "passed",
+      "assertions": 1,
+      "seconds": 0.0016363639952032827,
+      "file": "test/models/widget_message_test.rb",
+      "line": 31,
+      "failure_types": []
+    },
+    {
+      "class": "WidgetMessageTest",
+      "name": "test_valid_date_calendar_message_passes",
+      "outcome": "passed",
+      "assertions": 1,
+      "seconds": 0.0016336400003638119,
+      "file": "test/models/widget_message_test.rb",
+      "line": 12,
+      "failure_types": []
+    },
+    {
+      "class": "WidgetMessageTest",
+      "name": "test_valid_long_term_goals_message_with_array_data_passes",
+      "outcome": "passed",
+      "assertions": 1,
+      "seconds": 0.0007731299992883578,
+      "file": "test/models/widget_message_test.rb",
+      "line": 50,
+      "failure_types": []
+    },
+    {
+      "class": "WidgetMessageTest",
+      "name": "test_valid_weather_message_passes",
+      "outcome": "passed",
+      "assertions": 1,
+      "seconds": 0.001628903002711013,
+      "file": "test/models/widget_message_test.rb",
+      "line": 20,
+      "failure_types": []
+    },
+    {
+      "class": "WidgetMessageTest",
+      "name": "test_weather_hourly_missing_hour_fails",
+      "outcome": "passed",
+      "assertions": 4,
+      "seconds": 0.0012390979973133653,
+      "file": "test/models/widget_message_test.rb",
+      "line": 119,
+      "failure_types": []
+    },
+    {
+      "class": "WidgetMessageTest",
+      "name": "test_weather_hourly_missing_temp_fails",
+      "outcome": "passed",
+      "assertions": 4,
+      "seconds": 0.0007855079966248013,
+      "file": "test/models/widget_message_test.rb",
+      "line": 125,
+      "failure_types": []
+    },
+    {
+      "class": "WidgetMessageTest",
+      "name": "test_weather_with_no_hourly_is_valid",
+      "outcome": "passed",
+      "assertions": 1,
+      "seconds": 0.0013719380003749393,
+      "file": "test/models/widget_message_test.rb",
+      "line": 131,
+      "failure_types": []
+    },
+    {
+      "class": "WidgetMessageTest",
+      "name": "test_weather_with_non-hash_data_fails",
+      "outcome": "passed",
+      "assertions": 4,
+      "seconds": 0.0006464399994001724,
+      "file": "test/models/widget_message_test.rb",
+      "line": 113,
+      "failure_types": []
+    }
+  ]
+}

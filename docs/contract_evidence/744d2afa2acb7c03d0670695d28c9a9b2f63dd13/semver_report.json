@@ -1,0 +1,662 @@
+{
+  "base_version": "1.0.0",
+  "candidate_version": "2.0.0",
+  "level": "major",
+  "changes": [
+    {
+      "level": "major",
+      "node": "OpenAPI dialect changed"
+    },
+    {
+      "level": "minor",
+      "node": "operation GET /widget_contract.json added"
+    },
+    {
+      "level": "minor",
+      "node": "operation POST /dashboard/action_item_completions added"
+    },
+    {
+      "level": "minor",
+      "node": "operation webhook POST actionCallback added"
+    },
+    {
+      "level": "minor",
+      "node": "operation GET /status response 200 media application/vnd.api+json property data required fields changed"
+    },
+    {
+      "level": "minor",
+      "node": "operation GET /status response 200 media application/vnd.api+json property data property attributes additionalProperties schema availability changed"
+    },
+    {
+      "level": "minor",
+      "node": "operation GET /status response 200 media application/vnd.api+json property data property links required fields changed"
+    },
+    {
+      "level": "minor",
+      "node": "operation GET /status response 200 media application/vnd.api+json property data property links property self permitted values changed"
+    },
+    {
+      "level": "major",
+      "node": "operation GET /status response 200 media application/vnd.api+json property data property links property self format changed"
+    },
+    {
+      "level": "minor",
+      "node": "operation GET /status response 200 media application/vnd.api+json property data property links additionalProperties schema availability changed"
+    },
+    {
+      "level": "minor",
+      "node": "operation GET /status response 200 media application/vnd.api+json property data additionalProperties schema availability changed"
+    },
+    {
+      "level": "minor",
+      "node": "operation GET /status response 200 media application/vnd.api+json additionalProperties schema availability changed"
+    },
+    {
+      "level": "minor",
+      "node": "operation POST /api/registrations response 201 media application/vnd.api+json property data property id pattern changed"
+    },
+    {
+      "level": "minor",
+      "node": "operation POST /api/registrations response 201 media application/vnd.api+json property data property attributes property token minLength changed"
+    },
+    {
+      "level": "minor",
+      "node": "operation POST /api/registrations response 201 media application/vnd.api+json property data property attributes additionalProperties schema availability changed"
+    },
+    {
+      "level": "minor",
+      "node": "operation POST /api/registrations response 201 media application/vnd.api+json property data additionalProperties schema availability changed"
+    },
+    {
+      "level": "minor",
+      "node": "operation POST /api/registrations response 201 media application/vnd.api+json additionalProperties schema availability changed"
+    },
+    {
+      "level": "major",
+      "node": "operation POST /api/tokens security changed"
+    },
+    {
+      "level": "minor",
+      "node": "operation POST /api/tokens response 201 media application/vnd.api+json property data property id pattern changed"
+    },
+    {
+      "level": "minor",
+      "node": "operation POST /api/tokens response 201 media application/vnd.api+json property data property attributes property token minLength changed"
+    },
+    {
+      "level": "minor",
+      "node": "operation POST /api/tokens response 201 media application/vnd.api+json property data property attributes additionalProperties schema availability changed"
+    },
+    {
+      "level": "minor",
+      "node": "operation POST /api/tokens response 201 media application/vnd.api+json property data additionalProperties schema availability changed"
+    },
+    {
+      "level": "minor",
+      "node": "operation POST /api/tokens response 201 media application/vnd.api+json additionalProperties schema availability changed"
+    },
+    {
+      "level": "minor",
+      "node": "operation POST /api/tokens response 401 media application/vnd.api+json property errors items property source added"
+    },
+    {
+      "level": "minor",
+      "node": "operation POST /api/tokens response 401 media application/vnd.api+json property errors items property source schema availability changed"
+    },
+    {
+      "level": "minor",
+      "node": "operation POST /api/tokens response 401 media application/vnd.api+json property errors items property detail minLength changed"
+    },
+    {
+      "level": "minor",
+      "node": "operation POST /api/tokens response 401 media application/vnd.api+json property errors items additionalProperties schema availability changed"
+    },
+    {
+      "level": "minor",
+      "node": "operation POST /api/tokens response 401 media application/vnd.api+json property errors minItems changed"
+    },
+    {
+      "level": "minor",
+      "node": "operation POST /api/tokens response 401 media application/vnd.api+json additionalProperties schema availability changed"
+    },
+    {
+      "level": "minor",
+      "node": "operation GET /api/catalog response 200 media application/vnd.api+json required fields changed"
+    },
+    {
+      "level": "major",
+      "node": "operation GET /api/catalog response 200 media application/vnd.api+json property data items property links removed"
+    },
+    {
+      "level": "major",
+      "node": "operation GET /api/catalog response 200 media application/vnd.api+json property data items property id oneOf alternatives changed"
+    },
+    {
+      "level": "minor",
+      "node": "operation GET /api/catalog response 200 media application/vnd.api+json property data items property attributes property name exclusion schema availability changed"
+    },
+    {
+      "level": "minor",
+      "node": "operation GET /api/catalog response 200 media application/vnd.api+json property data items property attributes property name minLength changed"
+    },
+    {
+      "level": "minor",
+      "node": "operation GET /api/catalog response 200 media application/vnd.api+json property data items property attributes property name pattern changed"
+    },
+    {
+      "level": "minor",
+      "node": "operation GET /api/catalog response 200 media application/vnd.api+json property data items property attributes property description exclusion schema availability changed"
+    },
+    {
+      "level": "minor",
+      "node": "operation GET /api/catalog response 200 media application/vnd.api+json property data items property attributes property description minLength changed"
+    },
+    {
+      "level": "minor",
+      "node": "operation GET /api/catalog response 200 media application/vnd.api+json property data items property attributes property description pattern changed"
+    },
+    {
+      "level": "minor",
+      "node": "operation GET /api/catalog response 200 media application/vnd.api+json property data items property attributes property schema property $ref added"
+    },
+    {
+      "level": "minor",
+      "node": "operation GET /api/catalog response 200 media application/vnd.api+json property data items property attributes property schema property $ref schema availability changed"
+    },
+    {
+      "level": "minor",
+      "node": "operation GET /api/catalog response 200 media application/vnd.api+json property data items property attributes property schema property type added"
+    },
+    {
+      "level": "minor",
+      "node": "operation GET /api/catalog response 200 media application/vnd.api+json property data items property attributes property schema property type schema availability changed"
+    },
+    {
+      "level": "minor",
+      "node": "operation GET /api/catalog response 200 media application/vnd.api+json property data items property attributes property schema property title added"
+    },
+    {
+      "level": "minor",
+      "node": "operation GET /api/catalog response 200 media application/vnd.api+json property data items property attributes property schema property title schema availability changed"
+    },
+    {
+      "level": "minor",
+      "node": "operation GET /api/catalog response 200 media application/vnd.api+json property data items property attributes property schema property description added"
+    },
+    {
+      "level": "minor",
+      "node": "operation GET /api/catalog response 200 media application/vnd.api+json property data items property attributes property schema property description schema availability changed"
+    },
+    {
+      "level": "minor",
+      "node": "operation GET /api/catalog response 200 media application/vnd.api+json property data items property attributes property schema property format added"
+    },
+    {
+      "level": "minor",
+      "node": "operation GET /api/catalog response 200 media application/vnd.api+json property data items property attributes property schema property format schema availability changed"
+    },
+    {
+      "level": "minor",
+      "node": "operation GET /api/catalog response 200 media application/vnd.api+json property data items property attributes property schema property pattern added"
+    },
+    {
+      "level": "minor",
+      "node": "operation GET /api/catalog response 200 media application/vnd.api+json property data items property attributes property schema property pattern schema availability changed"
+    },
+    {
+      "level": "minor",
+      "node": "operation GET /api/catalog response 200 media application/vnd.api+json property data items property attributes property schema property minLength added"
+    },
+    {
+      "level": "minor",
+      "node": "operation GET /api/catalog response 200 media application/vnd.api+json property data items property attributes property schema property minLength schema availability changed"
+    },
+    {
+      "level": "minor",
+      "node": "operation GET /api/catalog response 200 media application/vnd.api+json property data items property attributes property schema property minimum added"
+    },
+    {
+      "level": "minor",
+      "node": "operation GET /api/catalog response 200 media application/vnd.api+json property data items property attributes property schema property minimum schema availability changed"
+    },
+    {
+      "level": "minor",
+      "node": "operation GET /api/catalog response 200 media application/vnd.api+json property data items property attributes property schema property const added"
+    },
+    {
+      "level": "minor",
+      "node": "operation GET /api/catalog response 200 media application/vnd.api+json property data items property attributes property schema property const schema availability changed"
+    },
+    {
+      "level": "minor",
+      "node": "operation GET /api/catalog response 200 media application/vnd.api+json property data items property attributes property schema property enum added"
+    },
+    {
+      "level": "minor",
+      "node": "operation GET /api/catalog response 200 media application/vnd.api+json property data items property attributes property schema property enum schema availability changed"
+    },
+    {
+      "level": "minor",
+      "node": "operation GET /api/catalog response 200 media application/vnd.api+json property data items property attributes property schema property required added"
+    },
+    {
+      "level": "minor",
+      "node": "operation GET /api/catalog response 200 media application/vnd.api+json property data items property attributes property schema property required schema availability changed"
+    },
+    {
+      "level": "minor",
+      "node": "operation GET /api/catalog response 200 media application/vnd.api+json property data items property attributes property schema property properties added"
+    },
+    {
+      "level": "minor",
+      "node": "operation GET /api/catalog response 200 media application/vnd.api+json property data items property attributes property schema property properties schema availability changed"
+    },
+    {
+      "level": "minor",
+      "node": "operation GET /api/catalog response 200 media application/vnd.api+json property data items property attributes property schema property additionalProperties added"
+    },
+    {
+      "level": "minor",
+      "node": "operation GET /api/catalog response 200 media application/vnd.api+json property data items property attributes property schema property additionalProperties schema availability changed"
+    },
+    {
+      "level": "minor",
+      "node": "operation GET /api/catalog response 200 media application/vnd.api+json property data items property attributes property schema property items added"
+    },
+    {
+      "level": "minor",
+      "node": "operation GET /api/catalog response 200 media application/vnd.api+json property data items property attributes property schema property items schema availability changed"
+    },
+    {
+      "level": "minor",
+      "node": "operation GET /api/catalog response 200 media application/vnd.api+json property data items property attributes property schema property not added"
+    },
+    {
+      "level": "minor",
+      "node": "operation GET /api/catalog response 200 media application/vnd.api+json property data items property attributes property schema property not schema availability changed"
+    },
+    {
+      "level": "minor",
+      "node": "operation GET /api/catalog response 200 media application/vnd.api+json property data items property attributes property schema property propertyNames added"
+    },
+    {
+      "level": "minor",
+      "node": "operation GET /api/catalog response 200 media application/vnd.api+json property data items property attributes property schema property propertyNames schema availability changed"
+    },
+    {
+      "level": "minor",
+      "node": "operation GET /api/catalog response 200 media application/vnd.api+json property data items property attributes property schema property oneOf added"
+    },
+    {
+      "level": "minor",
+      "node": "operation GET /api/catalog response 200 media application/vnd.api+json property data items property attributes property schema property oneOf schema availability changed"
+    },
+    {
+      "level": "minor",
+      "node": "operation GET /api/catalog response 200 media application/vnd.api+json property data items property attributes property schema property examples added"
+    },
+    {
+      "level": "minor",
+      "node": "operation GET /api/catalog response 200 media application/vnd.api+json property data items property attributes property schema property examples schema availability changed"
+    },
+    {
+      "level": "minor",
+      "node": "operation GET /api/catalog response 200 media application/vnd.api+json property data items property attributes property schema additionalProperties schema availability changed"
+    },
+    {
+      "level": "minor",
+      "node": "operation GET /api/catalog response 200 media application/vnd.api+json property data items property attributes additionalProperties schema availability changed"
+    },
+    {
+      "level": "minor",
+      "node": "operation GET /api/catalog response 200 media application/vnd.api+json property data items additionalProperties schema availability changed"
+    },
+    {
+      "level": "minor",
+      "node": "operation GET /api/catalog response 200 media application/vnd.api+json property links required fields changed"
+    },
+    {
+      "level": "minor",
+      "node": "operation GET /api/catalog response 200 media application/vnd.api+json property links property self permitted values changed"
+    },
+    {
+      "level": "major",
+      "node": "operation GET /api/catalog response 200 media application/vnd.api+json property links property self format changed"
+    },
+    {
+      "level": "minor",
+      "node": "operation GET /api/catalog response 200 media application/vnd.api+json property links property first type or nullability changed"
+    },
+    {
+      "level": "minor",
+      "node": "operation GET /api/catalog response 200 media application/vnd.api+json property links property first permitted values changed"
+    },
+    {
+      "level": "major",
+      "node": "operation GET /api/catalog response 200 media application/vnd.api+json property links property first format changed"
+    },
+    {
+      "level": "minor",
+      "node": "operation GET /api/catalog response 200 media application/vnd.api+json property links property last type or nullability changed"
+    },
+    {
+      "level": "minor",
+      "node": "operation GET /api/catalog response 200 media application/vnd.api+json property links property last permitted values changed"
+    },
+    {
+      "level": "major",
+      "node": "operation GET /api/catalog response 200 media application/vnd.api+json property links property last format changed"
+    },
+    {
+      "level": "minor",
+      "node": "operation GET /api/catalog response 200 media application/vnd.api+json property links property prev type or nullability changed"
+    },
+    {
+      "level": "major",
+      "node": "operation GET /api/catalog response 200 media application/vnd.api+json property links property prev format changed"
+    },
+    {
+      "level": "minor",
+      "node": "operation GET /api/catalog response 200 media application/vnd.api+json property links property next type or nullability changed"
+    },
+    {
+      "level": "major",
+      "node": "operation GET /api/catalog response 200 media application/vnd.api+json property links property next format changed"
+    },
+    {
+      "level": "minor",
+      "node": "operation GET /api/catalog response 200 media application/vnd.api+json property links additionalProperties schema availability changed"
+    },
+    {
+      "level": "minor",
+      "node": "operation GET /api/catalog response 200 media application/vnd.api+json property meta required fields changed"
+    },
+    {
+      "level": "minor",
+      "node": "operation GET /api/catalog response 200 media application/vnd.api+json property meta property contract added"
+    },
+    {
+      "level": "minor",
+      "node": "operation GET /api/catalog response 200 media application/vnd.api+json property meta property contract schema availability changed"
+    },
+    {
+      "level": "minor",
+      "node": "operation GET /api/catalog response 200 media application/vnd.api+json property meta additionalProperties schema availability changed"
+    },
+    {
+      "level": "minor",
+      "node": "operation GET /api/catalog response 200 media application/vnd.api+json additionalProperties schema availability changed"
+    },
+    {
+      "level": "minor",
+      "node": "operation GET /api/catalog response 401 media application/vnd.api+json property errors items property source added"
+    },
+    {
+      "level": "minor",
+      "node": "operation GET /api/catalog response 401 media application/vnd.api+json property errors items property source schema availability changed"
+    },
+    {
+      "level": "minor",
+      "node": "operation GET /api/catalog response 401 media application/vnd.api+json property errors items property detail minLength changed"
+    },
+    {
+      "level": "minor",
+      "node": "operation GET /api/catalog response 401 media application/vnd.api+json property errors items additionalProperties schema availability changed"
+    },
+    {
+      "level": "minor",
+      "node": "operation GET /api/catalog response 401 media application/vnd.api+json property errors minItems changed"
+    },
+    {
+      "level": "minor",
+      "node": "operation GET /api/catalog response 401 media application/vnd.api+json additionalProperties schema availability changed"
+    },
+    {
+      "level": "minor",
+      "node": "operation POST /api/widgets request media application/vnd.api+json property data property attributes type or nullability changed"
+    },
+    {
+      "level": "minor",
+      "node": "operation POST /api/widgets request media application/vnd.api+json property data property attributes required fields changed"
+    },
+    {
+      "level": "major",
+      "node": "operation POST /api/widgets request media application/vnd.api+json property data property attributes property widget_type removed"
+    },
+    {
+      "level": "major",
+      "node": "operation POST /api/widgets request media application/vnd.api+json property data property attributes property data removed"
+    },
+    {
+      "level": "major",
+      "node": "operation POST /api/widgets request media application/vnd.api+json property data property attributes discriminator changed"
+    },
+    {
+      "level": "major",
+      "node": "operation POST /api/widgets request media application/vnd.api+json property data property attributes oneOf alternatives changed"
+    },
+    {
+      "level": "major",
+      "node": "operation POST /api/widgets request media application/vnd.api+json property data additionalProperties schema availability changed"
+    },
+    {
+      "level": "major",
+      "node": "operation POST /api/widgets request media application/vnd.api+json additionalProperties schema availability changed"
+    },
+    {
+      "level": "minor",
+      "node": "operation POST /api/widgets response 415 added"
+    },
+    {
+      "level": "minor",
+      "node": "operation POST /api/widgets response 201 media application/vnd.api+json property data property id format changed"
+    },
+    {
+      "level": "major",
+      "node": "operation POST /api/widgets response 201 media application/vnd.api+json property data property attributes property widget_type oneOf alternatives changed"
+    },
+    {
+      "level": "minor",
+      "node": "operation POST /api/widgets response 201 media application/vnd.api+json property data property attributes additionalProperties schema availability changed"
+    },
+    {
+      "level": "minor",
+      "node": "operation POST /api/widgets response 201 media application/vnd.api+json property data additionalProperties schema availability changed"
+    },
+    {
+      "level": "minor",
+      "node": "operation POST /api/widgets response 201 media application/vnd.api+json additionalProperties schema availability changed"
+    },
+    {
+      "level": "minor",
+      "node": "operation POST /api/widgets response 401 media application/vnd.api+json property errors items property source added"
+    },
+    {
+      "level": "minor",
+      "node": "operation POST /api/widgets response 401 media application/vnd.api+json property errors items property source schema availability changed"
+    },
+    {
+      "level": "minor",
+      "node": "operation POST /api/widgets response 401 media application/vnd.api+json property errors items property detail minLength changed"
+    },
+    {
+      "level": "minor",
+      "node": "operation POST /api/widgets response 401 media application/vnd.api+json property errors items additionalProperties schema availability changed"
+    },
+    {
+      "level": "minor",
+      "node": "operation POST /api/widgets response 401 media application/vnd.api+json property errors minItems changed"
+    },
+    {
+      "level": "minor",
+      "node": "operation POST /api/widgets response 401 media application/vnd.api+json additionalProperties schema availability changed"
+    },
+    {
+      "level": "minor",
+      "node": "operation POST /api/widgets response 422 media application/vnd.api+json property errors items property source added"
+    },
+    {
+      "level": "minor",
+      "node": "operation POST /api/widgets response 422 media application/vnd.api+json property errors items property source schema availability changed"
+    },
+    {
+      "level": "minor",
+      "node": "operation POST /api/widgets response 422 media application/vnd.api+json property errors items property detail minLength changed"
+    },
+    {
+      "level": "minor",
+      "node": "operation POST /api/widgets response 422 media application/vnd.api+json property errors items additionalProperties schema availability changed"
+    },
+    {
+      "level": "minor",
+      "node": "operation POST /api/widgets response 422 media application/vnd.api+json property errors minItems changed"
+    },
+    {
+      "level": "minor",
+      "node": "operation POST /api/widgets response 422 media application/vnd.api+json additionalProperties schema availability changed"
+    },
+    {
+      "level": "minor",
+      "node": "operation GET /api/events response 200 media text/event-stream minLength changed"
+    },
+    {
+      "level": "minor",
+      "node": "operation GET /api/events response 200 header Cache-Control added"
+    },
+    {
+      "level": "minor",
+      "node": "operation GET /api/events response 200 header X-Accel-Buffering added"
+    },
+    {
+      "level": "minor",
+      "node": "operation GET /api/events response 200 SSE event connected added"
+    },
+    {
+      "level": "minor",
+      "node": "operation GET /api/events response 200 SSE event ping added"
+    },
+    {
+      "level": "minor",
+      "node": "operation GET /api/events response 200 SSE event action added"
+    },
+    {
+      "level": "major",
+      "node": "operation GET /api/events response 200 x-sse-event-schema changed"
+    },
+    {
+      "level": "minor",
+      "node": "operation GET /api/events response 401 media application/vnd.api+json property errors items property source added"
+    },
+    {
+      "level": "minor",
+      "node": "operation GET /api/events response 401 media application/vnd.api+json property errors items property source schema availability changed"
+    },
+    {
+      "level": "minor",
+      "node": "operation GET /api/events response 401 media application/vnd.api+json property errors items property detail minLength changed"
+    },
+    {
+      "level": "minor",
+      "node": "operation GET /api/events response 401 media application/vnd.api+json property errors items additionalProperties schema availability changed"
+    },
+    {
+      "level": "minor",
+      "node": "operation GET /api/events response 401 media application/vnd.api+json property errors minItems changed"
+    },
+    {
+      "level": "minor",
+      "node": "operation GET /api/events response 401 media application/vnd.api+json additionalProperties schema availability changed"
+    },
+    {
+      "level": "major",
+      "node": "operation POST /api/agent/registrations request media application/vnd.api+json property data property attributes property callback_url pattern changed"
+    },
+    {
+      "level": "major",
+      "node": "operation POST /api/agent/registrations request media application/vnd.api+json property data property attributes additionalProperties schema availability changed"
+    },
+    {
+      "level": "major",
+      "node": "operation POST /api/agent/registrations request media application/vnd.api+json property data additionalProperties schema availability changed"
+    },
+    {
+      "level": "major",
+      "node": "operation POST /api/agent/registrations request media application/vnd.api+json additionalProperties schema availability changed"
+    },
+    {
+      "level": "minor",
+      "node": "operation POST /api/agent/registrations response 415 added"
+    },
+    {
+      "level": "minor",
+      "node": "operation POST /api/agent/registrations response 201 media application/vnd.api+json property data property id pattern changed"
+    },
+    {
+      "level": "minor",
+      "node": "operation POST /api/agent/registrations response 201 media application/vnd.api+json property data property attributes property callback_url pattern changed"
+    },
+    {
+      "level": "minor",
+      "node": "operation POST /api/agent/registrations response 201 media application/vnd.api+json property data property attributes additionalProperties schema availability changed"
+    },
+    {
+      "level": "minor",
+      "node": "operation POST /api/agent/registrations response 201 media application/vnd.api+json property data additionalProperties schema availability changed"
+    },
+    {
+      "level": "minor",
+      "node": "operation POST /api/agent/registrations response 201 media application/vnd.api+json additionalProperties schema availability changed"
+    },
+    {
+      "level": "minor",
+      "node": "operation POST /api/agent/registrations response 401 media application/vnd.api+json property errors items property source added"
+    },
+    {
+      "level": "minor",
+      "node": "operation POST /api/agent/registrations response 401 media application/vnd.api+json property errors items property source schema availability changed"
+    },
+    {
+      "level": "minor",
+      "node": "operation POST /api/agent/registrations response 401 media application/vnd.api+json property errors items property detail minLength changed"
+    },
+    {
+      "level": "minor",
+      "node": "operation POST /api/agent/registrations response 401 media application/vnd.api+json property errors items additionalProperties schema availability changed"
+    },
+    {
+      "level": "minor",
+      "node": "operation POST /api/agent/registrations response 401 media application/vnd.api+json property errors minItems changed"
+    },
+    {
+      "level": "minor",
+      "node": "operation POST /api/agent/registrations response 401 media application/vnd.api+json additionalProperties schema availability changed"
+    },
+    {
+      "level": "minor",
+      "node": "operation POST /api/agent/registrations response 422 media application/vnd.api+json property errors items property source added"
+    },
+    {
+      "level": "minor",
+      "node": "operation POST /api/agent/registrations response 422 media application/vnd.api+json property errors items property source schema availability changed"
+    },
+    {
+      "level": "minor",
+      "node": "operation POST /api/agent/registrations response 422 media application/vnd.api+json property errors items property detail minLength changed"
+    },
+    {
+      "level": "minor",
+      "node": "operation POST /api/agent/registrations response 422 media application/vnd.api+json property errors items additionalProperties schema availability changed"
+    },
+    {
+      "level": "minor",
+      "node": "operation POST /api/agent/registrations response 422 media application/vnd.api+json property errors minItems changed"
+    },
+    {
+      "level": "minor",
+      "node": "operation POST /api/agent/registrations response 422 media application/vnd.api+json additionalProperties schema availability changed"
+    }
+  ],
+  "errors": [],
+  "base_revision": "c32dca6f7e239f3a613aac38f938c62058ace060",
+  "candidate_revision": "744d2afa2acb7c03d0670695d28c9a9b2f63dd13"
+}

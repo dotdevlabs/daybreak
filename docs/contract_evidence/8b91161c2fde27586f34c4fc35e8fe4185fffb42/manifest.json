@@ -1,0 +1,53 @@
+{
+  "evidence": "regenerated",
+  "tested_sha": "8b91161c2fde27586f34c4fc35e8fe4185fffb42",
+  "overlay_sha": "bcd4da562b7f2f81d1271cb793943749e8fa2943",
+  "baseline_sha": "c32dca6f7e239f3a613aac38f938c62058ace060",
+  "overlay_kind": "recorder_git_blob",
+  "pull_request_head_sha": null,
+  "contract": {
+    "version": "2.0.0",
+    "sha256": "75f919ed739082fccda4c0e8403e7d7bec25d375bb4539a43daf9db95b3fadc5"
+  },
+  "phase": "merged",
+  "event": "push",
+  "run": {
+    "id": "8b91161c2fde27586f34c4fc35e8fe4185fffb42@2026-12-12T10:05:38Z",
+    "attempt": 1,
+    "workflow": "Local historical replay",
+    "job": "Rails"
+  },
+  "test_exit_status": 0,
+  "drift_exit_status": 0,
+  "full_suite": true,
+  "required": [
+    "test_results.json",
+    "semver_report.json",
+    "consumer_runs.json",
+    "coverage_report.json"
+  ],
+  "missing": [],
+  "invalid": [],
+  "files": [
+    {
+      "name": "coverage_report.json",
+      "bytes": 512,
+      "sha256": "9a1cc47bfd061383590d0e6e207a6c5b270d953b2af22b0de86c1b4b033e99b6"
+    },
+    {
+      "name": "semver_report.json",
+      "bytes": 30270,
+      "sha256": "ac527e8b30b00cae7747373b5dc42742c245fa3b4b021cae6227cecda88d5c0b"
+    },
+    {
+      "name": "consumer_runs.json",
+      "bytes": 734,
+      "sha256": "798c8568b868eaec2b3fc1d693182ac76c6e6db59f98b27697d1dfcd8c132a38"
+    },
+    {
+      "name": "test_results.json",
+      "bytes": 108647,
+      "sha256": "372056928c55670c5997da4dce04e99efa33def2642fd0d2925ced6ee624fe7f"
+    }
+  ]
+}
