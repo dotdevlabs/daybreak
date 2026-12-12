@@ -31,6 +31,9 @@ threads threads_count, threads_count
 # Specifies the `port` that Puma will listen on to receive requests; default is 3000.
 port ENV.fetch("PORT", 3000)
 
+# Preserve response headers by disabling Puma's automatic Date header.
+date_header false
+
 # Allow puma to be restarted by `bin/rails restart` command.
 plugin :tmp_restart
 
