@@ -1,0 +1,143 @@
+name: Contract evidence
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      subject_sha:
+        description: Exact historical application commit
+        required: true
+        type: string
+      baseline_sha:
+        description: Exact main commit used as the historical baseline
+        required: true
+        type: string
+      phase:
+        description: Historical event phase
+        required: true
+        type: choice
+        options: [candidate, merged]
+
+permissions:
+  contents: read
+  checks: write
+
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+        ports:
+          - 5432:5432
+        options: --health-cmd="pg_isready" --health-interval=10s --health-timeout=5s --health-retries=3
+    defaults:
+      run:
+        working-directory: subject
+    env:
+      RAILS_ENV: test
+      DATABASE_URL: postgres://postgres:postgres@localhost:5432
+    steps:
+      - name: Check out tested revision
+        uses: actions/checkout@v7
+        with:
+          ref: ${{ inputs.subject_sha || github.event.pull_request.head.sha || github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+          path: subject
+
+      - name: Check out reporting overlay for historical replay
+        if: github.event_name == 'workflow_dispatch'
+        uses: actions/checkout@v7
+        with:
+          ref: ${{ github.workflow_sha }}
+          persist-credentials: false
+          path: reporting
+
+      - name: Resolve exact report identity
+        id: identity
+        env:
+          EXPECTED_SHA: ${{ inputs.subject_sha || github.event.pull_request.head.sha || github.sha }}
+          BASE_SHA: ${{ inputs.baseline_sha || github.event.pull_request.base.sha || github.event.before }}
+          REPLAY_PHASE: ${{ inputs.phase }}
+        run: |
+          tested_sha=$(git rev-parse HEAD)
+          [[ "$EXPECTED_SHA" == "$tested_sha" ]]
+          [[ "$BASE_SHA" =~ ^[0-9a-f]{40}$ ]]
+          git cat-file -e "$BASE_SHA^{commit}"
+          reporting_root="$GITHUB_WORKSPACE/subject"
+          case "$GITHUB_EVENT_NAME" in
+            pull_request) phase=candidate ;;
+            push) phase=merged ;;
+            workflow_dispatch)
+              phase="$REPLAY_PHASE"
+              reporting_root="$GITHUB_WORKSPACE/reporting"
+              echo "OVERLAY_SHA=$(git -C "$reporting_root" rev-parse HEAD)" >> "$GITHUB_ENV"
+              ;;
+          esac
+          [[ "$phase" == candidate || "$phase" == merged ]]
+          {
+            echo "TESTED_SHA=$tested_sha"
+            echo "CONTRACT_BASE_REF=$BASE_SHA"
+            echo "REPORT_PHASE=$phase"
+            echo "REPORTING_ROOT=$reporting_root"
+          } >> "$GITHUB_ENV"
+
+      - name: Install packages
+        run: sudo apt-get update && sudo apt-get install --no-install-recommends -y libpq-dev libvips
+
+      - name: Set up Ruby
+        uses: ruby/setup-ruby@v1
+        with:
+          bundler-cache: true
+          working-directory: subject
+
+      - name: Check reference drift and run the full Rails suite
+        run: |
+          set +e
+          bin/rails api_contract:check
+          drift_status=$?
+          if [[ "$GITHUB_EVENT_NAME" == workflow_dispatch ]]; then
+            if [[ "$REPORT_PHASE" == merged ]]; then
+              event=push
+              ref=refs/heads/main
+            else
+              event=pull_request
+              ref=refs/pull/replay/head
+            fi
+            GITHUB_EVENT_NAME="$event" GITHUB_REF="$ref" \
+              RUBYOPT="-rbundler/setup -r$REPORTING_ROOT/test/support/contract_test_recorder" \
+              bin/rails db:test:prepare test
+          else
+            bin/rails db:test:prepare test
+          fi
+          test_status=$?
+          {
+            echo "DRIFT_EXIT_STATUS=$drift_status"
+            echo "TEST_EXIT_STATUS=$test_status"
+          } >> "$GITHUB_ENV"
+
+      - name: Publish reports and verify GitHub REST readback
+        if: always() && steps.identity.outcome == 'success' && (github.event_name != 'pull_request' || (github.event.pull_request.head.repo.full_name == github.repository && github.actor != 'dependabot[bot]'))
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: ruby "$REPORTING_ROOT/bin/publish-contract-report"
+
+      - name: Validate report generation for read-only pull requests
+        if: always() && steps.identity.outcome == 'success' && github.event_name == 'pull_request' && (github.event.pull_request.head.repo.full_name != github.repository || github.actor == 'dependabot[bot]')
+        run: |
+          echo "::notice::Contract check-run publication skipped because this pull request has a read-only token."
+          ruby "$REPORTING_ROOT/bin/publish-contract-report" --dry-run --out "$RUNNER_TEMP/contract-report"
+
+      - name: Preserve the test and drift exit statuses
+        if: always()
+        run: |
+          if [[ "${TEST_EXIT_STATUS:-1}" != 0 ]]; then
+            exit "${TEST_EXIT_STATUS:-1}"
+          fi
+          exit "${DRIFT_EXIT_STATUS:-1}"

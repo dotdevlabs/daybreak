@@ -1,0 +1,31 @@
+{
+  "full_suite": true,
+  "expected": 354,
+  "observed": 354,
+  "operations": 9,
+  "statuses": 24,
+  "inventories": {
+    "operations": {
+      "expected": 10,
+      "observed": 10
+    },
+    "statuses": {
+      "expected": 24,
+      "observed": 24
+    },
+    "inputs": {
+      "expected": 9,
+      "observed": 9
+    },
+    "response_headers": {
+      "expected": 7,
+      "observed": 7
+    },
+    "schema_nodes": {
+      "expected": 314,
+      "observed": 314
+    }
+  },
+  "uncovered": [],
+  "mismatches": []
+}

@@ -1,0 +1,31 @@
+[
+  {
+    "client": "assistant-protocol-harness",
+    "kind": "in_repository",
+    "producer": {
+      "version": "2.0.0",
+      "sha256": "75f919ed739082fccda4c0e8403e7d7bec25d375bb4539a43daf9db95b3fadc5",
+      "revision": "744d2afa2acb7c03d0670695d28c9a9b2f63dd13",
+      "commit": "744d2afa2acb7c03d0670695d28c9a9b2f63dd13",
+      "phase": "candidate"
+    },
+    "ran_at": "2026-12-12T10:05:15Z",
+    "result": "passed",
+    "checks": {
+      "widget_updates": [
+        "date_calendar",
+        "weather",
+        "daily_goals",
+        "action_items",
+        "long_term_goals",
+        "agent_activity"
+      ],
+      "sse_events": [
+        "connected",
+        "ping",
+        "action"
+      ],
+      "callbacks": 1
+    }
+  }
+]

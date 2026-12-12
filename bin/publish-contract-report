@@ -1,0 +1,5 @@
+#!/usr/bin/env ruby
+
+require_relative "../lib/api_contract_report/cli"
+
+exit ApiContractReport::Cli.run(ARGV)
