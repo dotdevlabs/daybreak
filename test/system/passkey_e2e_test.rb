@@ -68,6 +68,7 @@ class PasskeyE2ETest < ApplicationSystemTestCase
     # The REAL get() call runs against the virtual authenticator. On success the
     # JS does window.location.href = redirect_url. The reloaded page is the
     # authenticated dashboard, which does not render the auth overlay.
-    assert_no_selector ".auth-overlay", wait: 15
+    assert_selector ".header__auth", wait: 15
+    assert_no_selector ".auth-overlay"
   end
 end
